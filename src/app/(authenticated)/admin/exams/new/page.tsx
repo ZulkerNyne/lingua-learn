@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 interface Course {
   id: string;
@@ -86,20 +87,33 @@ export default function NewExamPage() {
     setLoading(false);
   }
 
+  const inputClass =
+    "w-full px-4 py-2.5 bg-[#f8fafc] border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#c8961e]/30 focus:border-[#c8961e] outline-none transition text-sm";
+
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Create New Exam</h1>
+    <div className="max-w-3xl mx-auto">
+      <div className="mb-8">
+        <Link href="/admin" className="text-sm text-gray-500 hover:text-[#c8961e] transition flex items-center gap-1 mb-4">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to Admin
+        </Link>
+        <h1 className="text-2xl font-bold text-[#1a2332]">Create New Exam</h1>
+        <p className="text-sm text-gray-500 mt-1">Set up a new exam with questions</p>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4">
-          <h2 className="font-semibold text-lg">Exam Details</h2>
+        {/* Exam Details */}
+        <div className="bg-white rounded-xl border border-gray-100 p-6 space-y-4">
+          <h2 className="text-sm font-semibold text-[#1a2332] uppercase tracking-wider">Exam Details</h2>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Course</label>
+            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Course</label>
             <select
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+              className={inputClass}
               required
             >
               <option value="">Select a course</option>
@@ -110,150 +124,152 @@ export default function NewExamPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Title</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+              placeholder="e.g., Midterm Examination"
+              className={inputClass}
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none resize-none"
+              placeholder="Optional description..."
+              className={`${inputClass} resize-none`}
               rows={2}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Scheduled Date & Time</label>
+              <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Scheduled Date & Time</label>
               <input
                 type="datetime-local"
                 value={scheduledAt}
                 onChange={(e) => setScheduledAt(e.target.value)}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+                className={inputClass}
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Duration (minutes)</label>
+              <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Duration (minutes)</label>
               <input
                 type="number"
                 value={duration}
                 onChange={(e) => setDuration(Number(e.target.value))}
                 min={5}
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+                className={inputClass}
               />
             </div>
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-lg">Questions</h2>
+        {/* Questions */}
+        <div>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-[#1a2332] uppercase tracking-wider">
+              Questions ({questions.length})
+            </h2>
             <button
               type="button"
               onClick={addQuestion}
-              className="px-4 py-2 bg-[#2c3e50] text-white rounded-lg text-sm font-medium hover:opacity-90 transition"
+              className="px-4 py-2 bg-[#1a2332] text-white rounded-lg text-xs font-medium hover:bg-[#243447] transition flex items-center gap-1.5"
             >
-              + Add Question
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              Add Question
             </button>
           </div>
 
-          {questions.map((q, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-[#d4a017]">
-                  Question {i + 1}
-                </span>
-                {questions.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeQuestion(i)}
-                    className="text-red-400 hover:text-red-600 text-sm"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
+          <div className="space-y-4">
+            {questions.map((q, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-xl border border-gray-100 p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#c8961e] uppercase tracking-wider">
+                    Question {i + 1}
+                  </span>
+                  {questions.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeQuestion(i)}
+                      className="text-red-400 hover:text-red-600 text-xs font-medium transition"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
 
-              <div>
                 <input
                   type="text"
                   value={q.text}
                   onChange={(e) => updateQuestion(i, "text", e.target.value)}
-                  placeholder="Question text"
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+                  placeholder="Enter question text..."
+                  className={inputClass}
                   required
                 />
-              </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+                <div className="grid grid-cols-2 gap-4">
                   <select
                     value={q.type}
                     onChange={(e) => updateQuestion(i, "type", e.target.value)}
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+                    className={inputClass}
                   >
                     <option value="MCQ">Multiple Choice</option>
                     <option value="TRUE_FALSE">True/False</option>
                     <option value="SHORT_ANSWER">Short Answer</option>
                   </select>
-                </div>
-                <div>
                   <input
                     type="number"
                     value={q.points}
                     onChange={(e) => updateQuestion(i, "points", Number(e.target.value))}
                     min={1}
                     placeholder="Points"
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+                    className={inputClass}
                   />
                 </div>
-              </div>
 
-              {q.type === "MCQ" && (
-                <div className="space-y-2">
-                  {q.options.map((opt, j) => (
-                    <input
-                      key={j}
-                      type="text"
-                      value={opt}
-                      onChange={(e) => updateOption(i, j, e.target.value)}
-                      placeholder={`Option ${j + 1}`}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none text-sm"
-                    />
-                  ))}
-                </div>
-              )}
+                {q.type === "MCQ" && (
+                  <div className="grid grid-cols-2 gap-2">
+                    {q.options.map((opt, j) => (
+                      <input
+                        key={j}
+                        type="text"
+                        value={opt}
+                        onChange={(e) => updateOption(i, j, e.target.value)}
+                        placeholder={`Option ${j + 1}`}
+                        className={inputClass}
+                      />
+                    ))}
+                  </div>
+                )}
 
-              <div>
                 <input
                   type="text"
                   value={q.correctAnswer}
                   onChange={(e) => updateQuestion(i, "correctAnswer", e.target.value)}
                   placeholder="Correct answer (must match an option exactly)"
-                  className="w-full px-4 py-2.5 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-green-50"
+                  className="w-full px-4 py-2.5 bg-emerald-50 border border-emerald-200 rounded-lg focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none transition text-sm"
                   required
                 />
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#d4a017] text-white py-3 rounded-lg font-semibold text-lg hover:bg-[#b8860b] transition disabled:opacity-50"
+          className="w-full bg-[#c8961e] text-white py-2.5 rounded-lg font-medium hover:bg-[#a67c17] transition disabled:opacity-50 text-sm"
         >
           {loading ? "Creating Exam..." : "Create Exam"}
         </button>

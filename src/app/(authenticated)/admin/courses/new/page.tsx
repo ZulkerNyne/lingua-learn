@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function NewCoursePage() {
   const router = useRouter();
@@ -32,32 +33,42 @@ export default function NewCoursePage() {
     setLoading(false);
   }
 
-  return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Create New Course</h1>
+  const inputClass =
+    "w-full px-4 py-2.5 bg-[#f8fafc] border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#c8961e]/30 focus:border-[#c8961e] outline-none transition text-sm";
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 space-y-5">
+  return (
+    <div className="max-w-2xl mx-auto">
+      <div className="mb-8">
+        <Link href="/admin" className="text-sm text-gray-500 hover:text-[#c8961e] transition flex items-center gap-1 mb-4">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to Admin
+        </Link>
+        <h1 className="text-2xl font-bold text-[#1a2332]">Create New Course</h1>
+        <p className="text-sm text-gray-500 mt-1">Add a new course to the platform</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-6 space-y-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Course Title
-          </label>
+          <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Course Title</label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+            placeholder="e.g., Arabic Language Fundamentals"
+            className={inputClass}
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Description
-          </label>
+          <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none resize-none"
+            placeholder="Describe the course content and objectives..."
+            className={`${inputClass} resize-none`}
             rows={4}
             required
           />
@@ -65,28 +76,24 @@ export default function NewCoursePage() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Semester
-            </label>
+            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Semester</label>
             <input
               type="number"
               value={semester}
               onChange={(e) => setSemester(Number(e.target.value))}
               min={1}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Price (USD, 0 = free)
-            </label>
+            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Price (USD, 0 = free)</label>
             <input
               type="number"
               value={price}
               onChange={(e) => setPrice(Number(e.target.value))}
               min={0}
               step={0.01}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none"
+              className={inputClass}
             />
           </div>
         </div>
@@ -94,7 +101,7 @@ export default function NewCoursePage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#d4a017] text-white py-3 rounded-lg font-medium hover:bg-[#b8860b] transition disabled:opacity-50"
+          className="w-full bg-[#c8961e] text-white py-2.5 rounded-lg font-medium hover:bg-[#a67c17] transition disabled:opacity-50 text-sm"
         >
           {loading ? "Creating..." : "Create Course"}
         </button>

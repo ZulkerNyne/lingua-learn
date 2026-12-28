@@ -2,7 +2,7 @@ export const instant = false;
 
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar";
 
 export default async function AuthenticatedLayout({
   children,
@@ -16,9 +16,11 @@ export default async function AuthenticatedLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar user={user} />
-      <main className="flex-1">{children}</main>
+    <div className="min-h-screen">
+      <Sidebar user={user} />
+      <main className="lg:pl-60 pt-14 lg:pt-0 min-h-screen">
+        <div className="p-6 lg:p-8">{children}</div>
+      </main>
     </div>
   );
 }

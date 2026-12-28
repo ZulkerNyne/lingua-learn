@@ -2,6 +2,7 @@ export const instant = false;
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import ExamClient from "./ExamClient";
 
 export default async function ExamPage({
@@ -34,47 +35,57 @@ export default async function ExamPage({
     existingAttempt && existingAttempt.status !== "IN_PROGRESS";
 
   if (alreadySubmitted) {
+    const passed = (existingAttempt.score ?? 0) >= exam.passingScore;
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-10">
+      <div className="max-w-lg mx-auto pt-16">
+        <div className="bg-white rounded-xl border border-gray-100 p-8 text-center">
           <div
-            className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 ${
-              (existingAttempt.score ?? 0) >= exam.passingScore
-                ? "bg-green-100"
-                : "bg-red-100"
+            className={`w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 ${
+              passed ? "bg-emerald-50" : "bg-red-50"
             }`}
           >
-            <span className="text-3xl">
-              {(existingAttempt.score ?? 0) >= exam.passingScore ? "🎉" : "📝"}
-            </span>
+            <svg
+              className={`w-8 h-8 ${passed ? "text-emerald-600" : "text-red-500"}`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {passed ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              )}
+            </svg>
           </div>
-          <h1 className="text-2xl font-bold mb-2">Exam Completed</h1>
-          <p className="text-gray-500 mb-4">
+          <h1 className="text-xl font-bold text-[#1a2332] mb-1">Exam Completed</h1>
+          <p className="text-sm text-gray-500 mb-6">
             {exam.title} &middot; {exam.course.title}
           </p>
           <div className="text-5xl font-bold mb-2">
-            <span
-              className={
-                (existingAttempt.score ?? 0) >= exam.passingScore
-                  ? "text-green-600"
-                  : "text-red-500"
-              }
-            >
+            <span className={passed ? "text-emerald-600" : "text-red-500"}>
               {existingAttempt.score}%
             </span>
           </div>
-          <p className="text-gray-500">
-            Passing score: {exam.passingScore}% &middot;{" "}
-            {(existingAttempt.score ?? 0) >= exam.passingScore
-              ? "Passed"
-              : "Not passed"}
+          <p className="text-sm text-gray-500">
+            Passing: {exam.passingScore}% &middot;{" "}
+            <span className={`font-medium ${passed ? "text-emerald-600" : "text-red-500"}`}>
+              {passed ? "Passed" : "Not passed"}
+            </span>
           </p>
           {existingAttempt.flagged && (
-            <div className="mt-4 bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm">
-              This attempt was flagged for suspicious activity (
-              {existingAttempt.tabSwitchCount} tab switches detected).
+            <div className="mt-5 flex items-center gap-2 bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm border border-red-100">
+              <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+              </svg>
+              Flagged for suspicious activity ({existingAttempt.tabSwitchCount} tab switches)
             </div>
           )}
+          <Link
+            href="/calendar"
+            className="inline-block mt-6 px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
+          >
+            Back to Schedule
+          </Link>
         </div>
       </div>
     );
@@ -82,26 +93,38 @@ export default async function ExamPage({
 
   if (!examStartable) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-10">
-          <h1 className="text-2xl font-bold mb-2">{exam.title}</h1>
-          <p className="text-gray-500 mb-6">{exam.course.title}</p>
-          <div className="text-lg text-gray-600">
-            Exam starts on{" "}
-            <span className="font-semibold">
-              {exam.scheduledAt.toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </span>
+      <div className="max-w-lg mx-auto pt-16">
+        <div className="bg-white rounded-xl border border-gray-100 p-8 text-center">
+          <div className="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
-          <p className="mt-4 text-sm text-gray-400">
-            Duration: {exam.duration} minutes &middot; {exam.questions.length}{" "}
-            questions &middot; Passing: {exam.passingScore}%
+          <h1 className="text-xl font-bold text-[#1a2332] mb-1">{exam.title}</h1>
+          <p className="text-sm text-gray-500 mb-6">{exam.course.title}</p>
+          <p className="text-sm text-gray-600 mb-2">Exam opens on</p>
+          <p className="text-lg font-semibold text-[#1a2332]">
+            {exam.scheduledAt.toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
           </p>
+          <div className="flex items-center justify-center gap-4 mt-5 text-xs text-gray-400">
+            <span>{exam.duration} min</span>
+            <span>&middot;</span>
+            <span>{exam.questions.length} questions</span>
+            <span>&middot;</span>
+            <span>Pass: {exam.passingScore}%</span>
+          </div>
+          <Link
+            href="/calendar"
+            className="inline-block mt-6 px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
+          >
+            Back to Schedule
+          </Link>
         </div>
       </div>
     );

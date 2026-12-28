@@ -25,111 +25,113 @@ export default async function AdminPage() {
     ]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+        <div>
+          <h1 className="text-2xl font-bold text-[#1a2332]">Admin Dashboard</h1>
+          <p className="text-sm text-gray-500 mt-1">Manage courses, exams, and student data</p>
+        </div>
         <div className="flex gap-3">
           <Link
             href="/admin/courses/new"
-            className="px-5 py-2.5 bg-[#d4a017] text-white rounded-lg font-medium hover:bg-[#b8860b] transition"
+            className="px-4 py-2 bg-[#c8961e] text-white rounded-lg text-sm font-medium hover:bg-[#a67c17] transition flex items-center gap-2"
           >
-            + New Course
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            New Course
           </Link>
           <Link
             href="/admin/exams/new"
-            className="px-5 py-2.5 bg-[#2c3e50] text-white rounded-lg font-medium hover:opacity-90 transition"
+            className="px-4 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition flex items-center gap-2"
           >
-            + New Exam
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+            New Exam
           </Link>
         </div>
       </div>
 
-      <div className="grid md:grid-cols-4 gap-6 mb-10">
+      {/* Stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {[
-          { label: "Students", value: totalStudents, color: "text-blue-600" },
-          { label: "Courses", value: totalCourses, color: "text-[#d4a017]" },
-          { label: "Exams", value: totalExams, color: "text-green-600" },
-          { label: "Enrollments", value: totalEnrollments, color: "text-purple-600" },
+          { label: "Students", value: totalStudents, icon: "👤", color: "text-blue-600 bg-blue-50" },
+          { label: "Courses", value: totalCourses, icon: "📚", color: "text-[#c8961e] bg-[#c8961e]/10" },
+          { label: "Exams", value: totalExams, icon: "📝", color: "text-emerald-600 bg-emerald-50" },
+          { label: "Enrollments", value: totalEnrollments, icon: "🎓", color: "text-purple-600 bg-purple-50" },
         ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
-          >
-            <div className={`text-3xl font-bold ${stat.color}`}>
-              {stat.value}
+          <div key={stat.label} className="bg-white rounded-xl border border-gray-100 p-5">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm text-gray-500">{stat.label}</span>
+              <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm ${stat.color}`}>
+                {stat.icon}
+              </span>
             </div>
-            <div className="text-gray-500 mt-1">{stat.label}</div>
+            <div className="text-3xl font-bold text-[#1a2332]">{stat.value}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="text-xl font-semibold mb-4">Recent Exam Attempts</h2>
+      {/* Recent Attempts */}
+      <div className="bg-white rounded-xl border border-gray-100">
+        <div className="px-6 py-4 border-b border-gray-100">
+          <h2 className="text-lg font-semibold text-[#1a2332]">Recent Exam Attempts</h2>
+        </div>
         {recentAttempts.length === 0 ? (
-          <p className="text-gray-500">No attempts yet.</p>
+          <div className="p-8 text-center">
+            <p className="text-sm text-gray-500">No attempts yet.</p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100">
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Student
-                  </th>
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Exam
-                  </th>
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Score
-                  </th>
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Status
-                  </th>
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Tab Switches
-                  </th>
-                  <th className="text-left py-3 px-2 font-medium text-gray-500">
-                    Date
-                  </th>
+                <tr className="border-b border-gray-100 bg-[#f8fafc]">
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Student</th>
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Exam</th>
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Score</th>
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Status</th>
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Tab Switches</th>
+                  <th className="text-left py-3 px-6 font-medium text-gray-500 text-xs uppercase tracking-wider">Date</th>
                 </tr>
               </thead>
               <tbody>
                 {recentAttempts.map((a) => (
-                  <tr key={a.id} className="border-b border-gray-50">
-                    <td className="py-3 px-2">
-                      <div>{a.user.name}</div>
-                      <div className="text-xs text-gray-400">
-                        {a.user.email}
+                  <tr key={a.id} className="border-b border-gray-50 hover:bg-[#f8fafc] transition">
+                    <td className="py-3 px-6">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-xs font-medium text-gray-500">
+                          {a.user.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <div className="font-medium text-[#1a2332]">{a.user.name}</div>
+                          <div className="text-xs text-gray-400">{a.user.email}</div>
+                        </div>
                       </div>
                     </td>
-                    <td className="py-3 px-2">{a.exam.title}</td>
-                    <td className="py-3 px-2 font-medium">
+                    <td className="py-3 px-6 text-gray-600">{a.exam.title}</td>
+                    <td className="py-3 px-6 font-semibold text-[#1a2332]">
                       {a.score !== null ? `${a.score}%` : "—"}
                     </td>
-                    <td className="py-3 px-2">
+                    <td className="py-3 px-6">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                        className={`px-2 py-1 rounded-md text-xs font-medium ${
                           a.status === "FLAGGED"
-                            ? "bg-red-100 text-red-700"
+                            ? "bg-red-50 text-red-600"
                             : a.status === "SUBMITTED"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-blue-100 text-blue-700"
+                            ? "bg-emerald-50 text-emerald-600"
+                            : "bg-blue-50 text-blue-600"
                         }`}
                       >
                         {a.status}
                       </span>
                     </td>
-                    <td className="py-3 px-2">
-                      <span
-                        className={
-                          a.tabSwitchCount > 0
-                            ? "text-red-500 font-medium"
-                            : ""
-                        }
-                      >
+                    <td className="py-3 px-6">
+                      <span className={a.tabSwitchCount > 0 ? "text-red-500 font-medium" : "text-gray-400"}>
                         {a.tabSwitchCount}
                       </span>
                     </td>
-                    <td className="py-3 px-2 text-gray-400">
+                    <td className="py-3 px-6 text-gray-400">
                       {new Date(a.startedAt).toLocaleDateString()}
                     </td>
                   </tr>
