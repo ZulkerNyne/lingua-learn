@@ -37,6 +37,37 @@ export default async function DashboardPage() {
 
   const completedCount = enrollments.filter((e) => e.status === "COMPLETED").length;
 
+  const courseResults = await prisma.examAttempt.findMany({
+    where: { userId: user.id, status: { in: ["SUBMITTED", "FLAGGED"] } },
+    include: {
+      exam: {
+        select: {
+          title: true,
+          passingScore: true,
+          course: { select: { id: true, title: true } },
+        },
+      },
+    },
+    orderBy: { submittedAt: "desc" },
+  });
+
+  const courseResultMap = new Map<
+    string,
+    { courseTitle: string; exams: { title: string; score: number; passed: boolean; flagged: boolean }[] }
+  >();
+  for (const a of courseResults) {
+    const cid = a.exam.course.id;
+    if (!courseResultMap.has(cid)) {
+      courseResultMap.set(cid, { courseTitle: a.exam.course.title, exams: [] });
+    }
+    courseResultMap.get(cid)!.exams.push({
+      title: a.exam.title,
+      score: a.score ?? 0,
+      passed: (a.score ?? 0) >= a.exam.passingScore,
+      flagged: a.status === "FLAGGED",
+    });
+  }
+
   return (
     <div className="max-w-6xl mx-auto">
       {/* Header */}
@@ -222,6 +253,72 @@ export default async function DashboardPage() {
           )}
         </div>
       </div>
+
+      {/* Course Results — Zad Academy style */}
+      {courseResultMap.size > 0 && (
+        <div className="mt-8">
+          <h2 className="text-lg font-semibold text-[#1a2332] mb-4">My Results</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from(courseResultMap.entries()).map(([cid, data]) => {
+              const allPassed = data.exams.every((e) => e.passed && !e.flagged);
+              const anyFlagged = data.exams.some((e) => e.flagged);
+              const avg = Math.round(
+                data.exams.reduce((s, e) => s + e.score, 0) / data.exams.length
+              );
+              return (
+                <div
+                  key={cid}
+                  className="bg-white rounded-xl border border-gray-100 overflow-hidden"
+                >
+                  <div
+                    className={`px-5 py-3 text-sm font-semibold text-white ${
+                      anyFlagged
+                        ? "bg-red-500"
+                        : allPassed
+                        ? "bg-emerald-600"
+                        : "bg-amber-500"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>{data.courseTitle}</span>
+                      <span className="text-xs opacity-80">
+                        {anyFlagged
+                          ? "Flagged"
+                          : allPassed
+                          ? "Passed"
+                          : "In Progress"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <div className="text-3xl font-bold text-[#1a2332] mb-3">
+                      {avg}%
+                    </div>
+                    <div className="space-y-2">
+                      {data.exams.map((ex, i) => (
+                        <div key={i} className="flex items-center justify-between text-sm">
+                          <span className="text-gray-600">{ex.title}</span>
+                          <span
+                            className={`font-medium ${
+                              ex.flagged
+                                ? "text-red-500"
+                                : ex.passed
+                                ? "text-emerald-600"
+                                : "text-red-500"
+                            }`}
+                          >
+                            {ex.flagged ? "Flagged" : `${ex.score}%`}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -80,12 +80,27 @@ export default async function ExamPage({
               Flagged for suspicious activity ({existingAttempt.tabSwitchCount} tab switches)
             </div>
           )}
-          <Link
-            href="/calendar"
-            className="inline-block mt-6 px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
-          >
-            Back to Schedule
-          </Link>
+          <div className="flex items-center justify-center gap-3 mt-6">
+            {passed && !existingAttempt.flagged && (
+              <a
+                href={`/api/certificates/${existingAttempt.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2 bg-[#c8961e] text-white rounded-lg text-sm font-medium hover:bg-[#a67c17] transition flex items-center gap-2"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download Certificate
+              </a>
+            )}
+            <Link
+              href="/calendar"
+              className="px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
+            >
+              Back to Schedule
+            </Link>
+          </div>
         </div>
       </div>
     );
