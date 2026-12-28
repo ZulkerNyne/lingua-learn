@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String
+  password       String
+  role           Role      @default(STUDENT)
+  avatar         String?
+  nationality    String?
+  language       String?
+  phone          String?
+  dateOfBirth    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  enrollments    Enrollment[]
+  examAttempts   ExamAttempt[]
+  payments       Payment[]
+  sessions       Session[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  token        String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id           String    @id @default(cuid())
+  title        String
+  description  String
+  semester     Int
+  imageUrl     String?
+  price        Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  lectures     Lecture[]
+  exams        Exam[]
+  enrollments  Enrollment[]
+  resources    Resource[]
+}
+
+model Lecture {
+  id           String   @id @default(cuid())
+  courseId      String
+  title        String
+  description  String?
+  videoUrl     String?
+  audioUrl     String?
+  orderIndex   Int
+  createdAt    DateTime @default(now())
+
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model Resource {
+  id           String       @id @default(cuid())
+  courseId      String
+  title        String
+  fileUrl      String
+  type         ResourceType @default(PDF)
+  createdAt    DateTime     @default(now())
+
+  course       Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model Enrollment {
+  id           String           @id @default(cuid())
+  userId       String
+  courseId      String
+  status       EnrollmentStatus @default(ACTIVE)
+  enrolledAt   DateTime         @default(now())
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course       Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model Exam {
+  id             String        @id @default(cuid())
+  courseId        String
+  title          String
+  description    String?
+  scheduledAt    DateTime
+  duration       Int           // minutes
+  passingScore   Int           @default(60)
+  isActive       Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+
+  course         Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  questions      Question[]
+  attempts       ExamAttempt[]
+}
+
+model Question {
+  id           String     @id @default(cuid())
+  examId       String
+  text         String
+  type         QuestionType @default(MCQ)
+  options      Json?
+  correctAnswer String
+  points       Int        @default(1)
+  orderIndex   Int
+
+  exam         Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers      Answer[]
+}
+
+model ExamAttempt {
+  id             String        @id @default(cuid())
+  userId         String
+  examId         String
+  startedAt      DateTime      @default(now())
+  submittedAt    DateTime?
+  score          Int?
+  status         AttemptStatus @default(IN_PROGRESS)
+  tabSwitchCount Int           @default(0)
+  flagged        Boolean       @default(false)
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam           Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers        Answer[]
+
+  @@unique([userId, examId])
+}
+
+model Answer {
+  id            String      @id @default(cuid())
+  attemptId     String
+  questionId    String
+  answer        String
+  isCorrect     Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+
+  attempt       ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question      Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  userId           String
+  stripeSessionId  String        @unique
+  amount           Int
+  currency         String        @default("usd")
+  status           PaymentStatus @default(PENDING)
+  description      String?
+  createdAt        DateTime      @default(now())
+
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  DROPPED
+}
+
+enum ResourceType {
+  PDF
+  VIDEO
+  AUDIO
+  DOCUMENT
+}
+
+enum QuestionType {
+  MCQ
+  TRUE_FALSE
+  SHORT_ANSWER
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+  FLAGGED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
