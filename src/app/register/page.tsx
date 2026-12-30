@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import HeroStudent from "@/components/illustrations/HeroStudent";
+/* eslint-disable @next/next/no-img-element */
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -55,7 +55,7 @@ export default function RegisterPage() {
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-200 rounded-full blur-3xl" />
         </div>
         <div className="relative z-10 flex flex-col justify-center items-center w-full px-16">
-          <HeroStudent className="w-full max-w-sm mb-8 animate-float" />
+          <img src="/illustrations/teacher.svg" alt="Teacher illustration" className="w-full max-w-sm mb-8 animate-float" />
           <h2 className="text-2xl font-bold text-secondary text-center mb-3">
             Start your learning journey
           </h2>

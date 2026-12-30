@@ -3,8 +3,17 @@
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
-import HeroStudent from "@/components/illustrations/HeroStudent";
-import StudyGroup from "@/components/illustrations/StudyGroup";
+/* eslint-disable @next/next/no-img-element */
+import {
+  AqeedahIcon,
+  FiqhIcon,
+  ArabicIcon,
+  HadithIcon,
+  TafsirIcon,
+  SeerahIcon,
+  TajweedIcon,
+  HistoryIcon,
+} from "@/components/illustrations/CategoryIcons";
 
 function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -31,14 +40,14 @@ function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string })
 }
 
 const categories = [
-  { title: "Aqeedah", desc: "Study the fundamentals of Islamic creed and belief system.", color: "bg-purple-100", iconBg: "bg-gradient-to-br from-purple-500 to-indigo-600", icon: "📖" },
-  { title: "Fiqh", desc: "Islamic jurisprudence covering worship, transactions, and daily life.", color: "bg-pink-100", iconBg: "bg-gradient-to-br from-pink-500 to-rose-500", icon: "⚖️" },
-  { title: "Arabic", desc: "Learn Arabic fundamentals including grammar, vocabulary, and reading.", color: "bg-sky-100", iconBg: "bg-gradient-to-br from-sky-500 to-cyan-500", icon: "🗣️" },
-  { title: "Hadith", desc: "Study of Prophetic traditions, authentication and categorization.", color: "bg-green-100", iconBg: "bg-gradient-to-br from-green-500 to-emerald-500", icon: "📜" },
-  { title: "Tafsir", desc: "Quranic exegesis covering interpretation and understanding.", color: "bg-amber-100", iconBg: "bg-gradient-to-br from-amber-500 to-orange-500", icon: "📚" },
-  { title: "Seerah", desc: "The biography of Prophet Muhammad (peace be upon him).", color: "bg-rose-100", iconBg: "bg-gradient-to-br from-rose-500 to-red-500", icon: "🌙" },
-  { title: "Tajweed", desc: "Rules of proper Quranic recitation and pronunciation.", color: "bg-teal-100", iconBg: "bg-gradient-to-br from-teal-500 to-emerald-600", icon: "🎙️" },
-  { title: "History", desc: "Islamic civilization, contributions, and historical events.", color: "bg-indigo-100", iconBg: "bg-gradient-to-br from-indigo-500 to-violet-600", icon: "🏛️" },
+  { title: "Aqeedah", desc: "Study the fundamentals of Islamic creed and belief system.", color: "bg-purple-50", hoverBorder: "hover:border-purple-300", Icon: AqeedahIcon },
+  { title: "Fiqh", desc: "Islamic jurisprudence covering worship, transactions, and daily life.", color: "bg-pink-50", hoverBorder: "hover:border-pink-300", Icon: FiqhIcon },
+  { title: "Arabic", desc: "Learn Arabic fundamentals including grammar, vocabulary, and reading.", color: "bg-sky-50", hoverBorder: "hover:border-sky-300", Icon: ArabicIcon },
+  { title: "Hadith", desc: "Study of Prophetic traditions, authentication and categorization.", color: "bg-green-50", hoverBorder: "hover:border-green-300", Icon: HadithIcon },
+  { title: "Tafsir", desc: "Quranic exegesis covering interpretation and understanding.", color: "bg-amber-50", hoverBorder: "hover:border-amber-300", Icon: TafsirIcon },
+  { title: "Seerah", desc: "The biography of Prophet Muhammad (peace be upon him).", color: "bg-rose-50", hoverBorder: "hover:border-rose-300", Icon: SeerahIcon },
+  { title: "Tajweed", desc: "Rules of proper Quranic recitation and pronunciation.", color: "bg-teal-50", hoverBorder: "hover:border-teal-300", Icon: TajweedIcon },
+  { title: "History", desc: "Islamic civilization, contributions, and historical events.", color: "bg-indigo-50", hoverBorder: "hover:border-indigo-300", Icon: HistoryIcon },
 ];
 
 const features = [
@@ -68,31 +77,32 @@ const features = [
 export default function LandingClient() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      {/* Top Nav */}
+      {/* Top Nav — Oxzon style with centered links */}
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-purple-100"
+        className="bg-white sticky top-0 z-50 border-b border-gray-100"
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center font-bold text-white shadow-md">
               L
             </div>
-            <span className="text-lg font-semibold text-secondary tracking-tight">
+            <span className="text-lg font-bold text-secondary tracking-tight">
               LinguaLearn
             </span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/" className="text-sm font-medium text-secondary hover:text-primary transition">Home</Link>
-            <Link href="/courses" className="text-sm font-medium text-muted hover:text-primary transition">Categories</Link>
-            <Link href="#about" className="text-sm font-medium text-muted hover:text-primary transition">About</Link>
-            <Link href="#contact" className="text-sm font-medium text-muted hover:text-primary transition">Contact Us</Link>
+            <Link href="/courses" className="text-sm font-medium text-gray-500 hover:text-primary transition">Categories</Link>
+            <Link href="#about" className="text-sm font-medium text-gray-500 hover:text-primary transition">About</Link>
+            <Link href="#contact" className="text-sm font-medium text-gray-500 hover:text-primary transition">Contact Us</Link>
+            <Link href="#" className="text-sm font-medium text-gray-500 hover:text-primary transition">Blogs</Link>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/login" className="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition">Log In</Link>
-            <Link href="/register" className="px-5 py-2 text-sm font-medium bg-primary text-white rounded-full hover:bg-primary-dark transition shadow-md shadow-primary/20 hover:shadow-lg hover:-translate-y-0.5 transform">
+            <Link href="/register" className="px-5 py-2 text-sm font-medium bg-white text-secondary rounded-full hover:bg-primary hover:text-white transition border border-gray-200 hover:border-primary">
               Get Started
             </Link>
           </div>
@@ -100,129 +110,103 @@ export default function LandingClient() {
       </motion.nav>
 
       <main className="flex-1">
-        {/* Hero */}
+        {/* Hero — Oxzon-style with large illustration on right */}
         <section className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-          <div className="absolute inset-0">
-            <motion.div
-              animate={{ x: [0, 20, 0], y: [0, -15, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-20 left-20 w-72 h-72 bg-purple-300/30 rounded-full blur-3xl"
-            />
-            <motion.div
-              animate={{ x: [0, -15, 0], y: [0, 20, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-10 right-20 w-96 h-96 bg-pink-200/30 rounded-full blur-3xl"
-            />
-            <motion.div
-              animate={{ x: [0, 10, 0], y: [0, 10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-40 right-40 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl"
-            />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full text-sm text-primary font-medium mb-6 shadow-sm"
-                >
-                  <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                  Now enrolling for 2027 semester
-                </motion.div>
+          <div className="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div className="relative z-10">
                 <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                  className="text-4xl lg:text-6xl font-bold text-secondary leading-tight mb-6"
+                  transition={{ delay: 0.2, duration: 0.6 }}
+                  className="text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary leading-tight mb-6"
                 >
                   Get Free
                   <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-pink-500">Islamic Education</span>
+                  <span className="text-primary">Education</span>
                 </motion.h1>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="text-lg text-muted leading-relaxed mb-8 max-w-lg"
+                  transition={{ delay: 0.4, duration: 0.5 }}
+                  className="text-base lg:text-lg text-gray-500 leading-relaxed mb-8 max-w-md"
                 >
-                  Get free education and high quality Islamic courses to help you advance in your knowledge. Learn Aqeedah, Fiqh, Arabic, and more.
+                  Get Free Education And high quality Islamic educational system to help you advance in your knowledge. Learn Aqeedah, Fiqh, Arabic, and more.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.5 }}
-                  className="flex flex-wrap gap-4"
+                  transition={{ delay: 0.6, duration: 0.5 }}
                 >
                   <Link
                     href="/register"
-                    className="px-8 py-3.5 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1 transform duration-300"
+                    className="inline-flex items-center gap-2 px-8 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transform duration-300"
                   >
                     Learn More
-                  </Link>
-                  <Link
-                    href="/courses"
-                    className="px-8 py-3.5 bg-white text-secondary font-semibold rounded-full hover:bg-purple-50 transition border border-purple-200 hover:border-primary/40 hover:shadow-md hover:-translate-y-1 transform duration-300"
-                  >
-                    Browse Courses
                   </Link>
                 </motion.div>
               </div>
               <motion.div
-                initial={{ opacity: 0, scale: 0.85, x: 40 }}
+                initial={{ opacity: 0, scale: 0.9, x: 30 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" }}
-                className="flex justify-center"
+                transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" as const }}
+                className="flex justify-center relative"
               >
-                <motion.div
-                  animate={{ y: [0, -12, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <HeroStudent className="w-full max-w-md drop-shadow-2xl" />
-                </motion.div>
+                <img src="/illustrations/learning.svg" alt="Student learning" className="w-full max-w-lg xl:max-w-xl drop-shadow-2xl" />
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Categories */}
-        <section className="py-20 px-6 bg-white">
+        {/* Categories — Oxzon-style with vertical label and illustrated cards */}
+        <section className="py-16 lg:py-20 px-6 bg-white">
           <div className="max-w-7xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center gap-4 mb-12"
-            >
-              <div className="w-1.5 h-10 bg-gradient-to-b from-primary to-pink-500 rounded-full" />
-              <div>
-                <h2 className="text-3xl font-bold text-secondary">Categories</h2>
-                <p className="text-muted text-sm mt-1">Explore our diverse range of Islamic courses</p>
+            <div className="flex gap-8 lg:gap-12">
+              {/* Vertical "Categories" label like Oxzon */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="hidden lg:flex items-start pt-4"
+              >
+                <div className="flex items-center gap-3" style={{ writingMode: "vertical-lr", transform: "rotate(180deg)" }}>
+                  <div className="w-1.5 h-8 bg-gradient-to-b from-primary to-pink-500 rounded-full" />
+                  <span className="text-2xl font-bold text-secondary tracking-wider">Categories</span>
+                </div>
+              </motion.div>
+
+              {/* Mobile/tablet header */}
+              <div className="lg:hidden mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-1.5 h-8 bg-gradient-to-b from-primary to-pink-500 rounded-full" />
+                  <h2 className="text-2xl font-bold text-secondary">Categories</h2>
+                </div>
               </div>
-            </motion.div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {categories.map((cat, i) => (
-                <motion.div
-                  key={cat.title}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                >
-                  <Link
-                    href="/courses"
-                    className={`block ${cat.color} rounded-2xl p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group border border-transparent hover:border-white`}
+
+              {/* Category cards grid */}
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {categories.map((cat, i) => (
+                  <motion.div
+                    key={cat.title}
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.06, duration: 0.4 }}
                   >
-                    <div className={`w-12 h-12 ${cat.iconBg} rounded-xl flex items-center justify-center text-xl mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                      {cat.icon}
-                    </div>
-                    <h3 className="text-lg font-semibold text-secondary mb-2 group-hover:text-primary transition">{cat.title}</h3>
-                    <p className="text-sm text-muted leading-relaxed">{cat.desc}</p>
-                  </Link>
-                </motion.div>
-              ))}
+                    <Link
+                      href="/courses"
+                      className={`block ${cat.color} rounded-2xl p-5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group border border-transparent ${cat.hoverBorder} h-full`}
+                    >
+                      <div className="w-full aspect-square max-w-[100px] mb-4 group-hover:scale-105 transition-transform duration-300">
+                        <cat.Icon className="w-full h-full" />
+                      </div>
+                      <h3 className="text-base font-bold text-secondary mb-2 group-hover:text-primary transition">{cat.title}</h3>
+                      <p className="text-sm text-gray-500 leading-relaxed">{cat.desc}</p>
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -272,7 +256,7 @@ export default function LandingClient() {
               <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">
                 Everything You Need to Succeed
               </h2>
-              <p className="text-muted text-lg max-w-2xl mx-auto">
+              <p className="text-gray-500 text-lg max-w-2xl mx-auto">
                 A complete learning platform built for Islamic education
               </p>
             </motion.div>
@@ -292,7 +276,7 @@ export default function LandingClient() {
                   <h3 className="text-xl font-semibold text-secondary mb-3 group-hover:text-primary transition">
                     {f.title}
                   </h3>
-                  <p className="text-muted leading-relaxed">{f.desc}</p>
+                  <p className="text-gray-500 leading-relaxed">{f.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -314,12 +298,12 @@ export default function LandingClient() {
                 <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">
                   Ready to Start Your Journey?
                 </h2>
-                <p className="text-muted text-lg mb-8 max-w-lg">
+                <p className="text-gray-500 text-lg mb-8 max-w-lg">
                   Create your free account and begin learning today. Join our community of students seeking knowledge.
                 </p>
                 <Link
                   href="/register"
-                  className="inline-block px-8 py-3.5 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1 transform duration-300"
+                  className="inline-block px-8 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1 transform duration-300"
                 >
                   Create Free Account
                 </Link>
@@ -335,7 +319,7 @@ export default function LandingClient() {
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <StudyGroup className="w-full max-w-sm drop-shadow-xl" />
+                  <img src="/illustrations/education.svg" alt="Study group" className="w-full max-w-sm drop-shadow-xl" />
                 </motion.div>
               </motion.div>
             </motion.div>

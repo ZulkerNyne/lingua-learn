@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import LoginIllustration from "@/components/illustrations/LoginIllustration";
+/* eslint-disable @next/next/no-img-element */
 
 export default function LoginPage() {
   const router = useRouter();
@@ -47,7 +47,7 @@ export default function LoginPage() {
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-200 rounded-full blur-3xl" />
         </div>
         <div className="relative z-10 flex flex-col justify-center items-center w-full px-16">
-          <LoginIllustration className="w-full max-w-sm mb-8 animate-float" />
+          <img src="/illustrations/reading.svg" alt="Student reading" className="w-full max-w-sm mb-8 animate-float" />
           <h2 className="text-2xl font-bold text-secondary text-center mb-3">
             Continue your learning journey
           </h2>
