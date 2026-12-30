@@ -70,15 +70,8 @@ export default function LandingClient() {
   const [activeTrack, setActiveTrack] = useState<"student" | "certification" | "teacher">("student");
   const [modalCourse, setModalCourse] = useState<string | null>(null);
   const [showEnroll, setShowEnroll] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-
   const track = tracks[activeTrack];
   const courseData = modalCourse ? courseDetails[modalCourse] : null;
-
-  const filteredOut = (keywords: string) => {
-    if (!searchQuery.trim()) return false;
-    return !keywords.toLowerCase().includes(searchQuery.toLowerCase());
-  };
 
   return (
     <div className="min-h-screen p-3 sm:p-6 flex items-center justify-center bg-gray-100">
@@ -100,8 +93,13 @@ export default function LandingClient() {
               <span>LinguaLearn</span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
-              <a href="#courses" className="hover:text-zinc-900 transition">Check Courses</a>
+            <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-600">
+              <a href="#courses" className="hover:text-zinc-900 transition inline-flex items-center gap-1">
+                Explore Courses <span aria-hidden>→</span>
+              </a>
+              <Link href="/register" className="border border-zinc-300 hover:border-zinc-400 text-zinc-700 px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                Join Our Academy
+              </Link>
               <button onClick={() => setModalCourse("certificates")} className="hover:text-zinc-900 transition">Certificates</button>
               <Link href="/login" className="hover:text-zinc-900 transition">Sign In</Link>
               <Link href="/register" className="bg-zinc-900 hover:bg-zinc-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">
@@ -136,41 +134,7 @@ export default function LandingClient() {
                 Explore our <strong className="text-zinc-600">Free</strong> and <strong className="text-zinc-600">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
               </p>
 
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <a href="#courses" className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition inline-flex items-center gap-2">
-                  Explore Courses <span aria-hidden>→</span>
-                </a>
-                <Link href="/register" className="border border-zinc-300 hover:border-zinc-400 text-zinc-700 text-sm font-semibold px-6 py-2.5 rounded-full transition">
-                  Join Our Academy
-                </Link>
-              </div>
 
-              <div className="flex items-center justify-center gap-6 text-xs text-zinc-500">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#40BF93]" /> Free Courses
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#468FF2]" /> Paid Courses
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#FF7D6B]" /> Learn at Your Own Pace
-                </span>
-              </div>
-
-              {/* Search Bar */}
-              <div className="relative flex items-center bg-white border border-zinc-200 rounded-full p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-zinc-900/10 max-w-xl mx-auto mt-6">
-                <svg className="w-5 h-5 text-zinc-400 ml-4 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
-                <input
-                  type="text"
-                  placeholder="Search Arabic Grammar, Tajweed, Fard Uloom, Aalimah..."
-                  className="w-full bg-transparent text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none py-2"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-                <button className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition shrink-0">
-                  Search
-                </button>
-              </div>
             </motion.div>
 
             {/* Bento Grid */}
@@ -184,7 +148,7 @@ export default function LandingClient() {
                   transition={{ delay: 0.15 }}
                   whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
                   onClick={() => setModalCourse("aqeedah")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#67CCF6] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("aqeedah creed belief") ? "opacity-30 scale-[0.98]" : ""}`}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#67CCF6] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
                 >
                   <div className="flex justify-end"><IconSVG name="sparkles" /></div>
                   <div>
@@ -201,7 +165,7 @@ export default function LandingClient() {
                   transition={{ delay: 0.2 }}
                   whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
                   onClick={() => setModalCourse("fiqh")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#FF7D6B] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("fiqh jurisprudence worship") ? "opacity-30 scale-[0.98]" : ""}`}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#FF7D6B] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
                 >
                   <div className="flex justify-end"><IconSVG name="scale" /></div>
                   <div>
@@ -218,7 +182,7 @@ export default function LandingClient() {
                   transition={{ delay: 0.25 }}
                   whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
                   onClick={() => setModalCourse("bundle")}
-                  className={`col-span-2 cursor-pointer rounded-3xl p-6 bg-[#B2E1E8] text-zinc-900 flex flex-col justify-between min-h-[160px] relative overflow-hidden text-left transition-all ${filteredOut("hadith tafsir seerah history") ? "opacity-30 scale-[0.98]" : ""}`}
+                  className={`col-span-2 cursor-pointer rounded-3xl p-6 bg-[#B2E1E8] text-zinc-900 flex flex-col justify-between min-h-[160px] relative overflow-hidden text-left transition-all `}
                 >
                   <div>
                     <h3 className="font-bold text-lg leading-snug">
@@ -270,7 +234,7 @@ export default function LandingClient() {
                   transition={{ delay: 0.35 }}
                   whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
                   onClick={() => setModalCourse("arabic")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#468FF2] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("arabic grammar vocab") ? "opacity-30 scale-[0.98]" : ""}`}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#468FF2] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
                 >
                   <div className="flex justify-end"><IconSVG name="languages" /></div>
                   <div>
@@ -287,7 +251,7 @@ export default function LandingClient() {
                   transition={{ delay: 0.4 }}
                   whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
                   onClick={() => setModalCourse("tajweed")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#33C48D] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("tajweed quran recitation") ? "opacity-30 scale-[0.98]" : ""}`}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#33C48D] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
                 >
                   <div className="flex justify-end"><IconSVG name="audio" /></div>
                   <div>
