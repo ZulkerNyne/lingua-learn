@@ -1,25 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #c8961e;
-  --color-primary-dark: #a67c17;
-  --color-primary-light: #f5e6c0;
-  --color-secondary: #1a2332;
-  --color-secondary-light: #243447;
-  --color-accent: #0066cc;
+  --color-primary: #7c3aed;
+  --color-primary-dark: #6d28d9;
+  --color-primary-light: #ede9fe;
+  --color-secondary: #1e1b4b;
+  --color-secondary-light: #312e81;
+  --color-accent: #f59e0b;
+  --color-accent-light: #fef3c7;
   --color-success: #059669;
+  --color-success-light: #d1fae5;
   --color-danger: #dc2626;
+  --color-danger-light: #fee2e2;
   --color-warning: #d97706;
+  --color-warning-light: #fef3c7;
   --color-surface: #ffffff;
-  --color-surface-hover: #f8fafc;
-  --color-border: #e2e8f0;
-  --color-muted: #64748b;
+  --color-surface-hover: #faf5ff;
+  --color-border: #e9d5ff;
+  --color-muted: #6b7280;
+  --color-pink: #ec4899;
+  --color-pink-light: #fce7f3;
+  --color-mint: #10b981;
+  --color-mint-light: #d1fae5;
+  --color-peach: #f97316;
+  --color-peach-light: #fff7ed;
+  --color-sky: #0ea5e9;
+  --color-sky-light: #e0f2fe;
 }
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  background: #f5f3ff;
+  color: #1e1b4b;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -30,9 +42,39 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c4b5fd;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8b5cf6;
 }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }

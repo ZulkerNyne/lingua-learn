@@ -38,14 +38,14 @@ export default async function ExamPage({
     const passed = (existingAttempt.score ?? 0) >= exam.passingScore;
     return (
       <div className="max-w-lg mx-auto pt-16">
-        <div className="bg-white rounded-xl border border-gray-100 p-8 text-center">
+        <div className="bg-white rounded-2xl border border-purple-100 p-8 text-center shadow-sm">
           <div
-            className={`w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4 ${
-              passed ? "bg-emerald-50" : "bg-red-50"
+            className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${
+              passed ? "bg-success-light" : "bg-danger-light"
             }`}
           >
             <svg
-              className={`w-8 h-8 ${passed ? "text-emerald-600" : "text-red-500"}`}
+              className={`w-8 h-8 ${passed ? "text-success" : "text-danger"}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -57,23 +57,23 @@ export default async function ExamPage({
               )}
             </svg>
           </div>
-          <h1 className="text-xl font-bold text-[#1a2332] mb-1">Exam Completed</h1>
-          <p className="text-sm text-gray-500 mb-6">
+          <h1 className="text-xl font-bold text-secondary mb-1">Exam Completed</h1>
+          <p className="text-sm text-muted mb-6">
             {exam.title} &middot; {exam.course.title}
           </p>
           <div className="text-5xl font-bold mb-2">
-            <span className={passed ? "text-emerald-600" : "text-red-500"}>
+            <span className={passed ? "text-success" : "text-danger"}>
               {existingAttempt.score}%
             </span>
           </div>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Passing: {exam.passingScore}% &middot;{" "}
-            <span className={`font-medium ${passed ? "text-emerald-600" : "text-red-500"}`}>
+            <span className={`font-medium ${passed ? "text-success" : "text-danger"}`}>
               {passed ? "Passed" : "Not passed"}
             </span>
           </p>
           {existingAttempt.flagged && (
-            <div className="mt-5 flex items-center gap-2 bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm border border-red-100">
+            <div className="mt-5 flex items-center gap-2 bg-danger-light text-danger px-4 py-3 rounded-xl text-sm border border-red-200">
               <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
               </svg>
@@ -86,7 +86,7 @@ export default async function ExamPage({
                 href={`/api/certificates/${existingAttempt.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2 bg-[#c8961e] text-white rounded-lg text-sm font-medium hover:bg-[#a67c17] transition flex items-center gap-2"
+                className="px-5 py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary-dark transition shadow-md shadow-primary/30 flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -96,7 +96,7 @@ export default async function ExamPage({
             )}
             <Link
               href="/calendar"
-              className="px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
+              className="px-5 py-2.5 bg-secondary text-white rounded-full text-sm font-medium hover:bg-secondary-light transition"
             >
               Back to Schedule
             </Link>
@@ -109,16 +109,16 @@ export default async function ExamPage({
   if (!examStartable) {
     return (
       <div className="max-w-lg mx-auto pt-16">
-        <div className="bg-white rounded-xl border border-gray-100 p-8 text-center">
-          <div className="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-white rounded-2xl border border-purple-100 p-8 text-center shadow-sm">
+          <div className="w-16 h-16 bg-sky-light rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <h1 className="text-xl font-bold text-[#1a2332] mb-1">{exam.title}</h1>
-          <p className="text-sm text-gray-500 mb-6">{exam.course.title}</p>
-          <p className="text-sm text-gray-600 mb-2">Exam opens on</p>
-          <p className="text-lg font-semibold text-[#1a2332]">
+          <h1 className="text-xl font-bold text-secondary mb-1">{exam.title}</h1>
+          <p className="text-sm text-muted mb-6">{exam.course.title}</p>
+          <p className="text-sm text-muted mb-2">Exam opens on</p>
+          <p className="text-lg font-semibold text-secondary">
             {exam.scheduledAt.toLocaleDateString("en-US", {
               weekday: "long",
               month: "long",
@@ -127,7 +127,7 @@ export default async function ExamPage({
               minute: "2-digit",
             })}
           </p>
-          <div className="flex items-center justify-center gap-4 mt-5 text-xs text-gray-400">
+          <div className="flex items-center justify-center gap-4 mt-5 text-xs text-muted">
             <span>{exam.duration} min</span>
             <span>&middot;</span>
             <span>{exam.questions.length} questions</span>
@@ -136,7 +136,7 @@ export default async function ExamPage({
           </div>
           <Link
             href="/calendar"
-            className="inline-block mt-6 px-5 py-2 bg-[#1a2332] text-white rounded-lg text-sm font-medium hover:bg-[#243447] transition"
+            className="inline-block mt-6 px-5 py-2.5 bg-secondary text-white rounded-full text-sm font-medium hover:bg-secondary-light transition"
           >
             Back to Schedule
           </Link>

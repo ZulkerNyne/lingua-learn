@@ -76,9 +76,9 @@ export default function Sidebar({ user }: SidebarProps) {
 
   const sidebarContent = (
     <div className="flex flex-col h-full">
-      <div className="p-4 border-b border-white/10">
+      <div className="p-4 border-b border-purple-800/30">
         <Link href="/dashboard" className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#c8961e] rounded-lg flex items-center justify-center font-bold text-lg text-white shrink-0">
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center font-bold text-lg text-white shrink-0 shadow-lg shadow-primary/30">
             L
           </div>
           {!collapsed && (
@@ -95,10 +95,10 @@ export default function Sidebar({ user }: SidebarProps) {
             key={item.href}
             href={item.href}
             onClick={() => setMobileOpen(false)}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
               isActive(item.href)
-                ? "bg-[#c8961e] text-white shadow-sm"
-                : "text-white/70 hover:bg-white/10 hover:text-white"
+                ? "bg-primary text-white shadow-md shadow-primary/30"
+                : "text-white/60 hover:bg-white/10 hover:text-white"
             }`}
           >
             <span className="shrink-0">{item.icon}</span>
@@ -107,9 +107,9 @@ export default function Sidebar({ user }: SidebarProps) {
         ))}
       </nav>
 
-      <div className="p-3 border-t border-white/10">
+      <div className="p-3 border-t border-purple-800/30">
         <div className={`flex items-center gap-3 px-3 py-2 ${collapsed ? "justify-center" : ""}`}>
-          <div className="w-9 h-9 bg-[#c8961e]/30 rounded-full flex items-center justify-center text-[#c8961e] font-semibold text-sm shrink-0">
+          <div className="w-9 h-9 bg-primary/30 rounded-full flex items-center justify-center text-purple-200 font-semibold text-sm shrink-0">
             {user?.name?.charAt(0).toUpperCase() || "U"}
           </div>
           {!collapsed && (
@@ -117,7 +117,7 @@ export default function Sidebar({ user }: SidebarProps) {
               <div className="text-sm font-medium text-white truncate">
                 {user?.name}
               </div>
-              <div className="text-xs text-white/50 truncate">
+              <div className="text-xs text-white/40 truncate">
                 {user?.email}
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function Sidebar({ user }: SidebarProps) {
         </div>
         <button
           onClick={handleLogout}
-          className={`mt-2 w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:bg-white/10 hover:text-white transition ${
+          className={`mt-2 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/50 hover:bg-white/10 hover:text-white transition ${
             collapsed ? "justify-center" : ""
           }`}
         >
@@ -141,14 +141,14 @@ export default function Sidebar({ user }: SidebarProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-[#1a2332] z-40 flex items-center px-4 gap-3">
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-secondary z-40 flex items-center px-4 gap-3">
         <button onClick={() => setMobileOpen(true)} className="text-white p-1">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-[#c8961e] rounded-lg flex items-center justify-center font-bold text-sm text-white">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-sm text-white">
             L
           </div>
           <span className="font-semibold text-white">LinguaLearn</span>
@@ -158,14 +158,14 @@ export default function Sidebar({ user }: SidebarProps) {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-40"
+          className="lg:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       {/* Mobile sidebar */}
       <div
-        className={`lg:hidden fixed top-0 left-0 bottom-0 w-64 bg-[#1a2332] z-50 transform transition-transform ${
+        className={`lg:hidden fixed top-0 left-0 bottom-0 w-64 bg-secondary z-50 transform transition-transform ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -174,17 +174,17 @@ export default function Sidebar({ user }: SidebarProps) {
 
       {/* Desktop sidebar */}
       <div
-        className={`hidden lg:flex flex-col fixed top-0 left-0 bottom-0 bg-[#1a2332] z-30 transition-all ${
+        className={`hidden lg:flex flex-col fixed top-0 left-0 bottom-0 bg-secondary z-30 transition-all ${
           collapsed ? "w-[72px]" : "w-60"
         }`}
       >
         {sidebarContent}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute -right-3 top-20 w-6 h-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition"
+          className="absolute -right-3 top-20 w-6 h-6 bg-white border border-purple-200 rounded-full flex items-center justify-center shadow-md hover:bg-purple-50 transition"
         >
           <svg
-            className={`w-3 h-3 text-gray-500 transition-transform ${collapsed ? "rotate-180" : ""}`}
+            className={`w-3 h-3 text-primary transition-transform ${collapsed ? "rotate-180" : ""}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

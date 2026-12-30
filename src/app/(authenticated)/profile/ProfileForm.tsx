@@ -21,7 +21,7 @@ export default function ProfileForm({ user }: ProfileFormProps) {
   const [phone, setPhone] = useState(user.phone || "");
 
   const inputClass =
-    "w-full px-4 py-2.5 bg-[#f8fafc] border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#c8961e]/30 focus:border-[#c8961e] outline-none transition text-sm";
+    "w-full px-4 py-2.5 bg-purple-50/50 border border-purple-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition text-sm";
 
   if (!editing) {
     return (
@@ -40,16 +40,16 @@ export default function ProfileForm({ user }: ProfileFormProps) {
             },
           ].map((field) => (
             <div key={field.label} className="py-2">
-              <div className="text-xs text-gray-400 uppercase tracking-wider mb-1">
+              <div className="text-xs text-muted uppercase tracking-wider mb-1">
                 {field.label}
               </div>
-              <div className="text-[#1a2332] font-medium">{field.value}</div>
+              <div className="text-secondary font-medium">{field.value}</div>
             </div>
           ))}
         </div>
         <button
           onClick={() => setEditing(true)}
-          className="mt-5 px-5 py-2 bg-[#c8961e] text-white rounded-lg text-sm font-medium hover:bg-[#a67c17] transition"
+          className="mt-5 px-6 py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary-dark transition shadow-md shadow-primary/30"
         >
           Edit Profile
         </button>
@@ -72,32 +72,32 @@ export default function ProfileForm({ user }: ProfileFormProps) {
       className="space-y-4"
     >
       <div>
-        <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Name</label>
+        <label className="block text-sm font-medium text-secondary mb-1.5">Name</label>
         <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Nationality</label>
+        <label className="block text-sm font-medium text-secondary mb-1.5">Nationality</label>
         <input type="text" value={nationality} onChange={(e) => setNationality(e.target.value)} className={inputClass} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Language</label>
+        <label className="block text-sm font-medium text-secondary mb-1.5">Language</label>
         <input type="text" value={language} onChange={(e) => setLanguage(e.target.value)} className={inputClass} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Phone</label>
+        <label className="block text-sm font-medium text-secondary mb-1.5">Phone</label>
         <input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
       </div>
       <div className="flex gap-3">
         <button
           type="submit"
-          className="flex-1 bg-[#c8961e] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#a67c17] transition"
+          className="flex-1 bg-primary text-white py-2.5 rounded-xl text-sm font-medium hover:bg-primary-dark transition shadow-md shadow-primary/30"
         >
           Save Changes
         </button>
         <button
           type="button"
           onClick={() => setEditing(false)}
-          className="flex-1 border border-gray-200 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition"
+          className="flex-1 border border-purple-200 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-purple-50 transition"
         >
           Cancel
         </button>
