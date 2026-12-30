@@ -1,688 +1,440 @@
 "use client";
 
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRef, useEffect, useState } from "react";
+import { useState } from "react";
 /* eslint-disable @next/next/no-img-element */
-import {
-  AqeedahIcon,
-  FiqhIcon,
-  ArabicIcon,
-  HadithIcon,
-  TafsirIcon,
-  SeerahIcon,
-  TajweedIcon,
-  HistoryIcon,
-} from "@/components/illustrations/CategoryIcons";
 
-function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
+const courses = [
+  { key: "aqeedah", title: "Aqeedah", sub: "Core Beliefs & Creed", lessons: 18, color: "bg-[#67CCF6]", icon: "sparkles" },
+  { key: "fiqh", title: "Fiqh", sub: "Jurisprudence & Worship", lessons: 24, color: "bg-[#FF7D6B]", icon: "scale" },
+  { key: "arabic", title: "Arabic", sub: "Grammar & Vocab", lessons: 32, color: "bg-[#468FF2]", icon: "languages" },
+  { key: "tajweed", title: "Tajweed", sub: "Recitation & Rules", lessons: 20, color: "bg-[#33C48D]", icon: "audio" },
+];
 
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const step = Math.ceil(end / 40);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
-    }, 30);
-    return () => clearInterval(timer);
-  }, [inView, end]);
+const tracks = {
+  student: {
+    label: "New Student",
+    price: "Free",
+    features: [
+      "Access foundational video lectures & PDF notes",
+      "Personal progress tracker across all 8 sciences",
+      "Upgrade anytime via Stripe for proctored exams",
+    ],
+  },
+  certification: {
+    label: "Seeking Certification",
+    price: "$49 / course",
+    features: [
+      "Proctored exams with fullscreen & tab-switch lock",
+      "Official pass/fail grading & downloadable PDF certificate",
+      "Full access to Aqeedah, Fiqh, Arabic & more",
+    ],
+  },
+  teacher: {
+    label: "Teacher / Academy",
+    price: "Custom",
+    features: [
+      "Create courses, upload videos & downloadable resources",
+      "Build anti-cheat exams & monitor student scores",
+      "Accept student payments seamlessly with Stripe",
+    ],
+  },
+};
 
-  return <div ref={ref}>{count}{suffix}</div>;
+const courseDetails: Record<string, { badge: string; title: string; desc: string }> = {
+  aqeedah: { badge: "18 Lessons · Core Creed", title: "Aqeedah (Islamic Creed)", desc: "Build a firm foundation in the pillars of Iman, Tawheed, and classical creed texts taught through structured video modules and downloadable study guides." },
+  fiqh: { badge: "24 Lessons · Proctored", title: "Fiqh (Jurisprudence & Worship)", desc: "Practical rulings on purification, Salah, Zakat, fasting, and everyday transactions—complete with quizzes and a final proctored exam." },
+  bundle: { badge: "4 Core Subjects", title: "Hadith, Tafsir, Seerah & Islamic History", desc: "Explore prophetic traditions, Quranic exegesis, the life of the Prophet (ﷺ), and key eras of Islamic civilization in one cohesive track." },
+  arabic: { badge: "32 Lessons · Language", title: "Arabic (Grammar & Vocab)", desc: "Master foundational Nahw, Sarf, and reading comprehension so you can engage directly with classical Islamic texts." },
+  tajweed: { badge: "20 Lessons · Audio & Rules", title: "Tajweed (Recitation & Rules)", desc: "Learn Makharij, articulation points, and rules of Quranic recitation with guided video demonstrations and practice sheets." },
+  certificates: { badge: "Exam Integrity Built In", title: "Verified Certificates & Proctored Exams", desc: "Every certification exam enforces fullscreen lock, tab-switch detection, and disabled copy/paste. Passing students earn a downloadable, verifiable certificate." },
+};
+
+function IconSVG({ name }: { name: string }) {
+  switch (name) {
+    case "sparkles":
+      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" /></svg>;
+    case "scale":
+      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.97zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.97z" /></svg>;
+    case "languages":
+      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" /></svg>;
+    case "audio":
+      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" /></svg>;
+    default:
+      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>;
+  }
 }
-
-function FloatingCard({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.6, ease: "easeOut" as const }}
-      className={className}
-    >
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4 + delay, repeat: Infinity, ease: "easeInOut" }}
-      >
-        {children}
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: boolean; onClick: () => void }) {
-  return (
-    <div className="border-b border-gray-100 last:border-0">
-      <button onClick={onClick} className="w-full flex items-center justify-between py-5 text-left group">
-        <span className="text-base font-medium text-secondary group-hover:text-primary transition pr-4">{q}</span>
-        <motion.span
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="text-2xl text-primary flex-shrink-0 leading-none"
-        >+</motion.span>
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <p className="text-gray-500 text-sm leading-relaxed pb-5">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-const categories = [
-  { title: "Aqeedah", desc: "Study the fundamentals of Islamic creed and belief system.", color: "bg-purple-50", hoverBorder: "hover:border-purple-300", Icon: AqeedahIcon },
-  { title: "Fiqh", desc: "Islamic jurisprudence covering worship, transactions, and daily life.", color: "bg-pink-50", hoverBorder: "hover:border-pink-300", Icon: FiqhIcon },
-  { title: "Arabic", desc: "Learn Arabic fundamentals including grammar, vocabulary, and reading.", color: "bg-sky-50", hoverBorder: "hover:border-sky-300", Icon: ArabicIcon },
-  { title: "Hadith", desc: "Study of Prophetic traditions, authentication and categorization.", color: "bg-green-50", hoverBorder: "hover:border-green-300", Icon: HadithIcon },
-  { title: "Tafsir", desc: "Quranic exegesis covering interpretation and understanding.", color: "bg-amber-50", hoverBorder: "hover:border-amber-300", Icon: TafsirIcon },
-  { title: "Seerah", desc: "The biography of Prophet Muhammad (peace be upon him).", color: "bg-rose-50", hoverBorder: "hover:border-rose-300", Icon: SeerahIcon },
-  { title: "Tajweed", desc: "Rules of proper Quranic recitation and pronunciation.", color: "bg-teal-50", hoverBorder: "hover:border-teal-300", Icon: TajweedIcon },
-  { title: "History", desc: "Islamic civilization, contributions, and historical events.", color: "bg-indigo-50", hoverBorder: "hover:border-indigo-300", Icon: HistoryIcon },
-];
-
-const faqs = [
-  { q: "Is this platform really free?", a: "Yes! All courses, lectures, and exams are completely free. We believe quality Islamic education should be accessible to everyone regardless of financial means." },
-  { q: "How are the exams conducted?", a: "Exams are taken online in a secure, proctored environment. The system monitors tab switches, enforces fullscreen mode, and disables copy-paste to ensure exam integrity." },
-  { q: "Do I get a certificate after passing?", a: "Yes, upon successfully passing an exam with a score of 70% or above, you can download a personalized certificate with a unique verification ID." },
-  { q: "What subjects are available?", a: "We offer courses in Aqeedah, Fiqh, Arabic Language, Hadith Sciences, Tafsir, Seerah, Tajweed, and Islamic History — all taught by qualified instructors." },
-  { q: "Can I access the platform on mobile?", a: "Yes, the platform is fully responsive and works on all devices including phones, tablets, and desktop computers." },
-];
-
-const testimonials = [
-  { name: "Fatimah Z.", role: "Student, Aqeedah", text: "The structured curriculum made learning so much easier. The proctored exams gave my certificate real credibility.", avatar: "F" },
-  { name: "Ahmed K.", role: "Student, Arabic", text: "Finally a platform that takes Islamic education seriously. The exam system is fair and the content is excellent.", avatar: "A" },
-  { name: "Mariam S.", role: "Student, Fiqh", text: "I love how I can track my progress across all courses. The certificate I earned helped me in my career.", avatar: "M" },
-];
-
-const steps = [
-  { num: "01", title: "Create Account", desc: "Sign up for free in under a minute with just your name and email." },
-  { num: "02", title: "Enroll in Courses", desc: "Browse our catalog and enroll in courses that interest you." },
-  { num: "03", title: "Watch & Learn", desc: "Access video lectures, readings, and downloadable resources at your pace." },
-  { num: "04", title: "Take Exams", desc: "Complete proctored exams and earn certificates upon passing." },
-];
 
 export default function LandingClient() {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const [activeTrack, setActiveTrack] = useState<"student" | "certification" | "teacher">("student");
+  const [modalCourse, setModalCourse] = useState<string | null>(null);
+  const [showEnroll, setShowEnroll] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const track = tracks[activeTrack];
+  const courseData = modalCourse ? courseDetails[modalCourse] : null;
+
+  const filteredOut = (keywords: string) => {
+    if (!searchQuery.trim()) return false;
+    return !keywords.toLowerCase().includes(searchQuery.toLowerCase());
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      {/* Navbar with glassmorphism on scroll */}
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+    <div className="min-h-screen p-3 sm:p-6 flex items-center justify-center bg-gray-100">
+      {/* Main App Shell */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/80 backdrop-blur-xl shadow-sm border-b border-gray-100/50"
-            : "bg-transparent"
-        }`}
+        className="w-full max-w-[1380px] bg-white rounded-[28px] shadow-xl overflow-hidden flex flex-col lg:flex-row border border-zinc-200/70"
       >
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary to-purple-700 rounded-xl flex items-center justify-center font-bold text-white shadow-lg shadow-primary/30">
-              L
+        {/* LEFT: Main Canvas */}
+        <div className="flex-1 p-6 sm:p-10 flex flex-col justify-between">
+          {/* Top Navbar */}
+          <header className="flex items-center justify-between gap-4">
+            <Link href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-zinc-900">
+              <div className="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center">
+                <svg className="w-5 h-5 text-[#40BF93]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+              </div>
+              <span>LinguaLearn</span>
+            </Link>
+
+            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+              <a href="#courses" className="hover:text-zinc-900 transition">Check Courses</a>
+              <button onClick={() => setModalCourse("certificates")} className="hover:text-zinc-900 transition">Certificates</button>
+              <Link href="/login" className="hover:text-zinc-900 transition">Sign In</Link>
+              <Link href="/register" className="bg-zinc-900 hover:bg-zinc-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">
+                Enroll Now
+              </Link>
+            </nav>
+
+            <Link href="/register" className="md:hidden bg-zinc-900 text-white px-4 py-2 rounded-full text-xs font-semibold">
+              Enroll
+            </Link>
+          </header>
+
+          {/* Hero Section */}
+          <main className="my-10 lg:my-12">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.4 }}
+              className="text-center max-w-2xl mx-auto mb-8"
+            >
+              <p className="text-sm font-medium text-zinc-500 mb-2">Get started with LinguaLearn</p>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 mb-6">
+                What are you looking to study?
+              </h1>
+
+              {/* Search Bar */}
+              <div className="relative flex items-center bg-white border border-zinc-200 rounded-full p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-zinc-900/10 max-w-xl mx-auto">
+                <svg className="w-5 h-5 text-zinc-400 ml-4 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                <input
+                  type="text"
+                  placeholder="Search Aqeedah, Fiqh, Arabic, Hadith, Tafsir, Seerah..."
+                  className="w-full bg-transparent text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none py-2"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition shrink-0">
+                  Search
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Bento Grid */}
+            <div id="courses" className="grid grid-cols-1 md:grid-cols-12 gap-4">
+              {/* Left 2x1 + 1x1 block */}
+              <div className="md:col-span-5 grid grid-cols-2 gap-4">
+                {/* Aqeedah */}
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                  onClick={() => setModalCourse("aqeedah")}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#67CCF6] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("aqeedah creed belief") ? "opacity-30 scale-[0.98]" : ""}`}
+                >
+                  <div className="flex justify-end"><IconSVG name="sparkles" /></div>
+                  <div>
+                    <h3 className="font-bold text-lg leading-tight">Aqeedah</h3>
+                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Core Beliefs &amp; Creed</p>
+                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">18 Lessons</span>
+                  </div>
+                </motion.button>
+
+                {/* Fiqh */}
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                  onClick={() => setModalCourse("fiqh")}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#FF7D6B] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("fiqh jurisprudence worship") ? "opacity-30 scale-[0.98]" : ""}`}
+                >
+                  <div className="flex justify-end"><IconSVG name="scale" /></div>
+                  <div>
+                    <h3 className="font-bold text-lg leading-tight">Fiqh</h3>
+                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Jurisprudence &amp; Worship</p>
+                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">24 Lessons</span>
+                  </div>
+                </motion.button>
+
+                {/* Bundle: Hadith, Tafsir, Seerah, History */}
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                  onClick={() => setModalCourse("bundle")}
+                  className={`col-span-2 cursor-pointer rounded-3xl p-6 bg-[#B2E1E8] text-zinc-900 flex flex-col justify-between min-h-[160px] relative overflow-hidden text-left transition-all ${filteredOut("hadith tafsir seerah history") ? "opacity-30 scale-[0.98]" : ""}`}
+                >
+                  <div>
+                    <h3 className="font-bold text-lg leading-snug">
+                      Hadith &bull; Tafsir &bull; Seerah &bull; Islamic History
+                    </h3>
+                  </div>
+                  <div className="flex items-end justify-between gap-3 mt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="text-[11px] font-semibold bg-white/70 px-3 py-1 rounded-full">4 Core Subjects</span>
+                      <span className="text-[11px] font-semibold bg-white/70 px-3 py-1 rounded-full">Comprehensive Curriculum</span>
+                    </div>
+                    <IconSVG name="book" />
+                  </div>
+                </motion.button>
+              </div>
+
+              {/* Center Tall Card: Certificates & Exams */}
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                onClick={() => setModalCourse("certificates")}
+                className="md:col-span-4 cursor-pointer rounded-3xl p-6 bg-[#40BF93] text-zinc-900 flex flex-col justify-between min-h-[340px] relative overflow-hidden text-left transition-all"
+              >
+                <div className="relative z-10">
+                  <h3 className="font-bold text-xl leading-snug">
+                    Earn Verified Certificates &amp; Proctored Exams
+                  </h3>
+                  <p className="text-xs font-medium text-zinc-900/80 mt-2 leading-relaxed">
+                    Anti-cheat proctoring, fullscreen lock, tab-switch detection &amp; official certifications.
+                  </p>
+                </div>
+                <div className="mt-4 flex items-end justify-center relative z-10">
+                  <img
+                    src="/illustrations/hero-cert.webp"
+                    alt="Student holding verified certificate"
+                    className="w-full max-h-[210px] object-contain rounded-2xl"
+                  />
+                </div>
+              </motion.button>
+
+              {/* Right 1x2 block */}
+              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4">
+                {/* Arabic */}
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                  onClick={() => setModalCourse("arabic")}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#468FF2] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("arabic grammar vocab") ? "opacity-30 scale-[0.98]" : ""}`}
+                >
+                  <div className="flex justify-end"><IconSVG name="languages" /></div>
+                  <div>
+                    <h3 className="font-bold text-lg leading-tight">Arabic</h3>
+                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Grammar &amp; Vocab</p>
+                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">32 Lessons</span>
+                  </div>
+                </motion.button>
+
+                {/* Tajweed */}
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
+                  onClick={() => setModalCourse("tajweed")}
+                  className={`cursor-pointer rounded-3xl p-5 bg-[#33C48D] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all ${filteredOut("tajweed quran recitation") ? "opacity-30 scale-[0.98]" : ""}`}
+                >
+                  <div className="flex justify-end"><IconSVG name="audio" /></div>
+                  <div>
+                    <h3 className="font-bold text-lg leading-tight">Tajweed</h3>
+                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Recitation &amp; Rules</p>
+                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">20 Lessons</span>
+                  </div>
+                </motion.button>
+              </div>
             </div>
-            <span className="text-lg font-bold text-secondary tracking-tight">LinguaLearn</span>
-          </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-sm font-medium text-secondary hover:text-primary transition">Home</Link>
-            <Link href="/courses" className="text-sm font-medium text-gray-500 hover:text-primary transition">Courses</Link>
-            <Link href="#about" className="text-sm font-medium text-gray-500 hover:text-primary transition">About</Link>
-            <Link href="#how-it-works" className="text-sm font-medium text-gray-500 hover:text-primary transition">How It Works</Link>
-            <Link href="#faq" className="text-sm font-medium text-gray-500 hover:text-primary transition">FAQ</Link>
+          </main>
+
+          {/* Footer */}
+          <footer className="flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-zinc-500 pt-2 border-t border-zinc-100">
+            <div className="flex items-center gap-4">
+              <a href="#courses" className="hover:text-zinc-900 transition">Courses</a>
+              <span className="text-zinc-300">|</span>
+              <button onClick={() => setModalCourse("certificates")} className="hover:text-zinc-900 transition">Certificates</button>
+              <span className="text-zinc-300">|</span>
+              <Link href="/login" className="hover:text-zinc-900 transition">Sign In</Link>
+            </div>
+            <span className="text-zinc-400">&copy; 2026 LinguaLearn</span>
+          </footer>
+        </div>
+
+        {/* RIGHT: Sidebar */}
+        <aside className="w-full lg:w-[360px] bg-[#F6F7F8] p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-200/70">
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <svg className="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-3L16.5 18m0 0L12 13.5M16.5 18V4.5" /></svg>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#40BF93] bg-[#40BF93]/10 px-2.5 py-1 rounded-full">Self-Paced LMS</span>
+            </div>
+
+            <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+              Start Your Learning Track.
+            </h2>
+            <p className="text-xs font-medium text-zinc-500 mt-1.5 mb-5">Pick your learning track</p>
+
+            {/* 3 Track Cards */}
+            <div className="space-y-3">
+              {/* Track 1: New Student */}
+              <button
+                onClick={() => setActiveTrack("student")}
+                className={`w-full text-left rounded-2xl bg-[#18181B] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "student" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
+              >
+                <div className="pl-1">
+                  <p className="text-[11px] text-zinc-400 font-medium">I am a</p>
+                  <p className="text-sm font-bold leading-tight">New Student</p>
+                </div>
+                <img
+                  src="/illustrations/hero-student.webp"
+                  alt="New Student"
+                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
+                />
+              </button>
+
+              {/* Track 2: Seeking Certification */}
+              <button
+                onClick={() => setActiveTrack("certification")}
+                className={`w-full text-left rounded-2xl bg-[#3B82F6] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "certification" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
+              >
+                <div className="pl-1">
+                  <p className="text-[11px] text-blue-100 font-medium">Seeking</p>
+                  <p className="text-sm font-bold leading-tight">Certification</p>
+                </div>
+                <img
+                  src="/illustrations/hero-cert.webp"
+                  alt="Seeking Certification"
+                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
+                />
+              </button>
+
+              {/* Track 3: Teacher / Academy */}
+              <button
+                onClick={() => setActiveTrack("teacher")}
+                className={`w-full text-left rounded-2xl bg-[#18181B] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "teacher" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
+              >
+                <div className="pl-1">
+                  <p className="text-[11px] text-zinc-400 font-medium">Teacher /</p>
+                  <p className="text-sm font-bold leading-tight">Academy</p>
+                </div>
+                <img
+                  src="/illustrations/hero-teacher.webp"
+                  alt="Teacher and Academy"
+                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
+                />
+              </button>
+            </div>
+
+            {/* Track Details */}
+            <motion.div
+              key={activeTrack}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="mt-6 bg-white rounded-2xl p-4 border border-zinc-200/80 shadow-sm"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
+                  Included in {track.label}
+                </h3>
+                <span className="text-xs font-bold text-[#40BF93]">{track.price}</span>
+              </div>
+              <ul className="space-y-2.5 text-xs text-zinc-600">
+                {track.features.map((f, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <svg className="w-4 h-4 text-[#40BF93] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition">Log In</Link>
-            <Link href="/register" className="px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-primary to-purple-700 text-white rounded-xl hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300">
-              Get Started Free
+
+          {/* Bottom CTA */}
+          <div className="mt-6 flex items-center justify-between gap-3">
+            <span className="text-[11px] font-medium text-zinc-500">Secure checkout via Stripe</span>
+            <Link
+              href="/register"
+              className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-3 rounded-xl transition shadow-sm"
+            >
+              Enroll Now
             </Link>
           </div>
-        </div>
-      </motion.nav>
+        </aside>
+      </motion.div>
 
-      <main className="flex-1">
-        {/* ═══════════════════════ HERO ═══════════════════════ */}
-        <section className="relative overflow-hidden min-h-[calc(100vh-4rem)]">
-          {/* Background gradient mesh */}
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple-50 via-white to-pink-50" />
-            <div className="absolute top-20 right-20 w-96 h-96 bg-purple-200/30 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-pink-200/20 rounded-full blur-3xl" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-100/20 rounded-full blur-3xl" />
-            {/* Decorative dots grid */}
-            <div className="absolute top-32 left-16 grid grid-cols-4 gap-3 opacity-20">
-              {Array.from({ length: 16 }).map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary" />
-              ))}
-            </div>
-            <div className="absolute bottom-32 right-16 grid grid-cols-3 gap-3 opacity-15">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-pink-400" />
-              ))}
-            </div>
-          </div>
+      {/* Course Preview Modal */}
+      {modalCourse && courseData && (
+        <div className="fixed inset-0 bg-zinc-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50" onClick={() => setModalCourse(null)}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2 }}
+            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-zinc-100 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button onClick={() => setModalCourse(null)} className="absolute top-5 right-5 text-zinc-400 hover:text-zinc-900">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
 
-          <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              {/* Left — Text content */}
-              <div className="relative z-10">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.5 }}
-                  className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/5 border border-primary/10 rounded-full mb-6"
-                >
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-sm font-medium text-primary">Now enrolling for 2027 semester</span>
-                </motion.div>
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#40BF93]/15 text-[#228B67] mb-3">
+              {courseData.badge}
+            </span>
+            <h2 className="text-2xl font-extrabold text-zinc-900">{courseData.title}</h2>
+            <p className="text-sm text-zinc-600 mt-2 leading-relaxed">{courseData.desc}</p>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  className="text-4xl lg:text-5xl xl:text-[3.5rem] font-bold text-secondary leading-[1.1] mb-6"
-                >
-                  Master Islamic
-                  <br />
-                  Sciences{" "}
-                  <span className="bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                    Online
+            <div className="mt-5 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-2">
+              <p className="text-xs font-bold text-zinc-900 uppercase tracking-wider">Exam Integrity &amp; Requirements</p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {[
+                  { icon: "maximize", label: "Fullscreen Lock" },
+                  { icon: "eye-off", label: "Tab Switch Detection" },
+                  { icon: "clipboard", label: "Copy/Paste Disabled" },
+                ].map((item) => (
+                  <span key={item.label} className="text-[11px] font-medium bg-white border border-zinc-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    {item.label}
                   </span>
-                </motion.h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="text-base lg:text-lg text-gray-500 leading-relaxed mb-8 max-w-md"
-                >
-                  A structured learning platform with certified exams, expert-led courses, and a path from beginner to scholar.
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="flex flex-wrap items-center gap-4 mb-10"
-                >
-                  <Link
-                    href="/register"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-primary to-purple-700 text-white font-semibold rounded-xl hover:shadow-xl hover:shadow-primary/25 hover:-translate-y-0.5 transform transition-all duration-300"
-                  >
-                    Start Learning Free
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </Link>
-                  <Link
-                    href="/courses"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-secondary font-semibold rounded-xl border border-gray-200 hover:border-primary/30 hover:bg-purple-50/50 transition-all duration-300"
-                  >
-                    Browse Courses
-                  </Link>
-                </motion.div>
-
-                {/* Trust indicators */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.8, duration: 0.5 }}
-                  className="flex items-center gap-4"
-                >
-                  <div className="flex -space-x-2">
-                    {["bg-purple-500", "bg-pink-500", "bg-sky-500", "bg-amber-500"].map((bg, i) => (
-                      <div key={i} className={`w-8 h-8 rounded-full ${bg} border-2 border-white flex items-center justify-center text-white text-xs font-bold`}>
-                        {["F", "A", "M", "K"][i]}
-                      </div>
-                    ))}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                      ))}
-                    </div>
-                    <p className="text-xs text-gray-400">Trusted by <span className="text-secondary font-semibold">500+</span> students</p>
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Right — Illustration with floating UI cards */}
-              <div className="relative flex justify-center items-center">
-                {/* Main illustration */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" as const }}
-                  className="relative z-10"
-                >
-                  <img src="/illustrations/learning.svg" alt="Student learning" className="w-full max-w-md xl:max-w-lg drop-shadow-2xl" />
-                </motion.div>
-
-                {/* Floating card — Course progress */}
-                <FloatingCard className="absolute top-4 -left-4 lg:top-8 lg:-left-8 z-20" delay={0.8}>
-                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl shadow-black/5 border border-white/50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center">
-                        <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400">Course Progress</p>
-                        <p className="text-sm font-bold text-secondary">78% Complete</p>
-                      </div>
-                    </div>
-                    <div className="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: "78%" }}
-                        transition={{ delay: 1.5, duration: 1, ease: "easeOut" as const }}
-                        className="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full"
-                      />
-                    </div>
-                  </div>
-                </FloatingCard>
-
-                {/* Floating card — Live students */}
-                <FloatingCard className="absolute bottom-8 -right-4 lg:bottom-12 lg:-right-8 z-20" delay={1.2}>
-                  <div className="bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-xl shadow-black/5 border border-white/50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-700 rounded-xl flex items-center justify-center">
-                        <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-400">Active Learners</p>
-                        <p className="text-sm font-bold text-secondary">127 online now</p>
-                      </div>
-                    </div>
-                  </div>
-                </FloatingCard>
-
-                {/* Floating card — Exam score */}
-                <FloatingCard className="absolute top-1/2 -right-2 lg:-right-12 z-20" delay={1.0}>
-                  <div className="bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 shadow-xl shadow-black/5 border border-white/50">
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl">🎓</span>
-                      <div>
-                        <p className="text-xs text-gray-400">Exam Score</p>
-                        <p className="text-lg font-bold text-green-500">92%</p>
-                      </div>
-                    </div>
-                  </div>
-                </FloatingCard>
-
-                {/* Decorative ring behind illustration */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-[400px] h-[400px] border-2 border-dashed border-primary/10 rounded-full" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ BRANDS / TRUST BAR ═══════════════════════ */}
-        <section className="py-8 bg-gray-50/50 border-y border-gray-100">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-16 opacity-40">
-              {["Accredited Curriculum", "Certified Instructors", "Global Community", "Lifetime Access"].map((item) => (
-                <span key={item} className="text-sm font-semibold text-secondary tracking-wider uppercase">{item}</span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ CATEGORIES ═══════════════════════ */}
-        <section className="py-20 lg:py-24 px-6 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-14"
-            >
-              <span className="inline-block text-sm font-semibold text-primary bg-primary/5 px-4 py-1.5 rounded-full mb-4">Our Courses</span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">Explore Islamic Sciences</h2>
-              <p className="text-gray-500 max-w-xl mx-auto">Choose from our carefully curated courses taught by qualified scholars and instructors.</p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {categories.map((cat, i) => (
-                <motion.div
-                  key={cat.title}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.06, duration: 0.4 }}
-                >
-                  <Link
-                    href="/courses"
-                    className={`block ${cat.color} rounded-2xl p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group border border-transparent ${cat.hoverBorder} h-full relative overflow-hidden`}
-                  >
-                    {/* Decorative circle */}
-                    <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/30 rounded-full" />
-                    <div className="relative">
-                      <div className="w-16 h-16 mb-4 group-hover:scale-110 transition-transform duration-300">
-                        <cat.Icon className="w-full h-full" />
-                      </div>
-                      <h3 className="text-base font-bold text-secondary mb-2 group-hover:text-primary transition">{cat.title}</h3>
-                      <p className="text-sm text-gray-500 leading-relaxed">{cat.desc}</p>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ HOW IT WORKS ═══════════════════════ */}
-        <section id="how-it-works" className="py-20 lg:py-24 px-6 bg-gradient-to-b from-purple-50/50 via-white to-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <div className="max-w-7xl mx-auto relative">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <span className="inline-block text-sm font-semibold text-primary bg-primary/5 px-4 py-1.5 rounded-full mb-4">How It Works</span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">Start Learning in 4 Steps</h2>
-              <p className="text-gray-500 max-w-xl mx-auto">From sign-up to certification — your journey is straightforward.</p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {steps.map((step, i) => (
-                <motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.12, duration: 0.5 }}
-                  className="relative group"
-                >
-                  {/* Connector line */}
-                  {i < steps.length - 1 && (
-                    <div className="hidden lg:block absolute top-8 left-[calc(50%+40px)] w-[calc(100%-40px)] h-px bg-gradient-to-r from-primary/20 to-transparent" />
-                  )}
-                  <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-primary/20 hover:shadow-xl transition-all duration-300 relative">
-                    <span className="text-5xl font-bold bg-gradient-to-br from-primary/10 to-purple-100/50 bg-clip-text text-transparent absolute top-4 right-4">{step.num}</span>
-                    <div className="w-14 h-14 bg-gradient-to-br from-primary to-purple-700 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
-                      <span className="text-white font-bold text-lg">{step.num}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-secondary mb-2">{step.title}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ STATS ═══════════════════════ */}
-        <section className="py-16 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary via-[#2d1b69] to-primary" />
-          <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-pink-500/10 rounded-full blur-3xl" />
-            {/* Decorative pattern */}
-            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "40px 40px" }} />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { value: 6, suffix: "+", label: "Available Courses", icon: "📚" },
-                { value: 30, suffix: "+", label: "Video Lectures", icon: "🎥" },
-                { value: 500, suffix: "+", label: "Students Enrolled", icon: "👨‍🎓" },
-                { value: 24, suffix: "/7", label: "Access Anytime", icon: "🌐" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  className="text-center"
-                >
-                  <span className="text-3xl mb-3 block">{stat.icon}</span>
-                  <div className="text-3xl lg:text-5xl font-bold text-white mb-1">
-                    <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-sm text-white/50">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ FEATURES ═══════════════════════ */}
-        <section id="about" className="py-20 lg:py-24 px-6 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              {/* Left — Illustration */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="relative"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-pink-50 rounded-3xl -rotate-3 scale-105" />
-                <div className="relative bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 lg:p-12">
-                  <img src="/illustrations/education.svg" alt="Education" className="w-full max-w-sm mx-auto drop-shadow-xl" />
-                </div>
-              </motion.div>
-
-              {/* Right — Feature list */}
-              <div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                >
-                  <span className="inline-block text-sm font-semibold text-primary bg-primary/5 px-4 py-1.5 rounded-full mb-4">Why LinguaLearn?</span>
-                  <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-6">Everything You Need to Succeed</h2>
-                  <p className="text-gray-500 mb-10">A complete learning platform built specifically for Islamic education, with tools that help you learn effectively and prove your knowledge.</p>
-                </motion.div>
-
-                <div className="space-y-6">
-                  {[
-                    { icon: "📚", title: "Structured Curriculum", desc: "Semester-based courses with lectures, readings, and downloadable resources.", gradient: "from-purple-500 to-indigo-500" },
-                    { icon: "🛡️", title: "Proctored Exams", desc: "Secure exam environment with anti-cheat measures and fullscreen enforcement.", gradient: "from-pink-500 to-rose-500" },
-                    { icon: "📊", title: "Track Progress", desc: "Personal dashboard with enrollment status, scores, and downloadable certificates.", gradient: "from-sky-500 to-cyan-500" },
-                  ].map((f, i) => (
-                    <motion.div
-                      key={f.title}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.15, duration: 0.5 }}
-                      className="flex gap-5 p-5 rounded-2xl hover:bg-purple-50/50 transition-colors group"
-                    >
-                      <div className={`w-14 h-14 bg-gradient-to-br ${f.gradient} rounded-2xl flex items-center justify-center text-2xl shadow-lg flex-shrink-0 group-hover:scale-110 transition-transform`}>
-                        {f.icon}
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-secondary mb-1">{f.title}</h3>
-                        <p className="text-sm text-gray-500 leading-relaxed">{f.desc}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ TESTIMONIALS ═══════════════════════ */}
-        <section className="py-20 lg:py-24 px-6 bg-gradient-to-b from-white to-purple-50/30">
-          <div className="max-w-7xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-14"
-            >
-              <span className="inline-block text-sm font-semibold text-primary bg-primary/5 px-4 py-1.5 rounded-full mb-4">Testimonials</span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">What Our Students Say</h2>
-              <p className="text-gray-500 max-w-xl mx-auto">Hear from students who have transformed their Islamic knowledge through our platform.</p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {testimonials.map((t, i) => (
-                <motion.div
-                  key={t.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  className="bg-white rounded-2xl p-7 border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative"
-                >
-                  {/* Quote mark */}
-                  <div className="absolute top-6 right-6 text-5xl font-serif text-primary/10 leading-none">&ldquo;</div>
-                  <div className="flex items-center gap-1 mb-4">
-                    {[...Array(5)].map((_, j) => (
-                      <svg key={j} className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    ))}
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6 relative z-10">&ldquo;{t.text}&rdquo;</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-700 rounded-full flex items-center justify-center text-white font-bold text-sm">{t.avatar}</div>
-                    <div>
-                      <p className="text-sm font-semibold text-secondary">{t.name}</p>
-                      <p className="text-xs text-gray-400">{t.role}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ FAQ ═══════════════════════ */}
-        <section id="faq" className="py-20 lg:py-24 px-6 bg-white">
-          <div className="max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-14"
-            >
-              <span className="inline-block text-sm font-semibold text-primary bg-primary/5 px-4 py-1.5 rounded-full mb-4">FAQ</span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4">Frequently Asked Questions</h2>
-              <p className="text-gray-500">Got questions? We&apos;ve got answers.</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-gray-50/50 rounded-2xl p-6 lg:p-8 border border-gray-100"
-            >
-              {faqs.map((faq, i) => (
-                <FAQItem key={i} q={faq.q} a={faq.a} isOpen={openFAQ === i} onClick={() => setOpenFAQ(openFAQ === i ? null : i)} />
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════ CTA ═══════════════════════ */}
-        <section className="py-20 px-6">
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-purple-600 to-purple-800 p-10 lg:p-16 text-center"
-            >
-              <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "30px 30px" }} />
-              <div className="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-pink-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-              <div className="relative z-10">
-                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">Ready to Start Your Journey?</h2>
-                <p className="text-white/70 text-lg mb-8 max-w-lg mx-auto">Join hundreds of students already learning. Create your free account and begin today.</p>
-                <Link
-                  href="/register"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary font-bold rounded-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
-                >
-                  Create Free Account
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </main>
-
-      {/* ═══════════════════════ FOOTER ═══════════════════════ */}
-      <footer className="bg-secondary">
-        <div className="max-w-7xl mx-auto px-6 py-16">
-          <div className="grid md:grid-cols-4 gap-10">
-            <div className="md:col-span-1">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-9 h-9 bg-gradient-to-br from-primary to-purple-700 rounded-xl flex items-center justify-center font-bold text-white">L</div>
-                <span className="font-bold text-white text-lg">LinguaLearn</span>
-              </div>
-              <p className="text-sm text-white/40 leading-relaxed mb-6">
-                A structured Islamic learning platform with proctored exams and progress tracking.
-              </p>
-              <div className="flex gap-3">
-                {["X", "In", "YT"].map((s) => (
-                  <div key={s} className="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center text-white/40 hover:text-white text-xs font-bold transition cursor-pointer">{s}</div>
                 ))}
               </div>
             </div>
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-4">Platform</h4>
-              <div className="space-y-3">
-                <Link href="/courses" className="block text-sm text-white/40 hover:text-white/70 transition">Browse Courses</Link>
-                <Link href="/register" className="block text-sm text-white/40 hover:text-white/70 transition">Create Account</Link>
-                <Link href="/login" className="block text-sm text-white/40 hover:text-white/70 transition">Sign In</Link>
-              </div>
+
+            <div className="mt-6 flex items-center justify-end gap-3">
+              <button onClick={() => setModalCourse(null)} className="text-sm font-medium text-zinc-500 hover:text-zinc-900 px-4 py-2.5">
+                Close
+              </button>
+              <Link
+                href="/register"
+                className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition"
+              >
+                Enroll via Stripe
+              </Link>
             </div>
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-4">Features</h4>
-              <div className="space-y-3">
-                <span className="block text-sm text-white/40">Video Lectures</span>
-                <span className="block text-sm text-white/40">Proctored Exams</span>
-                <span className="block text-sm text-white/40">Certificates</span>
-                <span className="block text-sm text-white/40">Progress Tracking</span>
-              </div>
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold text-white mb-4">Legal</h4>
-              <div className="space-y-3">
-                <span className="block text-sm text-white/40">Privacy Policy</span>
-                <span className="block text-sm text-white/40">Terms of Service</span>
-                <span className="block text-sm text-white/40">Cookie Policy</span>
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-white/30">&copy; 2026 LinguaLearn. All rights reserved.</p>
-            <p className="text-sm text-white/20">Built with purpose for the Muslim community.</p>
-          </div>
+          </motion.div>
         </div>
-      </footer>
+      )}
     </div>
   );
 }
