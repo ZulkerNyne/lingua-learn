@@ -122,17 +122,47 @@ export default function LandingClient() {
               transition={{ delay: 0.1, duration: 0.4 }}
               className="text-center max-w-2xl mx-auto mb-8"
             >
-              <p className="text-sm font-medium text-zinc-500 mb-2">Get started with LinguaLearn</p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 mb-6">
-                What are you looking to study?
+              <p className="text-sm font-semibold text-[#40BF93] mb-2 uppercase tracking-wide">Admissions Open for 2027</p>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 mb-3">
+                Discover Islamic Knowledge
               </h1>
+              <h2 className="text-xl sm:text-2xl font-bold text-zinc-700 mb-5">
+                Strengthen Your Deen
+              </h2>
+              <p className="text-sm text-zinc-500 max-w-lg mx-auto mb-4 leading-relaxed">
+                Learn, understand and <em>practice</em> Islam through structured online education, authentic knowledge and qualified teachers.
+              </p>
+              <p className="text-xs text-zinc-400 max-w-lg mx-auto mb-6">
+                Explore our <strong className="text-zinc-600">Free</strong> and <strong className="text-zinc-600">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
+              </p>
+
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <a href="#courses" className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition inline-flex items-center gap-2">
+                  Explore Courses <span aria-hidden>→</span>
+                </a>
+                <Link href="/register" className="border border-zinc-300 hover:border-zinc-400 text-zinc-700 text-sm font-semibold px-6 py-2.5 rounded-full transition">
+                  Join Our Academy
+                </Link>
+              </div>
+
+              <div className="flex items-center justify-center gap-6 text-xs text-zinc-500">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#40BF93]" /> Free Courses
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#468FF2]" /> Paid Courses
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#FF7D6B]" /> Learn at Your Own Pace
+                </span>
+              </div>
 
               {/* Search Bar */}
-              <div className="relative flex items-center bg-white border border-zinc-200 rounded-full p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-zinc-900/10 max-w-xl mx-auto">
+              <div className="relative flex items-center bg-white border border-zinc-200 rounded-full p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-zinc-900/10 max-w-xl mx-auto mt-6">
                 <svg className="w-5 h-5 text-zinc-400 ml-4 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
                 <input
                   type="text"
-                  placeholder="Search Aqeedah, Fiqh, Arabic, Hadith, Tafsir, Seerah..."
+                  placeholder="Search Arabic Grammar, Tajweed, Fard Uloom, Aalimah..."
                   className="w-full bg-transparent text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none py-2"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
