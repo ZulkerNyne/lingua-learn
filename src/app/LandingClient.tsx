@@ -112,30 +112,57 @@ export default function LandingClient() {
             </Link>
           </header>
 
-          {/* Hero Section */}
+          {/* Hero Section — Apple-style scroll reveal */}
           <main className="my-10 lg:my-12">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.4 }}
-              className="text-center max-w-2xl mx-auto mb-8"
-            >
-              <p className="text-sm font-semibold text-[#40BF93] mb-2 uppercase tracking-wide">Admissions Open for 2027</p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 mb-3">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              {/* Always visible — big heading */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-sm font-semibold text-[#40BF93] mb-4 uppercase tracking-widest"
+              >
+                Admissions Open for 2027
+              </motion.p>
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 mb-4 leading-[1.05]"
+              >
                 Discover Islamic Knowledge
-              </h1>
-              <h2 className="text-xl sm:text-2xl font-bold text-zinc-700 mb-5">
+              </motion.h1>
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.25 }}
+                className="text-xl sm:text-3xl font-bold text-zinc-500 mb-12"
+              >
                 Strengthen Your Deen
-              </h2>
-              <p className="text-sm text-zinc-500 max-w-lg mx-auto mb-4 leading-relaxed">
-                Learn, understand and <em>practice</em> Islam through structured online education, authentic knowledge and qualified teachers.
-              </p>
-              <p className="text-xs text-zinc-400 max-w-lg mx-auto mb-6">
-                Explore our <strong className="text-zinc-600">Free</strong> and <strong className="text-zinc-600">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
-              </p>
+              </motion.h2>
 
+              {/* Scroll-reveal: "Learn, understand..." */}
+              <motion.p
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="text-base sm:text-lg text-zinc-500 max-w-xl mx-auto mb-5 leading-relaxed"
+              >
+                Learn, understand and <em className="text-zinc-700 not-italic font-medium">practice</em> Islam through structured online education, authentic knowledge and qualified teachers.
+              </motion.p>
 
-            </motion.div>
+              {/* Scroll-reveal: "Explore our Free..." */}
+              <motion.p
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+                className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8"
+              >
+                Explore our <strong className="text-zinc-700">Free</strong> and <strong className="text-zinc-700">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
+              </motion.p>
+            </div>
 
             {/* Bento Grid */}
             <div id="courses" className="grid grid-cols-1 md:grid-cols-12 gap-4">
