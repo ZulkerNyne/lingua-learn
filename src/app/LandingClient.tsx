@@ -74,16 +74,16 @@ export default function LandingClient() {
   const courseData = modalCourse ? courseDetails[modalCourse] : null;
 
   return (
-    <div className="min-h-screen p-3 sm:p-6 flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen bg-white">
       {/* Main App Shell */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-[1380px] bg-white rounded-[28px] shadow-xl overflow-hidden flex flex-col lg:flex-row border border-zinc-200/70"
+        className="w-full overflow-hidden flex flex-col lg:flex-row"
       >
         {/* LEFT: Main Canvas */}
-        <div className="flex-1 p-6 sm:p-10 flex flex-col justify-between">
+        <div className="flex-1 px-6 sm:px-12 lg:px-16 py-6 flex flex-col justify-between">
           {/* Top Navbar */}
           <header className="flex items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-zinc-900">
@@ -278,7 +278,7 @@ export default function LandingClient() {
         </div>
 
         {/* RIGHT: Sidebar */}
-        <aside className="w-full lg:w-[360px] bg-[#F6F7F8] p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-200/70">
+        <aside className="w-full lg:w-[380px] bg-[#F6F7F8] p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-100">
           <div>
             <div className="flex items-center justify-between mb-5">
               <svg className="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-3L16.5 18m0 0L12 13.5M16.5 18V4.5" /></svg>
