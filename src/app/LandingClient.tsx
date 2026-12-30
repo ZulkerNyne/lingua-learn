@@ -113,9 +113,9 @@ export default function LandingClient() {
           </header>
 
           {/* Hero Section — Apple-style scroll reveal */}
-          <main className="my-10 lg:my-12">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              {/* Always visible — big heading */}
+          <main>
+            {/* Full-viewport heading — this is all you see before scrolling */}
+            <div className="min-h-[80vh] flex flex-col items-center justify-center text-center max-w-3xl mx-auto">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -136,28 +136,29 @@ export default function LandingClient() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.25 }}
-                className="text-xl sm:text-3xl font-bold text-zinc-500 mb-12"
+                className="text-xl sm:text-3xl font-bold text-zinc-500"
               >
                 Strengthen Your Deen
               </motion.h2>
+            </div>
 
-              {/* Scroll-reveal: "Learn, understand..." */}
+            {/* Below the fold — reveals on scroll */}
+            <div className="text-center max-w-2xl mx-auto mb-16 pt-8">
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="text-base sm:text-lg text-zinc-500 max-w-xl mx-auto mb-5 leading-relaxed"
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.9, ease: "easeOut" }}
+                className="text-base sm:text-lg text-zinc-500 max-w-xl mx-auto mb-6 leading-relaxed"
               >
                 Learn, understand and <em className="text-zinc-700 not-italic font-medium">practice</em> Islam through structured online education, authentic knowledge and qualified teachers.
               </motion.p>
 
-              {/* Scroll-reveal: "Explore our Free..." */}
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
                 className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8"
               >
                 Explore our <strong className="text-zinc-700">Free</strong> and <strong className="text-zinc-700">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
