@@ -36,75 +36,59 @@ async function main() {
 
   const courses = await Promise.all([
     prisma.course.upsert({
-      where: { id: "course-aqeedah-s1" },
+      where: { id: "course-arabic-grammar" },
       update: {},
       create: {
-        id: "course-aqeedah-s1",
-        title: "Aqeedah",
+        id: "course-arabic-grammar",
+        title: "Arabic Grammar",
         description:
-          "Study the meaning of Aqeedah, its importance, the correct sources of Aqeedah, the principles of Ahl As-Sunnah, the reasons for deviation and the definition of Tawhid.",
+          "Learn Arabic fundamentals including Nahw, Sarf, grammar rules, vocabulary, reading and writing skills for understanding classical Arabic texts.",
         semester: 1,
         price: 0,
+        isFree: true,
+        category: "language",
       },
     }),
     prisma.course.upsert({
-      where: { id: "course-arabic-s1" },
+      where: { id: "course-tajweed" },
       update: {},
       create: {
-        id: "course-arabic-s1",
-        title: "Arabic Language",
+        id: "course-tajweed",
+        title: "Tajweed",
         description:
-          "Learn Arabic fundamentals including grammar, vocabulary, reading and writing skills for understanding classical and modern Arabic texts.",
+          "Master the rules of Quranic recitation including Makharij, articulation points, and proper pronunciation with guided demonstrations.",
         semester: 1,
-        price: 0,
+        price: 4900,
+        isFree: false,
+        category: "quran",
       },
     }),
     prisma.course.upsert({
-      where: { id: "course-fiqh-s1" },
+      where: { id: "course-fard-uloom" },
       update: {},
       create: {
-        id: "course-fiqh-s1",
-        title: "Fiqh",
+        id: "course-fard-uloom",
+        title: "Fard Uloom",
         description:
-          "Islamic jurisprudence covering the fundamental rulings of worship, purification, prayer, fasting, and other essential practices.",
+          "Essential Islamic knowledge that every Muslim should know, covering Aqeedah, Fiqh of worship, and core obligations.",
         semester: 1,
-        price: 0,
+        price: 4900,
+        isFree: false,
+        category: "islamic-studies",
       },
     }),
     prisma.course.upsert({
-      where: { id: "course-hadith-s1" },
+      where: { id: "course-aalimah" },
       update: {},
       create: {
-        id: "course-hadith-s1",
-        title: "Hadith",
+        id: "course-aalimah",
+        title: "Dars-e-Nizami (Aalimah Course)",
         description:
-          "Study of Prophetic traditions, their authentication, categorization, and their role as a primary source of Islamic knowledge.",
+          "Comprehensive Islamic scholarship program covering Tafsir, Hadith, Fiqh, Usul, Arabic, and other classical Islamic sciences.",
         semester: 1,
-        price: 0,
-      },
-    }),
-    prisma.course.upsert({
-      where: { id: "course-tafsir-s1" },
-      update: {},
-      create: {
-        id: "course-tafsir-s1",
-        title: "Tafsir",
-        description:
-          "Quranic exegesis covering the interpretation and understanding of selected chapters of the Quran.",
-        semester: 1,
-        price: 0,
-      },
-    }),
-    prisma.course.upsert({
-      where: { id: "course-seerah-s1" },
-      update: {},
-      create: {
-        id: "course-seerah-s1",
-        title: "Seerah",
-        description:
-          "The biography of Prophet Muhammad (peace be upon him), covering his life, mission, and legacy.",
-        semester: 1,
-        price: 0,
+        price: 9900,
+        isFree: false,
+        category: "aalimah",
       },
     }),
   ]);
@@ -117,12 +101,25 @@ async function main() {
         create: {
           id: `lecture-${course.id}-${i}`,
           courseId: course.id,
-          title: `Lecture ${i}`,
-          description: `${course.title} - Lecture ${i} covering key concepts and principles.`,
+          title: `Lesson ${i}: ${course.title}`,
+          description: `${course.title} - Lesson ${i} covering key concepts and principles.`,
+          youtubeUrl: "https://www.youtube.com/@ArabicWithFatimah",
           orderIndex: i,
         },
       });
     }
+
+    await prisma.assignment.upsert({
+      where: { id: `assignment-${course.id}-1` },
+      update: {},
+      create: {
+        id: `assignment-${course.id}-1`,
+        courseId: course.id,
+        title: `${course.title} - Lesson Activity`,
+        description: `Complete the activity for ${course.title}. You can upload photos of your handwritten notebook work or type your answers directly.`,
+        type: "BOTH",
+      },
+    });
 
     await prisma.enrollment.upsert({
       where: {
@@ -141,9 +138,9 @@ async function main() {
     update: {},
     create: {
       id: "exam-aqeedah-mid",
-      courseId: "course-aqeedah-s1",
-      title: "Aqeedah Midterm",
-      description: "Midterm examination covering Lectures 1-5",
+      courseId: "course-arabic-grammar",
+      title: "Arabic Grammar Midterm",
+      description: "Midterm examination covering Lessons 1-5",
       scheduledAt: examDate,
       duration: 30,
       passingScore: 60,

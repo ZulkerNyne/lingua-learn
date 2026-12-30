@@ -6,10 +6,10 @@ import { useState } from "react";
 /* eslint-disable @next/next/no-img-element */
 
 const courses = [
-  { key: "aqeedah", title: "Aqeedah", sub: "Core Beliefs & Creed", lessons: 18, color: "bg-[#67CCF6]", icon: "sparkles" },
-  { key: "fiqh", title: "Fiqh", sub: "Jurisprudence & Worship", lessons: 24, color: "bg-[#FF7D6B]", icon: "scale" },
-  { key: "arabic", title: "Arabic", sub: "Grammar & Vocab", lessons: 32, color: "bg-[#468FF2]", icon: "languages" },
-  { key: "tajweed", title: "Tajweed", sub: "Recitation & Rules", lessons: 20, color: "bg-[#33C48D]", icon: "audio" },
+  { key: "arabic", title: "Arabic Grammar", sub: "Free Course", lessons: 20, color: "bg-[#67CCF6]", icon: "languages" },
+  { key: "tajweed", title: "Tajweed", sub: "Paid Batch", lessons: 24, color: "bg-[#FF7D6B]", icon: "audio" },
+  { key: "fard-uloom", title: "Fard Uloom", sub: "Paid Batch", lessons: 18, color: "bg-[#468FF2]", icon: "sparkles" },
+  { key: "aalimah", title: "Aalimah Course", sub: "Dars-e-Nizami", lessons: 32, color: "bg-[#33C48D]", icon: "scale" },
 ];
 
 const tracks = {
@@ -17,37 +17,37 @@ const tracks = {
     label: "New Student",
     price: "Free",
     features: [
-      "Access foundational video lectures & PDF notes",
-      "Personal progress tracker across all 8 sciences",
-      "Upgrade anytime via Stripe for proctored exams",
+      "Free Arabic Grammar course with YouTube lessons",
+      "Personal progress tracker & lesson attendance",
+      "Submit assignments & receive Muallimah feedback",
     ],
   },
   certification: {
-    label: "Seeking Certification",
-    price: "$49 / course",
+    label: "Paid Courses",
+    price: "From $49",
     features: [
+      "Tajweed, Fard Uloom & Dars-e-Nizami (Aalimah)",
       "Proctored exams with fullscreen & tab-switch lock",
-      "Official pass/fail grading & downloadable PDF certificate",
-      "Full access to Aqeedah, Fiqh, Arabic & more",
+      "Official certificates & downloadable resources",
     ],
   },
   teacher: {
-    label: "Teacher / Academy",
-    price: "Custom",
+    label: "Tarbiyah Sessions",
+    price: "Free",
     features: [
-      "Create courses, upload videos & downloadable resources",
-      "Build anti-cheat exams & monitor student scores",
-      "Accept student payments seamlessly with Stripe",
+      "Islamic lectures, reminders & beneficial talks",
+      "Free for all students — no payment required",
+      "Guidance related to Deen & Islamic knowledge",
     ],
   },
 };
 
 const courseDetails: Record<string, { badge: string; title: string; desc: string }> = {
-  aqeedah: { badge: "18 Lessons · Core Creed", title: "Aqeedah (Islamic Creed)", desc: "Build a firm foundation in the pillars of Iman, Tawheed, and classical creed texts taught through structured video modules and downloadable study guides." },
-  fiqh: { badge: "24 Lessons · Proctored", title: "Fiqh (Jurisprudence & Worship)", desc: "Practical rulings on purification, Salah, Zakat, fasting, and everyday transactions—complete with quizzes and a final proctored exam." },
-  bundle: { badge: "4 Core Subjects", title: "Hadith, Tafsir, Seerah & Islamic History", desc: "Explore prophetic traditions, Quranic exegesis, the life of the Prophet (ﷺ), and key eras of Islamic civilization in one cohesive track." },
-  arabic: { badge: "32 Lessons · Language", title: "Arabic (Grammar & Vocab)", desc: "Master foundational Nahw, Sarf, and reading comprehension so you can engage directly with classical Islamic texts." },
-  tajweed: { badge: "20 Lessons · Audio & Rules", title: "Tajweed (Recitation & Rules)", desc: "Learn Makharij, articulation points, and rules of Quranic recitation with guided video demonstrations and practice sheets." },
+  arabic: { badge: "Free · 20 Lessons", title: "Arabic Grammar", desc: "Learn Arabic fundamentals including Nahw, Sarf, grammar rules, vocabulary, reading and writing skills. All lessons hosted on YouTube — completely free!" },
+  tajweed: { badge: "Paid · 24 Lessons", title: "Tajweed", desc: "Master the rules of Quranic recitation including Makharij, articulation points, and proper pronunciation with guided demonstrations." },
+  "fard-uloom": { badge: "Paid · 18 Lessons", title: "Fard Uloom", desc: "Essential Islamic knowledge covering Aqeedah, Fiqh of worship, and core obligations every Muslim should know." },
+  aalimah: { badge: "Paid · 32 Lessons", title: "Dars-e-Nizami (Aalimah Course)", desc: "Comprehensive Islamic scholarship program covering Tafsir, Hadith, Fiqh, Usul, Arabic, and other classical Islamic sciences." },
+  bundle: { badge: "All Courses", title: "Complete Islamic Studies", desc: "Access all courses including Arabic Grammar, Tajweed, Fard Uloom, and the Aalimah Course with assignment submission and Muallimah feedback." },
   certificates: { badge: "Exam Integrity Built In", title: "Verified Certificates & Proctored Exams", desc: "Every certification exam enforces fullscreen lock, tab-switch detection, and disabled copy/paste. Passing students earn a downloadable, verifiable certificate." },
 };
 

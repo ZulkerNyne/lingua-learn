@@ -25,6 +25,9 @@ model User {
   examAttempts   ExamAttempt[]
   payments       Payment[]
   sessions       Session[]
+  lessonCompletions LessonCompletion[]
+  submissions    Submission[]
+  contributions  Contribution[]
 }
 
 model Session {
@@ -38,20 +41,23 @@ model Session {
 }
 
 model Course {
-  id           String    @id @default(cuid())
+  id           String     @id @default(cuid())
   title        String
   description  String
   semester     Int
   imageUrl     String?
-  price        Int       @default(0)
-  isActive     Boolean   @default(true)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  price        Int        @default(0)
+  isFree       Boolean    @default(false)
+  category     String     @default("general")
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   lectures     Lecture[]
   exams        Exam[]
   enrollments  Enrollment[]
   resources    Resource[]
+  assignments  Assignment[]
 }
 
 model Lecture {
@@ -60,11 +66,25 @@ model Lecture {
   title        String
   description  String?
   videoUrl     String?
+  youtubeUrl   String?
   audioUrl     String?
   orderIndex   Int
   createdAt    DateTime @default(now())
 
   course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  completions  LessonCompletion[]
+}
+
+model LessonCompletion {
+  id           String   @id @default(cuid())
+  userId       String
+  lectureId    String
+  completedAt  DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lecture      Lecture  @relation(fields: [lectureId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lectureId])
 }
 
 model Resource {
@@ -203,4 +223,67 @@ enum PaymentStatus {
   COMPLETED
   FAILED
   REFUNDED
+}
+
+model Assignment {
+  id           String          @id @default(cuid())
+  courseId      String
+  title        String
+  description  String
+  type         AssignmentType  @default(PHOTO_UPLOAD)
+  dueDate      DateTime?
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+
+  course       Course          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  submissions  Submission[]
+}
+
+model Submission {
+  id             String           @id @default(cuid())
+  userId         String
+  assignmentId   String
+  type           SubmissionType   @default(PHOTO)
+  content        String?
+  imageUrls      Json?
+  status         SubmissionStatus @default(PENDING)
+  feedback       String?
+  grade          String?
+  submittedAt    DateTime         @default(now())
+  reviewedAt     DateTime?
+
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignment     Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+}
+
+model Contribution {
+  id               String        @id @default(cuid())
+  userId           String
+  amount           Int
+  currency         String        @default("usd")
+  stripeSessionId  String?       @unique
+  status           PaymentStatus @default(PENDING)
+  month            Int
+  year             Int
+  createdAt        DateTime      @default(now())
+
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum AssignmentType {
+  PHOTO_UPLOAD
+  WRITTEN
+  BOTH
+}
+
+enum SubmissionType {
+  PHOTO
+  WRITTEN
+  BOTH
+}
+
+enum SubmissionStatus {
+  PENDING
+  REVIEWED
+  NEEDS_REVISION
 }
