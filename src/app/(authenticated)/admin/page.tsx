@@ -121,6 +121,9 @@ export default async function AdminPage() {
       <div className="bg-white rounded-2xl border border-zinc-200 p-5 mb-8">
         <h2 className="text-base font-bold text-zinc-900 mb-3">Quick Links</h2>
         <div className="flex flex-wrap gap-3">
+          <Link href="/admin/assignments" className="px-4 py-2 bg-blue-50 text-blue-700 rounded-xl text-sm font-medium hover:bg-blue-100 transition">
+            Manage Assignments
+          </Link>
           <Link href="/admin/submissions" className="px-4 py-2 bg-amber-50 text-amber-700 rounded-xl text-sm font-medium hover:bg-amber-100 transition">
             Review Submissions
           </Link>

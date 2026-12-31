@@ -5,8 +5,44 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "LinguaLearn - Language Learning Platform",
-  description: "Master languages with structured courses, video lectures, and proctored exams",
+  title: {
+    default: "LinguaLearn - Islamic Studies Academy",
+    template: "%s | LinguaLearn",
+  },
+  description:
+    "Discover Islamic knowledge and strengthen your Deen. Structured courses in Aqeedah, Fiqh, Arabic, Tajweed, Hadith, Tafsir, Seerah and more with video lectures, proctored exams, and verified certificates.",
+  keywords: [
+    "Islamic studies",
+    "online academy",
+    "Quran",
+    "Arabic",
+    "Aqeedah",
+    "Fiqh",
+    "Tajweed",
+    "Hadith",
+    "Tafsir",
+    "Seerah",
+    "Islamic education",
+    "online learning",
+  ],
+  openGraph: {
+    title: "LinguaLearn - Islamic Studies Academy",
+    description:
+      "Structured online courses in Islamic sciences with video lectures, proctored exams, and verified certificates.",
+    type: "website",
+    locale: "en_US",
+    siteName: "LinguaLearn",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LinguaLearn - Islamic Studies Academy",
+    description:
+      "Structured online courses in Islamic sciences with video lectures, proctored exams, and verified certificates.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -98,7 +99,7 @@ export default function MyCoursesClient({ courses }: { courses: Course[] }) {
                 {/* Course thumbnail */}
                 <div className={`w-32 sm:w-40 shrink-0 ${course.imageUrl ? '' : `bg-gradient-to-br ${cardGradients[course.colorIndex % cardGradients.length]}`} flex items-center justify-center relative overflow-hidden`}>
                   {course.imageUrl ? (
-                    <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image src={course.imageUrl} alt={course.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <>
                       <div className="absolute inset-0 opacity-20">

@@ -10,6 +10,7 @@ export default async function AdminSubmissionsPage() {
   if (!user || user.role !== "ADMIN") redirect("/dashboard");
 
   const submissions = await prisma.submission.findMany({
+    take: 100,
     include: {
       assignment: { include: { course: { select: { id: true, title: true } } } },
       user: { select: { id: true, name: true, email: true } },
