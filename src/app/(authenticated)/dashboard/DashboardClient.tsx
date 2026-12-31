@@ -147,8 +147,8 @@ export default function DashboardClient({
                         <td className="py-3 text-sm text-zinc-500">{enrollment.lectureCount}</td>
                         <td className="py-3 text-sm text-zinc-500">{enrollment.semester}</td>
                         <td className="py-3">
-                          <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                            enrollment.status === "COMPLETED" ? "bg-[#E0F2F1] text-[#10B981]" : "bg-[#EDE7F6] text-[#7C3AED]"
+                          <span className={`px-2 py-0.5 text-[11px] font-semibold border-l-2 ${
+                            enrollment.status === "COMPLETED" ? "border-emerald-500 text-emerald-700 bg-emerald-50" : "border-violet-500 text-violet-700 bg-violet-50"
                           }`}>{enrollment.status === "COMPLETED" ? "Completed" : "In Progress"}</span>
                         </td>
                       </tr>

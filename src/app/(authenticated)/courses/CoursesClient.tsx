@@ -41,7 +41,7 @@ export default function CoursesClient({ courses, semesters }: { courses: Course[
             className="flex items-center gap-3 mb-5">
             <div className="w-1 h-6 bg-[#40BF93] rounded-full" />
             <h2 className="text-base font-bold text-zinc-900">Semester {sem}</h2>
-            <span className="text-xs text-[#40BF93] bg-[#E0F2F1] px-2.5 py-0.5 rounded-full font-medium">
+            <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 border-l-2 border-emerald-500 font-medium">
               {courses.filter((c) => c.semester === sem).length} courses
             </span>
           </motion.div>
@@ -59,7 +59,7 @@ export default function CoursesClient({ courses, semesters }: { courses: Course[
                       </svg>
                     )}
                     {course.isEnrolled && (
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-white text-[#10B981] text-xs font-semibold rounded-full flex items-center gap-1 shadow-sm border border-zinc-100">
+                      <div className="absolute top-3 right-3 px-2 py-1 bg-white text-emerald-700 text-xs font-semibold flex items-center gap-1 shadow-sm border border-zinc-100">
                         <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
                         Enrolled
                       </div>
@@ -77,7 +77,7 @@ export default function CoursesClient({ courses, semesters }: { courses: Course[
                         course.price > 0 ? (
                           <span className="text-sm font-bold text-zinc-900">${(course.price / 100).toFixed(2)}</span>
                         ) : (
-                          <span className="text-xs font-semibold text-[#40BF93] bg-[#E0F2F1] px-2.5 py-1 rounded-full">Free</span>
+                          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 border-l-2 border-emerald-500">Free</span>
                         )
                       )}
                     </div>

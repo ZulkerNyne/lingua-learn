@@ -120,8 +120,8 @@ export default function MyCoursesClient({ courses }: { courses: Course[] }) {
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-bold text-zinc-900 group-hover:text-[#40BF93] transition text-base">{course.title}</h3>
-                      <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
-                        course.status === "COMPLETED" ? "bg-[#E0F2F1] text-[#10B981]" : "bg-[#EDE7F6] text-[#7C3AED]"
+                      <span className={`px-2 py-0.5 text-[11px] font-semibold shrink-0 border-l-2 ${
+                        course.status === "COMPLETED" ? "bg-emerald-50 text-emerald-700 border-emerald-500" : "bg-violet-50 text-violet-700 border-violet-500"
                       }`}>{course.status === "COMPLETED" ? "Completed" : "Active"}</span>
                     </div>
                     <p className="text-xs text-zinc-500 mt-1 line-clamp-2">{course.description}</p>

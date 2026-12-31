@@ -134,7 +134,7 @@ export default function ContributionsClient({
           <h2 className="text-lg font-semibold text-zinc-900 mb-4">Your Contribution History</h2>
           <div className="space-y-3">
             {contributions.map((c) => (
-              <div key={c.id} className="bg-white border border-zinc-200 rounded-xl p-4 flex items-center justify-between">
+              <div key={c.id} className="bg-white border border-zinc-200 border-l-4 border-l-pink-400 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {c.status === "COMPLETED" ? (
                     <CheckCircle className="w-5 h-5 text-green-600" />
@@ -153,10 +153,10 @@ export default function ContributionsClient({
                 <div className="text-right">
                   <p className="text-sm font-bold text-zinc-900">${(c.amount / 100).toFixed(2)}</p>
                   <span
-                    className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                    className={`text-xs font-medium px-2 py-0.5 border-l-2 ${
                       c.status === "COMPLETED"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-zinc-100 text-zinc-500"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-500"
+                        : "bg-zinc-50 text-zinc-500 border-zinc-400"
                     }`}
                   >
                     {c.status === "COMPLETED" ? "Paid" : "Pending"}

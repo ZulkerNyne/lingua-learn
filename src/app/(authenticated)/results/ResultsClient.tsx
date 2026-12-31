@@ -77,7 +77,7 @@ export default function ResultsClient({ courses }: { courses: CourseResult[] }) 
         <div className="space-y-5">
           {courses.map((course, i) => (
             <motion.div key={course.courseId} custom={i} initial="hidden" animate="visible" variants={fadeUp}
-              className="bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-md transition-all">
+              className="bg-white border border-zinc-200 border-l-4 border-l-violet-500 overflow-hidden hover:shadow-sm transition-all">
               <div className="p-6 flex flex-col md:flex-row gap-6">
                 {/* Circle graph */}
                 <div className="flex flex-col items-center justify-center md:w-40 shrink-0">
@@ -107,7 +107,7 @@ export default function ResultsClient({ courses }: { courses: CourseResult[] }) 
                       </div>
                     </div>
                     {course.courseCompleted && (
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#E0F2F1] text-[#10B981]">
+                      <span className="px-2 py-0.5 text-xs font-bold bg-emerald-50 text-emerald-700 border-l-2 border-emerald-500">
                         Completed
                       </span>
                     )}
@@ -125,8 +125,8 @@ export default function ResultsClient({ courses }: { courses: CourseResult[] }) 
                                 <span className={`text-sm font-bold ${exam.passed ? "text-[#10B981]" : "text-red-500"}`}>
                                   {exam.bestScore}%
                                 </span>
-                                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                  exam.passed ? "bg-[#E0F2F1] text-[#10B981]" : "bg-red-50 text-red-500"
+                                <span className={`text-[10px] font-semibold px-2 py-0.5 border-l-2 ${
+                                  exam.passed ? "bg-emerald-50 text-emerald-700 border-emerald-500" : "bg-red-50 text-red-600 border-red-500"
                                 }`}>
                                   {exam.passed ? "Passed" : "Failed"}
                                 </span>

@@ -41,15 +41,14 @@ export default async function TarbiyahPage() {
           {sessions.map((session) => (
             <div
               key={session.id}
-              className="bg-white border border-zinc-200 rounded-2xl p-6 hover:shadow-md transition"
+              className="bg-white border border-zinc-200 border-l-4 border-l-emerald-500 p-6 hover:shadow-sm transition"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                      {session.type}
-                    </span>
-                    <span className="text-xs text-zinc-400">FREE</span>
+                  <div className="flex items-center gap-3 text-xs text-zinc-400 mb-2">
+                    <span className="font-semibold text-emerald-700">{session.type}</span>
+                    <span className="w-1 h-1 rounded-full bg-zinc-300" />
+                    <span>FREE</span>
                   </div>
                   <h3 className="text-lg font-semibold text-zinc-900">{session.title}</h3>
                   <p className="text-sm text-zinc-500 mt-1">{session.description}</p>
