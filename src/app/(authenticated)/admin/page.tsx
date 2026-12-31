@@ -117,6 +117,19 @@ export default async function AdminPage() {
         </div>
       </div>
 
+      {/* Quick Links */}
+      <div className="bg-white rounded-2xl border border-zinc-200 p-5 mb-8">
+        <h2 className="text-base font-bold text-zinc-900 mb-3">Quick Links</h2>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/admin/tarbiyah" className="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl text-sm font-medium hover:bg-emerald-100 transition">
+            Manage Tarbiyah Sessions
+          </Link>
+          <Link href="/admin/courses/new" className="px-4 py-2 bg-purple-50 text-purple-700 rounded-xl text-sm font-medium hover:bg-purple-100 transition">
+            Add New Course
+          </Link>
+        </div>
+      </div>
+
       {/* Recent Attempts */}
       <div className="bg-white rounded-2xl border border-zinc-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-zinc-100">

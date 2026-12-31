@@ -291,3 +291,17 @@ enum SubmissionStatus {
   REVIEWED
   NEEDS_REVISION
 }
+
+model TarbiyahSession {
+  id          String   @id @default(cuid())
+  title       String
+  speaker     String
+  description String
+  youtubeUrl  String
+  date        String
+  type        String   @default("Islamic Lecture")
+  isActive    Boolean  @default(true)
+  orderIndex  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
