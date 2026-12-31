@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { checkAndUpdateCourseCompletion } from "@/lib/course-completion";
 
 export async function POST(
   request: Request,
@@ -58,6 +59,11 @@ export async function POST(
       flagged,
     },
   });
+
+  const exam = await prisma.exam.findUnique({ where: { id }, select: { courseId: true } });
+  if (exam) {
+    await checkAndUpdateCourseCompletion(user.id, exam.courseId);
+  }
 
   const reviewData = questions.map((q) => {
     const record = answerRecords.find((a) => a.questionId === q.id);

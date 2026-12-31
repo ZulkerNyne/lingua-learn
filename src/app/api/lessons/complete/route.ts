@@ -3,6 +3,7 @@ export const instant = false;
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyToken } from "@/lib/auth";
+import { checkAndUpdateCourseCompletion } from "@/lib/course-completion";
 
 export async function POST(req: NextRequest) {
   const token = req.cookies.get("token")?.value;
@@ -13,6 +14,12 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const { lectureId } = body;
+
+  const lecture = await prisma.lecture.findUnique({
+    where: { id: lectureId },
+    select: { courseId: true },
+  });
+  if (!lecture) return NextResponse.json({ error: "Lecture not found" }, { status: 404 });
 
   const completion = await prisma.lessonCompletion.upsert({
     where: {
@@ -27,6 +34,8 @@ export async function POST(req: NextRequest) {
       lectureId,
     },
   });
+
+  await checkAndUpdateCourseCompletion(payload.userId, lecture.courseId);
 
   return NextResponse.json(completion);
 }
