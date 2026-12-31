@@ -1,462 +1,512 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 /* eslint-disable @next/next/no-img-element */
 
-const courses = [
-  { key: "arabic", title: "Arabic Grammar", sub: "Free Course", lessons: 20, color: "bg-[#67CCF6]", icon: "languages" },
-  { key: "tajweed", title: "Tajweed", sub: "Paid Batch", lessons: 24, color: "bg-[#FF7D6B]", icon: "audio" },
-  { key: "fard-uloom", title: "Fard Uloom", sub: "Paid Batch", lessons: 18, color: "bg-[#468FF2]", icon: "sparkles" },
-  { key: "aalimah", title: "Aalimah Course", sub: "Dars-e-Nizami", lessons: 32, color: "bg-[#33C48D]", icon: "scale" },
-];
+function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [count, setCount] = useState(0);
 
-const tracks = {
-  student: {
-    label: "New Student",
-    price: "Free",
-    features: [
-      "Free Arabic Grammar course with YouTube lessons",
-      "Personal progress tracker & lesson attendance",
-      "Submit assignments & receive Muallimah feedback",
-    ],
-  },
-  certification: {
-    label: "Paid Courses",
-    price: "From $49",
-    features: [
-      "Tajweed, Fard Uloom & Dars-e-Nizami (Aalimah)",
-      "Proctored exams with fullscreen & tab-switch lock",
-      "Official certificates & downloadable resources",
-    ],
-  },
-  teacher: {
-    label: "Tarbiyah Sessions",
-    price: "Free",
-    features: [
-      "Islamic lectures, reminders & beneficial talks",
-      "Free for all students — no payment required",
-      "Guidance related to Deen & Islamic knowledge",
-    ],
-  },
-};
+  useEffect(() => {
+    if (!inView) return;
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { setCount(target); clearInterval(timer); }
+      else setCount(Math.floor(start));
+    }, 16);
+    return () => clearInterval(timer);
+  }, [inView, target]);
 
-const courseDetails: Record<string, { badge: string; title: string; desc: string }> = {
-  arabic: { badge: "Free · 20 Lessons", title: "Arabic Grammar", desc: "Learn Arabic fundamentals including Nahw, Sarf, grammar rules, vocabulary, reading and writing skills. All lessons hosted on YouTube — completely free!" },
-  tajweed: { badge: "Paid · 24 Lessons", title: "Tajweed", desc: "Master the rules of Quranic recitation including Makharij, articulation points, and proper pronunciation with guided demonstrations." },
-  "fard-uloom": { badge: "Paid · 18 Lessons", title: "Fard Uloom", desc: "Essential Islamic knowledge covering Aqeedah, Fiqh of worship, and core obligations every Muslim should know." },
-  aalimah: { badge: "Paid · 32 Lessons", title: "Dars-e-Nizami (Aalimah Course)", desc: "Comprehensive Islamic scholarship program covering Tafsir, Hadith, Fiqh, Usul, Arabic, and other classical Islamic sciences." },
-  bundle: { badge: "All Courses", title: "Complete Islamic Studies", desc: "Access all courses including Arabic Grammar, Tajweed, Fard Uloom, and the Aalimah Course with assignment submission and Muallimah feedback." },
-  certificates: { badge: "Exam Integrity Built In", title: "Verified Certificates & Proctored Exams", desc: "Every certification exam enforces fullscreen lock, tab-switch detection, and disabled copy/paste. Passing students earn a downloadable, verifiable certificate." },
-};
-
-function IconSVG({ name }: { name: string }) {
-  switch (name) {
-    case "sparkles":
-      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" /></svg>;
-    case "scale":
-      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.97zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.97z" /></svg>;
-    case "languages":
-      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" /></svg>;
-    case "audio":
-      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" /></svg>;
-    default:
-      return <svg className="w-8 h-8 text-zinc-900/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>;
-  }
+  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
 }
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6, ease: [0, 0, 0.2, 1] as const } }),
+};
+
 export default function LandingClient() {
-  const [activeTrack, setActiveTrack] = useState<"student" | "certification" | "teacher">("student");
-  const [modalCourse, setModalCourse] = useState<string | null>(null);
-  const [showEnroll, setShowEnroll] = useState(false);
-  const track = tracks[activeTrack];
-  const courseData = modalCourse ? courseDetails[modalCourse] : null;
+  const [contactTab, setContactTab] = useState<"sayhi" | "quote">("sayhi");
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Main App Shell */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full overflow-hidden flex flex-col lg:flex-row"
-      >
-        {/* LEFT: Main Canvas */}
-        <div className="flex-1 px-6 sm:px-12 lg:px-16 py-6 flex flex-col justify-between">
-          {/* Top Navbar */}
-          <header className="flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight text-zinc-900">
-              <div className="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center">
-                <svg className="w-5 h-5 text-[#40BF93]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
-              </div>
-              <span>LinguaLearn</span>
+    <div className="min-h-screen bg-[#FAFAFA] text-zinc-900 overflow-x-hidden">
+
+      {/* ─── NAVBAR ─── */}
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+            <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center">
+              <svg className="w-4 h-4 text-[#40BF93]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+            </div>
+            Lingua<span className="text-[#40BF93]">Learn</span>
+          </Link>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
+            <a href="#features" className="hover:text-zinc-900 transition">Features</a>
+            <a href="#pricing" className="hover:text-zinc-900 transition">Pricing</a>
+            <a href="#about" className="hover:text-zinc-900 transition">About</a>
+            <a href="#contact" className="hover:text-zinc-900 transition">Contact</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Link href="/login" className="hidden sm:inline-block text-sm font-medium text-zinc-600 hover:text-zinc-900 transition">Login</Link>
+            <Link href="/register" className="bg-[#40BF93] hover:bg-[#36a880] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
+              Enroll Now
             </Link>
-
-            <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-600">
-              <a href="#courses" className="hover:text-zinc-900 transition inline-flex items-center gap-1">
-                Explore Courses <span aria-hidden>→</span>
-              </a>
-              <Link href="/register" className="border border-zinc-300 hover:border-zinc-400 text-zinc-700 px-5 py-2.5 rounded-full text-sm font-semibold transition">
-                Join Our Academy
-              </Link>
-              <button onClick={() => setModalCourse("certificates")} className="hover:text-zinc-900 transition">Certificates</button>
-              <Link href="/login" className="hover:text-zinc-900 transition">Sign In</Link>
-              <Link href="/register" className="bg-zinc-900 hover:bg-zinc-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">
-                Enroll Now
-              </Link>
-            </nav>
-
-            <Link href="/register" className="md:hidden bg-zinc-900 text-white px-4 py-2 rounded-full text-xs font-semibold">
-              Enroll
-            </Link>
-          </header>
-
-          {/* Hero Section — Apple-style scroll reveal */}
-          <main>
-            {/* Full-viewport heading — this is all you see before scrolling */}
-            <div className="min-h-[80vh] flex flex-col items-center justify-center text-center max-w-3xl mx-auto">
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-sm font-semibold text-[#40BF93] mb-4 uppercase tracking-widest"
-              >
-                Admissions Open for 2027
-              </motion.p>
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-900 mb-4 leading-[1.05]"
-              >
-                Discover Islamic Knowledge
-              </motion.h1>
-              <motion.h2
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25 }}
-                className="text-xl sm:text-3xl font-bold text-zinc-500"
-              >
-                Strengthen Your Deen
-              </motion.h2>
-            </div>
-
-            {/* Below the fold — reveals on scroll */}
-            <div className="text-center max-w-2xl mx-auto mb-16 pt-8">
-              <motion.p
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.8 }}
-                transition={{ duration: 0.9, ease: "easeOut" }}
-                className="text-base sm:text-lg text-zinc-500 max-w-xl mx-auto mb-6 leading-relaxed"
-              >
-                Learn, understand and <em className="text-zinc-700 not-italic font-medium">practice</em> Islam through structured online education, authentic knowledge and qualified teachers.
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.8 }}
-                transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-                className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8"
-              >
-                Explore our <strong className="text-zinc-700">Free</strong> and <strong className="text-zinc-700">Paid Courses</strong>, thoughtfully designed to make Islamic education accessible to students around the world.
-              </motion.p>
-            </div>
-
-            {/* Bento Grid */}
-            <div id="courses" className="grid grid-cols-1 md:grid-cols-12 gap-4">
-              {/* Left 2x1 + 1x1 block */}
-              <div className="md:col-span-5 grid grid-cols-2 gap-4">
-                {/* Aqeedah */}
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 }}
-                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                  onClick={() => setModalCourse("aqeedah")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#67CCF6] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
-                >
-                  <div className="flex justify-end"><IconSVG name="sparkles" /></div>
-                  <div>
-                    <h3 className="font-bold text-lg leading-tight">Aqeedah</h3>
-                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Core Beliefs &amp; Creed</p>
-                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">18 Lessons</span>
-                  </div>
-                </motion.button>
-
-                {/* Fiqh */}
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                  onClick={() => setModalCourse("fiqh")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#FF7D6B] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
-                >
-                  <div className="flex justify-end"><IconSVG name="scale" /></div>
-                  <div>
-                    <h3 className="font-bold text-lg leading-tight">Fiqh</h3>
-                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Jurisprudence &amp; Worship</p>
-                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">24 Lessons</span>
-                  </div>
-                </motion.button>
-
-                {/* Bundle: Hadith, Tafsir, Seerah, History */}
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
-                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                  onClick={() => setModalCourse("bundle")}
-                  className={`col-span-2 cursor-pointer rounded-3xl p-6 bg-[#B2E1E8] text-zinc-900 flex flex-col justify-between min-h-[160px] relative overflow-hidden text-left transition-all `}
-                >
-                  <div>
-                    <h3 className="font-bold text-lg leading-snug">
-                      Hadith &bull; Tafsir &bull; Seerah &bull; Islamic History
-                    </h3>
-                  </div>
-                  <div className="flex items-end justify-between gap-3 mt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      <span className="text-[11px] font-semibold bg-white/70 px-3 py-1 rounded-full">4 Core Subjects</span>
-                      <span className="text-[11px] font-semibold bg-white/70 px-3 py-1 rounded-full">Comprehensive Curriculum</span>
-                    </div>
-                    <IconSVG name="book" />
-                  </div>
-                </motion.button>
-              </div>
-
-              {/* Center Tall Card: Certificates & Exams */}
-              <motion.button
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                onClick={() => setModalCourse("certificates")}
-                className="md:col-span-4 cursor-pointer rounded-3xl p-6 bg-[#40BF93] text-zinc-900 flex flex-col justify-between min-h-[340px] relative overflow-hidden text-left transition-all"
-              >
-                <div className="relative z-10">
-                  <h3 className="font-bold text-xl leading-snug">
-                    Earn Verified Certificates &amp; Proctored Exams
-                  </h3>
-                  <p className="text-xs font-medium text-zinc-900/80 mt-2 leading-relaxed">
-                    Anti-cheat proctoring, fullscreen lock, tab-switch detection &amp; official certifications.
-                  </p>
-                </div>
-                <div className="mt-4 flex items-end justify-center relative z-10">
-                  <img
-                    src="/illustrations/hero-cert.webp"
-                    alt="Student holding verified certificate"
-                    className="w-full max-h-[210px] object-contain rounded-2xl"
-                  />
-                </div>
-              </motion.button>
-
-              {/* Right 1x2 block */}
-              <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4">
-                {/* Arabic */}
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                  onClick={() => setModalCourse("arabic")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#468FF2] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
-                >
-                  <div className="flex justify-end"><IconSVG name="languages" /></div>
-                  <div>
-                    <h3 className="font-bold text-lg leading-tight">Arabic</h3>
-                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Grammar &amp; Vocab</p>
-                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">32 Lessons</span>
-                  </div>
-                </motion.button>
-
-                {/* Tajweed */}
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                  whileHover={{ y: -3, boxShadow: "0 12px 24px -8px rgba(0,0,0,0.12)" }}
-                  onClick={() => setModalCourse("tajweed")}
-                  className={`cursor-pointer rounded-3xl p-5 bg-[#33C48D] text-zinc-900 flex flex-col justify-between min-h-[165px] relative overflow-hidden text-left transition-all `}
-                >
-                  <div className="flex justify-end"><IconSVG name="audio" /></div>
-                  <div>
-                    <h3 className="font-bold text-lg leading-tight">Tajweed</h3>
-                    <p className="text-xs font-medium text-zinc-900/75 mt-1">Recitation &amp; Rules</p>
-                    <span className="inline-block mt-2.5 text-[11px] font-semibold bg-white/60 px-2.5 py-0.5 rounded-full">20 Lessons</span>
-                  </div>
-                </motion.button>
-              </div>
-            </div>
-          </main>
-
-          {/* Footer */}
-          <footer className="flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-zinc-500 pt-2 border-t border-zinc-100">
-            <div className="flex items-center gap-4">
-              <a href="#courses" className="hover:text-zinc-900 transition">Courses</a>
-              <span className="text-zinc-300">|</span>
-              <button onClick={() => setModalCourse("certificates")} className="hover:text-zinc-900 transition">Certificates</button>
-              <span className="text-zinc-300">|</span>
-              <Link href="/login" className="hover:text-zinc-900 transition">Sign In</Link>
-            </div>
-            <span className="text-zinc-400">&copy; 2026 LinguaLearn</span>
-          </footer>
+          </div>
         </div>
+      </header>
 
-        {/* RIGHT: Sidebar */}
-        <aside className="w-full lg:w-[380px] bg-[#F6F7F8] p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-100">
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <svg className="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5-3L16.5 18m0 0L12 13.5M16.5 18V4.5" /></svg>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#40BF93] bg-[#40BF93]/10 px-2.5 py-1 rounded-full">Self-Paced LMS</span>
-            </div>
-
-            <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 leading-tight">
-              Start Your Learning Track.
-            </h2>
-            <p className="text-xs font-medium text-zinc-500 mt-1.5 mb-5">Pick your learning track</p>
-
-            {/* 3 Track Cards */}
-            <div className="space-y-3">
-              {/* Track 1: New Student */}
-              <button
-                onClick={() => setActiveTrack("student")}
-                className={`w-full text-left rounded-2xl bg-[#18181B] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "student" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
-              >
-                <div className="pl-1">
-                  <p className="text-[11px] text-zinc-400 font-medium">I am a</p>
-                  <p className="text-sm font-bold leading-tight">New Student</p>
-                </div>
-                <img
-                  src="/illustrations/hero-student.webp"
-                  alt="New Student"
-                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
-                />
-              </button>
-
-              {/* Track 2: Seeking Certification */}
-              <button
-                onClick={() => setActiveTrack("certification")}
-                className={`w-full text-left rounded-2xl bg-[#3B82F6] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "certification" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
-              >
-                <div className="pl-1">
-                  <p className="text-[11px] text-blue-100 font-medium">Seeking</p>
-                  <p className="text-sm font-bold leading-tight">Certification</p>
-                </div>
-                <img
-                  src="/illustrations/hero-cert.webp"
-                  alt="Seeking Certification"
-                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
-                />
-              </button>
-
-              {/* Track 3: Teacher / Academy */}
-              <button
-                onClick={() => setActiveTrack("teacher")}
-                className={`w-full text-left rounded-2xl bg-[#18181B] text-white p-3.5 border-2 flex items-center justify-between gap-3 overflow-hidden h-[96px] transition-all ${activeTrack === "teacher" ? "border-[#18181B] shadow-[0_0_0_2px_#18181B]" : "border-transparent"}`}
-              >
-                <div className="pl-1">
-                  <p className="text-[11px] text-zinc-400 font-medium">Teacher /</p>
-                  <p className="text-sm font-bold leading-tight">Academy</p>
-                </div>
-                <img
-                  src="/illustrations/hero-teacher.webp"
-                  alt="Teacher and Academy"
-                  className="w-[140px] h-[74px] object-cover rounded-xl shrink-0"
-                />
-              </button>
-            </div>
-
-            {/* Track Details */}
-            <motion.div
-              key={activeTrack}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="mt-6 bg-white rounded-2xl p-4 border border-zinc-200/80 shadow-sm"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
-                  Included in {track.label}
-                </h3>
-                <span className="text-xs font-bold text-[#40BF93]">{track.price}</span>
+      {/* ─── HERO ─── */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-10 pt-16 pb-10 lg:pt-24 lg:pb-16">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left */}
+          <motion.div initial="hidden" animate="visible" className="space-y-6">
+            <motion.h1 variants={fadeUp} custom={0} className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] tracking-tight">
+              Experience the Excellence of Our Trusted{" "}
+              <span className="text-[#40BF93]">Islamic Education</span>
+            </motion.h1>
+            <motion.div variants={fadeUp} custom={1} className="flex items-center gap-2">
+              <div className="flex -space-x-2">
+                {["bg-amber-400", "bg-rose-400", "bg-sky-400", "bg-emerald-400"].map((c, i) => (
+                  <div key={i} className={`w-8 h-8 rounded-full ${c} border-2 border-white flex items-center justify-center text-white text-[10px] font-bold`}>
+                    {String.fromCharCode(65 + i)}
+                  </div>
+                ))}
               </div>
-              <ul className="space-y-2.5 text-xs text-zinc-600">
-                {track.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <svg className="w-4 h-4 text-[#40BF93] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    <span>{f}</span>
+              <span className="text-xs font-semibold bg-zinc-100 px-3 py-1.5 rounded-full">500+ Happy Students</span>
+            </motion.div>
+            <motion.div variants={fadeUp} custom={2} className="flex flex-wrap gap-3">
+              <Link href="/register" className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-3 rounded-full transition inline-flex items-center gap-2">
+                Explore Courses <span>→</span>
+              </Link>
+              <Link href="/register" className="border border-zinc-300 hover:border-zinc-400 text-zinc-700 text-sm font-semibold px-6 py-3 rounded-full transition inline-flex items-center gap-2">
+                Join Our Academy <span>↗</span>
+              </Link>
+            </motion.div>
+            <motion.div variants={fadeUp} custom={3} className="flex items-start gap-3 pt-4">
+              <div className="flex -space-x-2">
+                {["/illustrations/hero-student.webp", "/illustrations/hero-teacher.webp", "/illustrations/hero-cert.webp"].map((src, i) => (
+                  <img key={i} src={src} alt="" className="w-9 h-9 rounded-full border-2 border-white object-cover" />
+                ))}
+              </div>
+              <div>
+                <p className="text-sm font-bold">
+                  <span className="text-[#40BF93]">▲</span> 500+ Students
+                </p>
+                <p className="text-xs text-zinc-500 max-w-xs">Trusted by hundreds of students, our Islamic courses have made a real impact on lives.</p>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Right — description + illustration collage */}
+          <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="space-y-6">
+            <p className="text-sm text-zinc-500 leading-relaxed max-w-md">
+              We aspire to empower you in steering your Islamic education journey, providing structured courses to simplify and enrich your learning experience.
+            </p>
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-[#FFF3E0] rounded-2xl p-4 space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600">Arabic Grammar</div>
+                  <div className="text-2xl font-extrabold">Free</div>
+                  <div className="text-[10px] text-zinc-500">20 Lessons · YouTube</div>
+                </div>
+                <div className="bg-[#E8F5E9] rounded-2xl p-4 space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600">Tajweed</div>
+                  <div className="text-2xl font-extrabold">$49</div>
+                  <div className="text-[10px] text-zinc-500">24 Lessons · Certified</div>
+                </div>
+                <div className="bg-[#EDE7F6] rounded-2xl p-4 space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600">Fard Uloom</div>
+                  <div className="text-2xl font-extrabold">$49</div>
+                  <div className="text-[10px] text-zinc-500">18 Lessons · Essentials</div>
+                </div>
+                <div className="bg-[#FCE4EC] rounded-2xl p-4 space-y-2">
+                  <div className="text-xs font-semibold text-zinc-600">Aalimah Course</div>
+                  <div className="text-2xl font-extrabold">$99</div>
+                  <div className="text-[10px] text-zinc-500">32 Lessons · Dars-e-Nizami</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── SCROLLING MARQUEE ─── */}
+      <div className="border-y border-zinc-200 bg-white py-4 overflow-hidden">
+        <motion.div
+          animate={{ x: [0, -1200] }}
+          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+          className="flex items-center gap-8 whitespace-nowrap text-sm font-medium text-zinc-700"
+        >
+          {[
+            "Authentic Islamic Knowledge", "Proctored Exams", "Verified Certificates", "Assignment Submission",
+            "Muallimah Feedback", "YouTube Lessons", "Tarbiyah Sessions", "Stripe Payments",
+            "Authentic Islamic Knowledge", "Proctored Exams", "Verified Certificates", "Assignment Submission",
+            "Muallimah Feedback", "YouTube Lessons", "Tarbiyah Sessions", "Stripe Payments",
+          ].map((item, i) => (
+            <span key={i} className="flex items-center gap-3">
+              <span className="text-[#40BF93]">✦</span> {item}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* ─── FEATURES ─── */}
+      <section id="features" className="max-w-7xl mx-auto px-6 sm:px-10 py-20 lg:py-28 relative">
+        <div className="absolute top-12 left-6 text-[6rem] sm:text-[8rem] font-extrabold text-zinc-100 select-none pointer-events-none leading-none">
+          FEATURES
+        </div>
+        <div className="relative z-10">
+          <div className="grid md:grid-cols-2 gap-8 mb-14">
+            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold leading-tight">
+              Feel the best experience with our features
+            </motion.h2>
+            <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-sm text-zinc-500 leading-relaxed max-w-md">
+              Empower students to reach their Islamic education aspirations with structured courses, proctored exams, and verified certificates.
+            </motion.p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {/* Feature 1 — yellow */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}
+              className="bg-[#FFF8E1] rounded-3xl p-7 space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+              </div>
+              <h3 className="text-lg font-bold">Structured Islamic Courses</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Choose from Arabic Grammar (free), Tajweed, Fard Uloom, and the full Aalimah Dars-e-Nizami program. Each course is thoughtfully designed with video lectures and downloadable resources.</p>
+              <div className="bg-white rounded-2xl p-4 border border-zinc-100">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#40BF93]/10 flex items-center justify-center text-[#40BF93] font-bold text-sm">LL</div>
+                  <div>
+                    <div className="text-sm font-bold">LinguaLearn Academy</div>
+                    <div className="text-[11px] text-zinc-400">4 Courses · Free & Paid</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Feature 2 — lavender */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
+              className="bg-[#EDE7F6] rounded-3xl p-7 space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              </div>
+              <h3 className="text-lg font-bold">Track Your Progress & Attendance</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Monitor your lesson completions, track attendance, and see your scores across all courses. Submit assignments and receive personalized feedback from your Muallimah.</p>
+              <div className="bg-white rounded-2xl p-4 border border-zinc-100">
+                <div className="flex items-center justify-between">
+                  <div className="text-sm font-bold">Course Progress</div>
+                  <div className="text-xs text-zinc-400">This Semester</div>
+                </div>
+                <div className="mt-3 flex items-end gap-1.5 h-12">
+                  {[40, 65, 80, 55, 90, 70, 85].map((h, i) => (
+                    <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: i === 4 ? "#40BF93" : "#E5E7EB" }} />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Feature 3 — pink */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
+              className="bg-[#FCE4EC] rounded-3xl p-7 space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+              </div>
+              <h3 className="text-lg font-bold">Proctored Exams & Anti-Cheat</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Every certification exam enforces fullscreen lock, tab-switch detection, and disabled copy/paste. Auto-submit after 5 tab switches. Fair and secure for all students.</p>
+              <div className="bg-white rounded-2xl p-4 border border-zinc-100 flex items-center gap-3">
+                <div className="flex gap-2">
+                  {["Fullscreen Lock", "Tab Detection", "No Copy/Paste"].map((l) => (
+                    <span key={l} className="text-[10px] font-medium bg-zinc-100 px-2 py-1 rounded-lg">{l}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Feature 4 — mint */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3}
+              className="bg-[#E0F2F1] rounded-3xl p-7 space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" /></svg>
+              </div>
+              <h3 className="text-lg font-bold">Free Tarbiyah & Contributions</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Access free Tarbiyah sessions — Islamic lectures, reminders, and beneficial talks. Support the academy through voluntary contributions via secure Stripe checkout.</p>
+              <div className="bg-white rounded-2xl p-4 border border-zinc-100">
+                <div className="flex items-center gap-4">
+                  <img src="/illustrations/hero-student.webp" alt="" className="w-16 h-16 rounded-xl object-cover" />
+                  <div>
+                    <div className="text-sm font-bold">Tarbiyah Sessions</div>
+                    <div className="text-[11px] text-zinc-500">Free for all students</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── ABOUT + STATS ─── */}
+      <section id="about" className="bg-white py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-14">
+            <h2 className="text-3xl sm:text-4xl font-extrabold">About LinguaLearn</h2>
+            <p className="text-sm text-zinc-500 mt-3 max-w-xl mx-auto leading-relaxed">
+              We prioritize you at the heart of our Islamic education experience, offering comprehensive courses to fulfill your learning goals.
+            </p>
+          </motion.div>
+
+          {/* Course cards row */}
+          <div className="flex flex-wrap justify-center gap-4 mb-10">
+            {[
+              { name: "Arabic Grammar", color: "bg-[#FFF3E0]" },
+              { name: "Tajweed", color: "bg-[#E8F5E9]" },
+              { name: "Fard Uloom", color: "bg-[#EDE7F6]" },
+              { name: "Aalimah Course", color: "bg-[#FCE4EC]" },
+            ].map((c) => (
+              <motion.div key={c.name} whileHover={{ y: -4 }} className={`${c.color} rounded-2xl px-6 py-4 text-center shadow-sm cursor-pointer transition-all`}>
+                <div className="text-sm font-bold">{c.name}</div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Achievement banner */}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
+            className="bg-[#40BF93] rounded-2xl p-5 flex flex-wrap items-center justify-center gap-8 text-white mb-14">
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M18.75 4.236c.982.143 1.954.317 2.916.52A6.003 6.003 0 0016.27 9.728M18.75 4.236V4.5c0 2.108-.966 3.99-2.48 5.228m0 0a6.023 6.023 0 01-7.54 0" /></svg>
+              <div>
+                <div className="text-xs font-medium text-white/80">Achievements</div>
+                <div className="text-sm font-bold">Top Islamic LMS Platform</div>
+              </div>
+            </div>
+            <div className="w-px h-8 bg-white/30 hidden sm:block" />
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+              <div>
+                <div className="text-xs font-medium text-white/80">Education</div>
+                <div className="text-sm font-bold">Certified Islamic Sciences</div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-6 text-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+              <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={500} suffix="+" /></div>
+              <div className="text-xs text-zinc-500 mt-2">Students From All Over The Globe</div>
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
+              <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={4} /></div>
+              <div className="text-xs text-zinc-500 mt-2">Comprehensive Courses Available</div>
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}>
+              <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={98} suffix="%" /></div>
+              <div className="text-xs text-zinc-500 mt-2">Student Satisfaction Rate</div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PRICING ─── */}
+      <section id="pricing" className="max-w-7xl mx-auto px-6 sm:px-10 py-20 lg:py-28 relative">
+        <div className="absolute top-12 left-6 text-[6rem] sm:text-[8rem] font-extrabold text-zinc-100 select-none pointer-events-none leading-none">
+          PRICING
+        </div>
+        <div className="relative z-10">
+          <div className="grid md:grid-cols-2 gap-8 mb-14">
+            <div>
+              <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold leading-tight">
+                Priced to help you grow and thrive
+              </motion.h2>
+              <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-sm text-zinc-500 mt-3">
+                Start for free and add courses as you need them, or explore our paid plans.
+              </motion.p>
+            </div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
+              className="border border-zinc-200 rounded-2xl p-5">
+              <h3 className="text-sm font-bold mb-3">Included with every LinguaLearn account:</h3>
+              <ul className="space-y-2">
+                {["Free Arabic Grammar course", "Personal progress tracker", "Assignment submission & feedback", "Tarbiyah sessions access", "Secure Stripe checkout"].map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-sm text-zinc-600">
+                    <svg className="w-4 h-4 text-[#40BF93] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    {f}
                   </li>
                 ))}
               </ul>
             </motion.div>
           </div>
 
-          {/* Bottom CTA */}
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <span className="text-[11px] font-medium text-zinc-500">Secure checkout via Stripe</span>
-            <Link
-              href="/register"
-              className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-3 rounded-xl transition shadow-sm"
-            >
-              Enroll Now
-            </Link>
+          <div className="grid sm:grid-cols-3 gap-5">
+            {[
+              { name: "Free", price: "$0.00", sub: "/forever", desc: "Access the free Arabic Grammar course with YouTube lessons. No fees — start learning immediately.", cta: "Get Started", ctaStyle: "bg-zinc-900 text-white" },
+              { name: "Paid Courses", price: "$49", sub: "/course", desc: "Get access to Tajweed, Fard Uloom, or individual paid courses with proctored exams and certificates.", cta: "Get Started", ctaStyle: "bg-[#40BF93] text-white" },
+              { name: "Aalimah", price: "Custom", sub: "", desc: "Build a bespoke Dars-e-Nizami scholarship path. Full Aalimah program with all Islamic sciences.", cta: "Contact Us", ctaStyle: "border border-zinc-300 text-zinc-700" },
+            ].map((plan, i) => (
+              <motion.div key={plan.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}
+                className="bg-white border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                <div>
+                  <h3 className="text-lg font-bold">{plan.name}</h3>
+                  <p className="text-xs text-zinc-500 mt-1 mb-4 leading-relaxed">{plan.desc}</p>
+                  <div className="flex items-baseline gap-0.5">
+                    <span className="text-xs text-zinc-400 align-super">$</span>
+                    <span className="text-3xl font-extrabold">{plan.price.replace("$", "")}</span>
+                    <span className="text-xs text-zinc-400">{plan.sub}</span>
+                  </div>
+                  <p className="text-[11px] text-zinc-400 mt-1">+ processing fees</p>
+                </div>
+                <Link href="/register" className={`mt-6 inline-flex items-center justify-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full transition ${plan.ctaStyle}`}>
+                  {plan.cta} <span>→</span>
+                </Link>
+              </motion.div>
+            ))}
           </div>
-        </aside>
-      </motion.div>
+        </div>
+      </section>
 
-      {/* Course Preview Modal */}
-      {modalCourse && courseData && (
-        <div className="fixed inset-0 bg-zinc-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50" onClick={() => setModalCourse(null)}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2 }}
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-zinc-100 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button onClick={() => setModalCourse(null)} className="absolute top-5 right-5 text-zinc-400 hover:text-zinc-900">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-            </button>
+      {/* ─── TESTIMONIALS ─── */}
+      <section className="bg-white py-20 lg:py-28 relative overflow-hidden">
+        <div className="absolute top-12 left-6 text-[6rem] sm:text-[8rem] font-extrabold text-zinc-100 select-none pointer-events-none leading-none">
+          TESTIMONIALS
+        </div>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+          <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold text-center mb-14">
+            Join 500+ students who already trust us with their education
+          </motion.h2>
 
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#40BF93]/15 text-[#228B67] mb-3">
-              {courseData.badge}
-            </span>
-            <h2 className="text-2xl font-extrabold text-zinc-900">{courseData.title}</h2>
-            <p className="text-sm text-zinc-600 mt-2 leading-relaxed">{courseData.desc}</p>
-
-            <div className="mt-5 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-2">
-              <p className="text-xs font-bold text-zinc-900 uppercase tracking-wider">Exam Integrity &amp; Requirements</p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {[
-                  { icon: "maximize", label: "Fullscreen Lock" },
-                  { icon: "eye-off", label: "Tab Switch Detection" },
-                  { icon: "clipboard", label: "Copy/Paste Disabled" },
-                ].map((item) => (
-                  <span key={item.label} className="text-[11px] font-medium bg-white border border-zinc-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    {item.label}
-                  </span>
-                ))}
-              </div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
+            className="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+            <div className="flex justify-center">
+              <img src="/illustrations/hero-student.webp" alt="Student testimonial" className="w-64 h-80 object-cover rounded-3xl shadow-lg" />
             </div>
-
-            <div className="mt-6 flex items-center justify-end gap-3">
-              <button onClick={() => setModalCourse(null)} className="text-sm font-medium text-zinc-500 hover:text-zinc-900 px-4 py-2.5">
-                Close
-              </button>
-              <Link
-                href="/register"
-                className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition"
-              >
-                Enroll via Stripe
-              </Link>
+            <div className="space-y-5">
+              <p className="text-sm text-zinc-600 leading-relaxed">
+                &ldquo;Overall, this platform has been a life-changer for me. It has revolutionized the way I approach Islamic education, providing me with the tools, structure, and guidance I need to strengthen my Deen and unlock my full potential as a student of knowledge.&rdquo;
+              </p>
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-bold">Student of Knowledge</p>
+                <div className="flex gap-2">
+                  <button className="w-8 h-8 rounded-full border border-zinc-300 flex items-center justify-center text-zinc-400 hover:text-zinc-900 transition">←</button>
+                  <button className="w-8 h-8 rounded-full bg-[#40BF93] flex items-center justify-center text-white">→</button>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
-      )}
+      </section>
+
+      {/* ─── CONTACT ─── */}
+      <section id="contact" className="max-w-7xl mx-auto px-6 sm:px-10 py-20 lg:py-28 relative">
+        <div className="absolute top-12 left-6 text-[6rem] sm:text-[8rem] font-extrabold text-zinc-100 select-none pointer-events-none leading-none">
+          CONTACT US
+        </div>
+        <div className="relative z-10">
+          <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold text-center mb-3">
+            Start Learning with LinguaLearn
+          </motion.h2>
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-center text-sm text-zinc-500 mb-12">
+            Connect with Us
+          </motion.p>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
+            className="grid md:grid-cols-2 gap-8 bg-white border border-zinc-200 rounded-3xl p-8 max-w-4xl mx-auto">
+            <div>
+              <div className="flex gap-4 mb-6">
+                <button onClick={() => setContactTab("sayhi")} className={`flex items-center gap-2 text-sm font-medium ${contactTab === "sayhi" ? "text-zinc-900" : "text-zinc-400"}`}>
+                  <span className={`w-3 h-3 rounded-full border-2 ${contactTab === "sayhi" ? "border-[#40BF93] bg-[#40BF93]" : "border-zinc-300"}`} />
+                  Say Hi
+                </button>
+                <button onClick={() => setContactTab("quote")} className={`flex items-center gap-2 text-sm font-medium ${contactTab === "quote" ? "text-zinc-900" : "text-zinc-400"}`}>
+                  <span className={`w-3 h-3 rounded-full border-2 ${contactTab === "quote" ? "border-[#40BF93] bg-[#40BF93]" : "border-zinc-300"}`} />
+                  Get a Quote
+                </button>
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs font-medium text-zinc-700 block mb-1">Name</label>
+                  <input type="text" placeholder="Name" className="w-full border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93]" />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-zinc-700 block mb-1">Email*</label>
+                  <input type="email" placeholder="Email" className="w-full border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93]" />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-zinc-700 block mb-1">Message*</label>
+                  <textarea placeholder="Message" rows={4} className="w-full border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] resize-none" />
+                </div>
+                <button className="w-full bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold py-3 rounded-lg transition">
+                  Send Message
+                </button>
+              </div>
+            </div>
+            <div className="hidden md:flex items-center justify-center">
+              <img src="/illustrations/hero-cert.webp" alt="" className="w-full max-h-[300px] object-contain rounded-2xl" />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── NEWSLETTER ─── */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-10 pb-10">
+        <div className="bg-[#40BF93] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+            </div>
+            <div className="text-white">
+              <h3 className="text-lg font-bold">Keep up with the latest</h3>
+              <p className="text-xs text-white/80">Join our newsletter for course updates and new releases.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <input type="email" placeholder="Enter your email" className="flex-1 sm:w-64 bg-white/20 border border-white/30 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30" />
+            <button className="bg-white text-[#40BF93] text-sm font-bold px-5 py-2.5 rounded-lg hover:bg-white/90 transition shrink-0">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FOOTER ─── */}
+      <footer className="border-t border-zinc-200 bg-white py-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
+            <div className="col-span-2 md:col-span-1">
+              <div className="flex items-center gap-2 font-bold text-lg mb-3">
+                <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center">
+                  <svg className="w-4 h-4 text-[#40BF93]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                </div>
+                Lingua<span className="text-[#40BF93]">Learn</span>
+              </div>
+              <p className="text-xs text-zinc-500">Make your Islamic education journey structured and accessible.</p>
+            </div>
+            {[
+              { title: "LinguaLearn", links: ["Courses", "Pricing", "About"] },
+              { title: "Courses", links: ["Arabic Grammar", "Tajweed", "Fard Uloom", "Aalimah"] },
+              { title: "Support", links: ["Help", "FAQ", "Contact"] },
+              { title: "Legal", links: ["Privacy Policy", "Terms of Service"] },
+            ].map((col) => (
+              <div key={col.title}>
+                <h4 className="text-xs font-bold text-zinc-900 uppercase tracking-wider mb-3">{col.title}</h4>
+                <ul className="space-y-2">
+                  {col.links.map((l) => (
+                    <li key={l}><a href="#" className="text-xs text-zinc-500 hover:text-zinc-900 transition">{l}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="border-t border-zinc-100 pt-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-zinc-400">&copy; 2027 LinguaLearn. All rights reserved.</p>
+            <p className="text-xs text-zinc-400">By subscribing you agree to our Privacy Policy</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
