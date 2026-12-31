@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BYPASS_PASSWORD = process.env.BYPASS_ENROLL_PASSWORD || "letmein2027";
-
 export async function POST(request: NextRequest) {
+  if (!process.env.BYPASS_ENROLL_PASSWORD) {
+    return NextResponse.json({ error: "Bypass disabled" }, { status: 404 });
+  }
+
   const { password } = await request.json();
 
-  if (password !== BYPASS_PASSWORD) {
+  if (password !== process.env.BYPASS_ENROLL_PASSWORD) {
     return NextResponse.json({ error: "Wrong password" }, { status: 403 });
   }
 

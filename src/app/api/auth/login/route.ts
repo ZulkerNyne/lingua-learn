@@ -1,9 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyPassword, createToken, setAuthCookie } from "@/lib/auth";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = request.headers.get("x-forwarded-for") || "unknown";
+    if (!rateLimit(`login:${ip}`, 5, 60_000)) {
+      return NextResponse.json(
+        { error: "Too many login attempts. Please wait a minute." },
+        { status: 429 }
+      );
+    }
+
     const { email, password } = await request.json();
 
     if (!email || !password) {
@@ -29,7 +38,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const token = await createToken(user.id);
+    const token = await createToken(user.id, user.role);
     await setAuthCookie(token);
 
     return NextResponse.json({

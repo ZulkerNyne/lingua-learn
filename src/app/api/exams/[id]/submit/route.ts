@@ -69,7 +69,7 @@ export async function POST(
     const record = answerRecords.find((a) => a.questionId === q.id);
     return {
       questionId: q.id,
-      correctAnswer: q.correctAnswer,
+      questionText: q.text,
       studentAnswer: record?.answer || "",
       isCorrect: record?.isCorrect || false,
     };

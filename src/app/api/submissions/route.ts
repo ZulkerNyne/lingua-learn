@@ -23,16 +23,25 @@ export async function GET(req: NextRequest) {
     where.userId = payload.userId;
   }
 
-  const submissions = await prisma.submission.findMany({
-    where,
-    include: {
-      assignment: { include: { course: { select: { title: true } } } },
-      user: { select: { id: true, name: true, email: true } },
-    },
-    orderBy: { submittedAt: "desc" },
-  });
+  const url = new URL(req.url);
+  const page = Math.max(1, parseInt(url.searchParams.get("page") || "1"));
+  const limit = Math.min(50, Math.max(1, parseInt(url.searchParams.get("limit") || "50")));
 
-  return NextResponse.json(submissions);
+  const [submissions, total] = await Promise.all([
+    prisma.submission.findMany({
+      where,
+      include: {
+        assignment: { include: { course: { select: { title: true } } } },
+        user: { select: { id: true, name: true, email: true } },
+      },
+      orderBy: { submittedAt: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+    }),
+    prisma.submission.count({ where }),
+  ]);
+
+  return NextResponse.json({ submissions, total, page, totalPages: Math.ceil(total / limit) });
 }
 
 export async function POST(req: NextRequest) {

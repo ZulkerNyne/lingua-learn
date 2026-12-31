@@ -1,24 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { hashPassword, createToken, setAuthCookie } from "@/lib/auth";
+import { rateLimit } from "@/lib/rate-limit";
+import { validateEmail, validateString, validatePassword } from "@/lib/validate";
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = request.headers.get("x-forwarded-for") || "unknown";
+    if (!rateLimit(`register:${ip}`, 3, 60_000)) {
+      return NextResponse.json(
+        { error: "Too many registration attempts. Please wait a minute." },
+        { status: 429 }
+      );
+    }
+
     const { email, name, password } = await request.json();
 
-    if (!email || !name || !password) {
-      return NextResponse.json(
-        { error: "All fields are required" },
-        { status: 400 }
-      );
-    }
+    const emailErr = validateEmail(email);
+    if (emailErr) return NextResponse.json({ error: emailErr }, { status: 400 });
 
-    if (password.length < 8) {
-      return NextResponse.json(
-        { error: "Password must be at least 8 characters" },
-        { status: 400 }
-      );
-    }
+    const nameErr = validateString(name, "Name", 2, 100);
+    if (nameErr) return NextResponse.json({ error: nameErr }, { status: 400 });
+
+    const passErr = validatePassword(password);
+    if (passErr) return NextResponse.json({ error: passErr }, { status: 400 });
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
@@ -33,7 +38,7 @@ export async function POST(request: NextRequest) {
       data: { email, name, password: hashedPassword },
     });
 
-    const token = await createToken(user.id);
+    const token = await createToken(user.id, user.role);
     await setAuthCookie(token);
 
     return NextResponse.json({
