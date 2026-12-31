@@ -50,6 +50,7 @@ export async function getCurrentUser() {
       nationality: true,
       language: true,
       phone: true,
+      gender: true,
       dateOfBirth: true,
       createdAt: true,
     },

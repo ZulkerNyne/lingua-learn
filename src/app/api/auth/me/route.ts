@@ -16,24 +16,24 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
-  const { name, nationality, language, phone } = await request.json();
+  const { name, phone, gender, dateOfBirth } = await request.json();
 
   const updated = await prisma.user.update({
     where: { id: user.id },
     data: {
       ...(name && { name }),
-      ...(nationality !== undefined && { nationality }),
-      ...(language !== undefined && { language }),
       ...(phone !== undefined && { phone }),
+      ...(gender !== undefined && { gender }),
+      ...(dateOfBirth !== undefined && { dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : null }),
     },
     select: {
       id: true,
       email: true,
       name: true,
       role: true,
-      nationality: true,
-      language: true,
       phone: true,
+      gender: true,
+      dateOfBirth: true,
     },
   });
 
