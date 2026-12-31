@@ -59,10 +59,21 @@ export async function POST(
     },
   });
 
+  const reviewData = questions.map((q) => {
+    const record = answerRecords.find((a) => a.questionId === q.id);
+    return {
+      questionId: q.id,
+      correctAnswer: q.correctAnswer,
+      studentAnswer: record?.answer || "",
+      isCorrect: record?.isCorrect || false,
+    };
+  });
+
   return NextResponse.json({
     attempt: updated,
     score: scorePercent,
     totalQuestions: questions.length,
     correctAnswers: answerRecords.filter((a) => a.isCorrect).length,
+    review: reviewData,
   });
 }
