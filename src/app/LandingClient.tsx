@@ -47,15 +47,15 @@ export default function LandingClient() {
             Lingua<span className="text-[#40BF93]">Learn</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
-            <a href="#features" className="hover:text-zinc-900 transition">Features</a>
-            <a href="#pricing" className="hover:text-zinc-900 transition">Pricing</a>
-            <a href="#about" className="hover:text-zinc-900 transition">About</a>
-            <a href="#contact" className="hover:text-zinc-900 transition">Contact</a>
+            <a href="#about" className="hover:text-zinc-900 transition">Our Courses</a>
+            <a href="#features" className="hover:text-zinc-900 transition">How It Works</a>
+            <a href="#pricing" className="hover:text-zinc-900 transition">Plans</a>
+            <a href="#contact" className="hover:text-zinc-900 transition">Get in Touch</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/login" className="hidden sm:inline-block text-sm font-medium text-zinc-600 hover:text-zinc-900 transition">Login</Link>
+            <Link href="/login" className="hidden sm:inline-block text-sm font-medium text-zinc-600 hover:text-zinc-900 transition">Sign In</Link>
             <Link href="/register" className="bg-[#40BF93] hover:bg-[#36a880] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
-              Enroll Now
+              Begin Your Journey
             </Link>
           </div>
         </div>
@@ -67,8 +67,8 @@ export default function LandingClient() {
           {/* Left */}
           <motion.div initial="hidden" animate="visible" className="space-y-6">
             <motion.h1 variants={fadeUp} custom={0} className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] tracking-tight">
-              Experience the Excellence of Our Trusted{" "}
-              <span className="text-[#40BF93]">Islamic Education</span>
+              Discover Islamic Knowledge,{" "}
+              <span className="text-[#40BF93]">Strengthen Your Deen</span>
             </motion.h1>
             <motion.div variants={fadeUp} custom={1} className="flex items-center gap-2">
               <div className="flex -space-x-2">
@@ -78,7 +78,7 @@ export default function LandingClient() {
                   </div>
                 ))}
               </div>
-              <span className="text-xs font-semibold bg-zinc-100 px-3 py-1.5 rounded-full">500+ Happy Students</span>
+              <span className="text-xs font-semibold bg-zinc-100 px-3 py-1.5 rounded-full">500+ Students Learning Worldwide</span>
             </motion.div>
             <motion.div variants={fadeUp} custom={2} className="flex flex-wrap gap-3">
               <Link href="/register" className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-6 py-3 rounded-full transition inline-flex items-center gap-2">
@@ -98,7 +98,7 @@ export default function LandingClient() {
                 <p className="text-sm font-bold">
                   <span className="text-[#40BF93]">▲</span> 500+ Students
                 </p>
-                <p className="text-xs text-zinc-500 max-w-xs">Trusted by hundreds of students, our Islamic courses have made a real impact on lives.</p>
+                <p className="text-xs text-zinc-500 max-w-xs">Join a growing community of students seeking authentic Islamic knowledge from qualified teachers.</p>
               </div>
             </motion.div>
           </motion.div>
@@ -106,7 +106,7 @@ export default function LandingClient() {
           {/* Right — description + illustration collage */}
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="space-y-6">
             <p className="text-sm text-zinc-500 leading-relaxed max-w-md">
-              We aspire to empower you in steering your Islamic education journey, providing structured courses to simplify and enrich your learning experience.
+              Begin your journey into the Islamic sciences — from Arabic and Tajweed to Fiqh and Aqeedah — with guided lessons, qualified teachers, and a supportive learning community.
             </p>
             <div className="relative">
               <div className="grid grid-cols-2 gap-3">
@@ -145,9 +145,9 @@ export default function LandingClient() {
         >
           {[
             "Authentic Islamic Knowledge", "Proctored Exams", "Verified Certificates", "Assignment Submission",
-            "Muallimah Feedback", "YouTube Lessons", "Tarbiyah Sessions", "Stripe Payments",
+            "Qualified Muallimah Guidance", "Video Lessons", "Tarbiyah Sessions", "Secure Enrollment",
             "Authentic Islamic Knowledge", "Proctored Exams", "Verified Certificates", "Assignment Submission",
-            "Muallimah Feedback", "YouTube Lessons", "Tarbiyah Sessions", "Stripe Payments",
+            "Qualified Muallimah Guidance", "Video Lessons", "Tarbiyah Sessions", "Secure Enrollment",
           ].map((item, i) => (
             <span key={i} className="flex items-center gap-3">
               <span className="text-[#40BF93]">✦</span> {item}
@@ -159,15 +159,15 @@ export default function LandingClient() {
       {/* ─── FEATURES ─── */}
       <section id="features" className="max-w-7xl mx-auto px-6 sm:px-10 py-20 lg:py-28 relative">
         <div className="absolute top-12 left-6 text-[6rem] sm:text-[8rem] font-extrabold text-zinc-100 select-none pointer-events-none leading-none">
-          FEATURES
+          HOW IT WORKS
         </div>
         <div className="relative z-10">
           <div className="grid md:grid-cols-2 gap-8 mb-14">
             <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold leading-tight">
-              Feel the best experience with our features
+              Everything you need to study the Islamic sciences
             </motion.h2>
             <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-sm text-zinc-500 leading-relaxed max-w-md">
-              Empower students to reach their Islamic education aspirations with structured courses, proctored exams, and verified certificates.
+              From enrolling in a course to earning your certificate — here is how your learning journey unfolds at LinguaLearn.
             </motion.p>
           </div>
 
@@ -178,8 +178,8 @@ export default function LandingClient() {
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
                 <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
               </div>
-              <h3 className="text-lg font-bold">Structured Islamic Courses</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">Choose from Arabic Grammar (free), Tajweed, Fard Uloom, and the full Aalimah Dars-e-Nizami program. Each course is thoughtfully designed with video lectures and downloadable resources.</p>
+              <h3 className="text-lg font-bold">Learn at Your Own Pace</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Study Arabic Grammar for free, or enroll in Tajweed, Fard Uloom, or the full Aalimah program. Each course includes video lessons, reading materials, and guidance from your Muallimah.</p>
               <div className="bg-white rounded-2xl p-4 border border-zinc-100">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#40BF93]/10 flex items-center justify-center text-[#40BF93] font-bold text-sm">LL</div>
@@ -197,8 +197,8 @@ export default function LandingClient() {
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
                 <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
               </div>
-              <h3 className="text-lg font-bold">Track Your Progress & Attendance</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">Monitor your lesson completions, track attendance, and see your scores across all courses. Submit assignments and receive personalized feedback from your Muallimah.</p>
+              <h3 className="text-lg font-bold">Stay on Track with Your Studies</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">See which lessons you have completed, check your attendance, and review your scores. Submit assignments and receive personalized feedback from your Muallimah.</p>
               <div className="bg-white rounded-2xl p-4 border border-zinc-100">
                 <div className="flex items-center justify-between">
                   <div className="text-sm font-bold">Course Progress</div>
@@ -218,8 +218,8 @@ export default function LandingClient() {
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
                 <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
               </div>
-              <h3 className="text-lg font-bold">Proctored Exams & Anti-Cheat</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">Every certification exam enforces fullscreen lock, tab-switch detection, and disabled copy/paste. Auto-submit after 5 tab switches. Fair and secure for all students.</p>
+              <h3 className="text-lg font-bold">Earn Your Certificate with Integrity</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Complete your course exams in a secure environment — fullscreen mode, no tab switching, and no copying. Pass your exams honestly and receive a verified certificate of completion.</p>
               <div className="bg-white rounded-2xl p-4 border border-zinc-100 flex items-center gap-3">
                 <div className="flex gap-2">
                   {["Fullscreen Lock", "Tab Detection", "No Copy/Paste"].map((l) => (
@@ -235,8 +235,8 @@ export default function LandingClient() {
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
                 <svg className="w-5 h-5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" /></svg>
               </div>
-              <h3 className="text-lg font-bold">Free Tarbiyah & Contributions</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">Access free Tarbiyah sessions — Islamic lectures, reminders, and beneficial talks. Support the academy through voluntary contributions via secure Stripe checkout.</p>
+              <h3 className="text-lg font-bold">Tarbiyah Sessions & Community</h3>
+              <p className="text-sm text-zinc-600 leading-relaxed">Join free Tarbiyah sessions — Islamic lectures, reminders, and beneficial talks to nourish your soul alongside your studies. Support the academy through voluntary contributions.</p>
               <div className="bg-white rounded-2xl p-4 border border-zinc-100">
                 <div className="flex items-center gap-4">
                   <img src="/illustrations/hero-student.webp" alt="" className="w-16 h-16 rounded-xl object-cover" />
@@ -255,9 +255,9 @@ export default function LandingClient() {
       <section id="about" className="bg-white py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold">About LinguaLearn</h2>
+            <h2 className="text-3xl sm:text-4xl font-extrabold">Explore Our Free & Paid Courses</h2>
             <p className="text-sm text-zinc-500 mt-3 max-w-xl mx-auto leading-relaxed">
-              We prioritize you at the heart of our Islamic education experience, offering comprehensive courses to fulfill your learning goals.
+              Whether you are just beginning or continuing your studies, we have courses in Arabic, Tajweed, Fiqh, Aqeedah, Hadith, Seerah, and more — taught by qualified teachers.
             </p>
           </motion.div>
 
@@ -292,7 +292,7 @@ export default function LandingClient() {
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M18.75 4.236c.982.143 1.954.317 2.916.52A6.003 6.003 0 0016.27 9.728M18.75 4.236V4.5c0 2.108-.966 3.99-2.48 5.228m0 0a6.023 6.023 0 01-7.54 0" /></svg>
               <div>
                 <div className="text-xs font-medium text-white/80">Achievements</div>
-                <div className="text-sm font-bold">Top Islamic LMS Platform</div>
+                <div className="text-sm font-bold">Recognized for Excellence in Islamic Education</div>
               </div>
             </div>
             <div className="w-px h-8 bg-white/30 hidden sm:block" />
@@ -300,7 +300,7 @@ export default function LandingClient() {
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
               <div>
                 <div className="text-xs font-medium text-white/80">Education</div>
-                <div className="text-sm font-bold">Certified Islamic Sciences</div>
+                <div className="text-sm font-bold">Verified Certificates Upon Completion</div>
               </div>
             </div>
           </motion.div>
@@ -309,11 +309,11 @@ export default function LandingClient() {
           <div className="grid grid-cols-3 gap-6 text-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
               <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={500} suffix="+" /></div>
-              <div className="text-xs text-zinc-500 mt-2">Students From All Over The Globe</div>
+              <div className="text-xs text-zinc-500 mt-2">Students Studying With Us Worldwide</div>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
               <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={4} /></div>
-              <div className="text-xs text-zinc-500 mt-2">Comprehensive Courses Available</div>
+              <div className="text-xs text-zinc-500 mt-2">Islamic Sciences You Can Study</div>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}>
               <div className="text-4xl sm:text-5xl font-extrabold"><AnimatedCounter target={98} suffix="%" /></div>
@@ -332,17 +332,17 @@ export default function LandingClient() {
           <div className="grid md:grid-cols-2 gap-8 mb-14">
             <div>
               <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold leading-tight">
-                Priced to help you grow and thrive
+                Choose the path that suits your learning
               </motion.h2>
               <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-sm text-zinc-500 mt-3">
-                Start for free and add courses as you need them, or explore our paid plans.
+                Start with our free Arabic Grammar course, or enroll in a paid course to access exams, certificates, and Muallimah feedback.
               </motion.p>
             </div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
               className="border border-zinc-200 rounded-2xl p-5">
-              <h3 className="text-sm font-bold mb-3">Included with every LinguaLearn account:</h3>
+              <h3 className="text-sm font-bold mb-3">Every student receives:</h3>
               <ul className="space-y-2">
-                {["Free Arabic Grammar course", "Personal progress tracker", "Assignment submission & feedback", "Tarbiyah sessions access", "Secure Stripe checkout"].map((f) => (
+                {["Free Arabic Grammar course", "Personal progress tracker", "Assignment submission & feedback", "Access to Tarbiyah sessions", "Secure online enrollment"].map((f) => (
                   <li key={f} className="flex items-center gap-2 text-sm text-zinc-600">
                     <svg className="w-4 h-4 text-[#40BF93] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                     {f}
@@ -354,9 +354,9 @@ export default function LandingClient() {
 
           <div className="grid sm:grid-cols-3 gap-5">
             {[
-              { name: "Free", price: "$0.00", sub: "/forever", desc: "Access the free Arabic Grammar course with YouTube lessons. No fees — start learning immediately.", cta: "Get Started", ctaStyle: "bg-zinc-900 text-white" },
-              { name: "Paid Courses", price: "$49", sub: "/course", desc: "Get access to Tajweed, Fard Uloom, or individual paid courses with proctored exams and certificates.", cta: "Get Started", ctaStyle: "bg-[#40BF93] text-white" },
-              { name: "Aalimah", price: "Custom", sub: "", desc: "Build a bespoke Dars-e-Nizami scholarship path. Full Aalimah program with all Islamic sciences.", cta: "Contact Us", ctaStyle: "border border-zinc-300 text-zinc-700" },
+              { name: "Free", price: "$0.00", sub: "/forever", desc: "Begin with our free Arabic Grammar course — video lessons, no fees, no commitment. Start learning right away.", cta: "Start Learning", ctaStyle: "bg-zinc-900 text-white" },
+              { name: "Individual Course", price: "$49", sub: "/course", desc: "Enroll in Tajweed, Fard Uloom, or any paid course. Includes video lessons, exams, Muallimah feedback, and a certificate.", cta: "Enroll Now", ctaStyle: "bg-[#40BF93] text-white" },
+              { name: "Aalimah Program", price: "Custom", sub: "", desc: "The complete Dars-e-Nizami path covering all Islamic sciences — for those committed to in-depth study.", cta: "Enquire", ctaStyle: "border border-zinc-300 text-zinc-700" },
             ].map((plan, i) => (
               <motion.div key={plan.name} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}
                 className="bg-white border border-zinc-200 rounded-2xl p-6 flex flex-col justify-between hover:shadow-lg transition-shadow">
@@ -368,7 +368,7 @@ export default function LandingClient() {
                     <span className="text-3xl font-extrabold">{plan.price.replace("$", "")}</span>
                     <span className="text-xs text-zinc-400">{plan.sub}</span>
                   </div>
-                  <p className="text-[11px] text-zinc-400 mt-1">+ processing fees</p>
+                  <p className="text-[11px] text-zinc-400 mt-1">One-time enrollment</p>
                 </div>
                 <Link href="/register" className={`mt-6 inline-flex items-center justify-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full transition ${plan.ctaStyle}`}>
                   {plan.cta} <span>→</span>
@@ -386,7 +386,7 @@ export default function LandingClient() {
         </div>
         <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold text-center mb-14">
-            Join 500+ students who already trust us with their education
+            What our students say about their journey
           </motion.h2>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
@@ -396,7 +396,7 @@ export default function LandingClient() {
             </div>
             <div className="space-y-5">
               <p className="text-sm text-zinc-600 leading-relaxed">
-                &ldquo;Overall, this platform has been a life-changer for me. It has revolutionized the way I approach Islamic education, providing me with the tools, structure, and guidance I need to strengthen my Deen and unlock my full potential as a student of knowledge.&rdquo;
+                &ldquo;Alhamdulillah, studying here has completely changed how I approach seeking knowledge. The lessons are clear, the Muallimah is supportive, and the structure keeps me consistent. I feel like I am truly growing in my Deen.&rdquo;
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold">Student of Knowledge</p>
@@ -417,10 +417,10 @@ export default function LandingClient() {
         </div>
         <div className="relative z-10">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-3xl sm:text-4xl font-extrabold text-center mb-3">
-            Start Learning with LinguaLearn
+            Have a Question? We Would Love to Hear from You
           </motion.h2>
           <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="text-center text-sm text-zinc-500 mb-12">
-            Connect with Us
+            Whether you need help choosing a course, have a question about enrollment, or want to learn more — reach out to us.
           </motion.p>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
@@ -469,8 +469,8 @@ export default function LandingClient() {
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
             </div>
             <div className="text-white">
-              <h3 className="text-lg font-bold">Keep up with the latest</h3>
-              <p className="text-xs text-white/80">Join our newsletter for course updates and new releases.</p>
+              <h3 className="text-lg font-bold">Stay Connected</h3>
+              <p className="text-xs text-white/80">Get notified about new courses, Tarbiyah sessions, and academy updates.</p>
             </div>
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -493,7 +493,7 @@ export default function LandingClient() {
                 </div>
                 Lingua<span className="text-[#40BF93]">Learn</span>
               </div>
-              <p className="text-xs text-zinc-500">Make your Islamic education journey structured and accessible.</p>
+              <p className="text-xs text-zinc-500">Seek knowledge from the cradle to the grave.</p>
             </div>
             {[
               { title: "LinguaLearn", links: ["Courses", "Pricing", "About"] },
