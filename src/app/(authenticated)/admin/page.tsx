@@ -121,6 +121,9 @@ export default async function AdminPage() {
       <div className="bg-white rounded-2xl border border-zinc-200 p-5 mb-8">
         <h2 className="text-base font-bold text-zinc-900 mb-3">Quick Links</h2>
         <div className="flex flex-wrap gap-3">
+          <Link href="/admin/submissions" className="px-4 py-2 bg-amber-50 text-amber-700 rounded-xl text-sm font-medium hover:bg-amber-100 transition">
+            Review Submissions
+          </Link>
           <Link href="/admin/tarbiyah" className="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl text-sm font-medium hover:bg-emerald-100 transition">
             Manage Tarbiyah Sessions
           </Link>

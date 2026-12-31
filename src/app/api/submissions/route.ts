@@ -45,6 +45,17 @@ export async function POST(req: NextRequest) {
   const body = await req.json();
   const { assignmentId, type, content, imageUrls } = body;
 
+  const existingCount = await prisma.submission.count({
+    where: { userId: payload.userId, assignmentId },
+  });
+
+  if (existingCount >= 3) {
+    return NextResponse.json(
+      { error: "Maximum 3 submissions per assignment. Contact the Muallimah if you need to resubmit." },
+      { status: 429 }
+    );
+  }
+
   const submission = await prisma.submission.create({
     data: {
       userId: payload.userId,

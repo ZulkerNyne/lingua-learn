@@ -22,12 +22,32 @@ function calculateAge(dob: Date): number {
 
 export default function ProfileForm({ user }: ProfileFormProps) {
   const [editing, setEditing] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [name, setName] = useState(user.name);
   const [phone, setPhone] = useState(user.phone || "");
   const [gender, setGender] = useState(user.gender || "");
   const [dateOfBirth, setDateOfBirth] = useState(
     user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split("T")[0] : ""
   );
+
+  async function downloadMyData() {
+    setDownloading(true);
+    try {
+      const res = await fetch("/api/export-data");
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.headers.get("content-disposition")?.split("filename=")[1]?.replace(/"/g, "") || "my-data.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   const inputClass =
     "w-full px-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] outline-none transition text-sm";
@@ -50,10 +70,19 @@ export default function ProfileForm({ user }: ProfileFormProps) {
             <div className="text-zinc-900 font-medium">{age !== null ? `${age} years` : "—"}</div>
           </div>
         </div>
-        <button onClick={() => setEditing(true)}
-          className="mt-6 px-6 py-2.5 bg-zinc-900 text-white rounded-lg text-sm font-semibold hover:bg-zinc-800 transition">
-          Edit Profile
-        </button>
+        <div className="flex gap-3 mt-6">
+          <button onClick={() => setEditing(true)}
+            className="px-6 py-2.5 bg-zinc-900 text-white rounded-lg text-sm font-semibold hover:bg-zinc-800 transition">
+            Edit Profile
+          </button>
+          <button onClick={downloadMyData} disabled={downloading}
+            className="px-6 py-2.5 border border-zinc-200 text-zinc-700 rounded-lg text-sm font-semibold hover:bg-zinc-50 transition flex items-center gap-2 disabled:opacity-50">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            {downloading ? "Downloading..." : "Download My Data"}
+          </button>
+        </div>
       </div>
     );
   }
