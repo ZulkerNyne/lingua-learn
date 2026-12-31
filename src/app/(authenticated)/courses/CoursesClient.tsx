@@ -14,109 +14,79 @@ interface Course {
   isEnrolled: boolean;
 }
 
-const cardGradients = [
-  "from-purple-500 to-indigo-600",
-  "from-pink-500 to-rose-500",
-  "from-sky-500 to-cyan-500",
-  "from-amber-500 to-orange-500",
-  "from-emerald-500 to-teal-500",
-  "from-violet-500 to-purple-600",
-];
+const cardColors = ["#FFF8E1", "#EDE7F6", "#FCE4EC", "#E0F2F1", "#E3F2FD", "#FFF3E0"];
+const iconColors = ["#F59E0B", "#7C3AED", "#EC4899", "#10B981", "#3B82F6", "#F97316"];
 
-const cardIcons = ["📖", "🗣️", "⚖️", "📜", "📚", "🌙"];
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1, y: 0,
+    transition: { delay: i * 0.08, duration: 0.45, ease: [0, 0, 0.2, 1] as const },
+  }),
+};
 
 export default function CoursesClient({ courses, semesters }: { courses: Course[]; semesters: number[] }) {
   return (
     <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <h1 className="text-2xl font-bold text-secondary">Courses</h1>
-        <p className="text-sm text-muted mt-1">Browse and enroll in available courses</p>
+      <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-8">
+        <h1 className="text-2xl font-extrabold text-zinc-900">Courses</h1>
+        <p className="text-sm text-zinc-500 mt-1">Browse and enroll in available courses</p>
       </motion.div>
 
       {semesters.map((sem) => (
         <div key={sem} className="mb-10">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-3 mb-5"
-          >
-            <div className="w-1.5 h-6 bg-gradient-to-b from-primary to-pink-500 rounded-full" />
-            <h2 className="text-lg font-semibold text-secondary">Semester {sem}</h2>
-            <span className="text-xs text-primary bg-primary-light px-2.5 py-0.5 rounded-full font-medium">
+          <motion.div initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.35 }}
+            className="flex items-center gap-3 mb-5">
+            <div className="w-1 h-6 bg-[#40BF93] rounded-full" />
+            <h2 className="text-base font-bold text-zinc-900">Semester {sem}</h2>
+            <span className="text-xs text-[#40BF93] bg-[#E0F2F1] px-2.5 py-0.5 rounded-full font-medium">
               {courses.filter((c) => c.semester === sem).length} courses
             </span>
           </motion.div>
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {courses
-              .filter((c) => c.semester === sem)
-              .map((course, i) => (
-                <motion.div
-                  key={course.id}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                  whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                >
-                  <Link
-                    href={`/courses/${course.id}`}
-                    className="block bg-white rounded-2xl border border-purple-100 overflow-hidden hover:shadow-xl transition-shadow duration-300 group h-full"
-                  >
-                    <div className={`h-36 bg-gradient-to-br ${cardGradients[i % cardGradients.length]} flex items-center justify-center relative overflow-hidden`}>
-                      <div className="absolute inset-0 opacity-20">
-                        <div className="absolute top-[-20%] right-[-20%] w-32 h-32 border-2 border-white/30 rounded-full" />
-                        <div className="absolute bottom-[-10%] left-[-10%] w-24 h-24 border-2 border-white/20 rounded-full" />
+            {courses.filter((c) => c.semester === sem).map((course, i) => (
+              <motion.div key={course.id} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+                <Link href={`/courses/${course.id}`}
+                  className="block bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group h-full">
+                  <div className="h-32 flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: cardColors[i % cardColors.length] }}>
+                    <svg className="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500" style={{ color: iconColors[i % iconColors.length] }} fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    {course.isEnrolled && (
+                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-white text-[#10B981] text-xs font-semibold rounded-full flex items-center gap-1 shadow-sm border border-zinc-100">
+                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>
+                        Enrolled
                       </div>
-                      <span className="text-5xl opacity-40 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">{cardIcons[i % cardIcons.length]}</span>
-                      {course.isEnrolled && (
-                        <div className="absolute top-3 right-3 px-2.5 py-1 bg-white text-emerald-600 text-xs font-semibold rounded-full flex items-center gap-1 shadow-lg">
-                          <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                          Enrolled
-                        </div>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-semibold text-zinc-900 group-hover:text-[#40BF93] transition">{course.title}</h3>
+                    <p className="text-sm text-zinc-500 mt-2 line-clamp-2 leading-relaxed">{course.description}</p>
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-zinc-100">
+                      <div className="flex items-center gap-3 text-xs text-zinc-400">
+                        <span>{course.lectureCount} lectures</span>
+                        <span>{course.enrollmentCount} students</span>
+                      </div>
+                      {!course.isEnrolled && (
+                        course.price > 0 ? (
+                          <span className="text-sm font-bold text-zinc-900">${(course.price / 100).toFixed(2)}</span>
+                        ) : (
+                          <span className="text-xs font-semibold text-[#40BF93] bg-[#E0F2F1] px-2.5 py-1 rounded-full">Free</span>
+                        )
                       )}
                     </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold text-secondary group-hover:text-primary transition">{course.title}</h3>
-                      <p className="text-sm text-muted mt-2 line-clamp-2 leading-relaxed">{course.description}</p>
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-purple-50">
-                        <div className="flex items-center gap-3 text-xs text-muted">
-                          <span className="flex items-center gap-1">⏱️ {course.lectureCount} lectures</span>
-                          <span className="flex items-center gap-1">👥 {course.enrollmentCount}</span>
-                        </div>
-                        {!course.isEnrolled && (
-                          course.price > 0 ? (
-                            <span className="text-sm font-semibold text-primary">${(course.price / 100).toFixed(2)}</span>
-                          ) : (
-                            <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Free</span>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       ))}
 
       {courses.length === 0 && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bg-white rounded-2xl border border-purple-100 p-12 text-center"
-        >
-          <span className="text-4xl mb-3 block">📚</span>
-          <p className="text-muted">No courses available yet.</p>
-        </motion.div>
+        <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center">
+          <p className="text-zinc-400">No courses available yet.</p>
+        </div>
       )}
     </div>
   );

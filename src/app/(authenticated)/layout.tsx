@@ -16,7 +16,7 @@ export default async function AuthenticatedLayout({
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <Sidebar user={user} />
       <main className="lg:pl-60 pt-14 lg:pt-0 min-h-screen">
         <div className="p-6 lg:p-8">{children}</div>

@@ -41,14 +41,14 @@ export default function TarbiyahPage() {
             <BookOpen className="w-5 h-5 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-zinc-900">Tarbiyah Sessions</h1>
+            <h1 className="text-2xl font-extrabold text-zinc-900">Tarbiyah Sessions</h1>
             <p className="text-zinc-500 text-sm">Free Islamic lectures, reminders & beneficial talks</p>
           </div>
         </div>
       </div>
 
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-8">
-        <p className="text-sm text-emerald-800">
+      <div className="bg-[#E0F2F1] border border-[#40BF93]/20 rounded-2xl p-5 mb-8">
+        <p className="text-sm text-[#065f46]">
           <strong>Bismillah!</strong> These sessions are completely free for all students. They include
           Islamic lectures, reminders, and beneficial talks related to Deen, with the aim of providing
           valuable Islamic knowledge and guidance. In Shaa Allah.

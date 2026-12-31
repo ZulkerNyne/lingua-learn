@@ -101,8 +101,8 @@ export default function AssignmentsClient({
   if (!hasContribution && userRole !== "ADMIN") {
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
-        <div className="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center mx-auto mb-6">
-          <Upload className="w-8 h-8 text-purple-600" />
+        <div className="w-16 h-16 rounded-2xl bg-[#EDE7F6] flex items-center justify-center mx-auto mb-6">
+          <Upload className="w-8 h-8 text-[#7C3AED]" />
         </div>
         <h1 className="text-2xl font-bold text-zinc-900 mb-3">Assignment Submission</h1>
         <p className="text-zinc-600 mb-6">
@@ -111,7 +111,7 @@ export default function AssignmentsClient({
         </p>
         <a
           href="/contributions"
-          className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition"
+          className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-6 py-3 rounded-xl font-semibold transition"
         >
           Make a Contribution
         </a>
@@ -142,7 +142,7 @@ export default function AssignmentsClient({
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">
+                      <span className="text-xs font-medium text-[#7C3AED] bg-[#EDE7F6] px-2 py-0.5 rounded-full">
                         {a.course.title}
                       </span>
                       <span className="text-xs font-medium text-zinc-400 bg-zinc-50 px-2 py-0.5 rounded-full">
@@ -240,7 +240,7 @@ export default function AssignmentsClient({
                         setImageUrls(updated);
                       }}
                       placeholder="https://... (image URL)"
-                      className="flex-1 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                      className="flex-1 border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] focus:outline-none transition"
                     />
                     {imageUrls.length > 1 && (
                       <button
@@ -254,7 +254,7 @@ export default function AssignmentsClient({
                 ))}
                 <button
                   onClick={() => setImageUrls([...imageUrls, ""])}
-                  className="text-sm text-purple-600 hover:text-purple-700 font-medium"
+                  className="text-sm text-[#40BF93] hover:text-[#2d9a73] font-medium"
                 >
                   + Add another image
                 </button>

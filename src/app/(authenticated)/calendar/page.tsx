@@ -39,8 +39,8 @@ export default async function CalendarPage() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#1a2332]">Exam Schedule</h1>
-        <p className="text-sm text-gray-500 mt-1">Track your upcoming exams and results</p>
+        <h1 className="text-2xl font-extrabold text-zinc-900">Exam Schedule</h1>
+        <p className="text-sm text-zinc-500 mt-1">Track your upcoming exams and results</p>
       </div>
       <CalendarView events={events} />
     </div>

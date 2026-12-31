@@ -64,7 +64,7 @@ export default function ContributionsClient({
         <div className="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center mx-auto mb-4">
           <Heart className="w-8 h-8 text-pink-600" />
         </div>
-        <h1 className="text-2xl font-bold text-zinc-900">Voluntary Monthly Contribution</h1>
+        <h1 className="text-2xl font-extrabold text-zinc-900">Voluntary Monthly Contribution</h1>
         <p className="text-zinc-500 mt-2 max-w-md mx-auto">
           Support the Muallimah by contributing whatever you can afford. Your contribution helps
           compensate her for the time spent checking and providing feedback on your assignments.
@@ -113,7 +113,7 @@ export default function ContributionsClient({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Enter custom amount"
-              className="w-full border border-zinc-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              className="w-full border border-zinc-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] focus:outline-none transition"
             />
           </div>
 
