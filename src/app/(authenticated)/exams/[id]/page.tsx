@@ -17,7 +17,7 @@ export default async function ExamPage({
   const exam = await prisma.exam.findUnique({
     where: { id },
     include: {
-      course: { select: { title: true } },
+      course: { select: { id: true, title: true } },
       questions: { orderBy: { orderIndex: "asc" } },
     },
   });
@@ -158,6 +158,7 @@ export default async function ExamPage({
     <ExamClient
       examId={id}
       examTitle={exam.title}
+      courseId={exam.course.id}
       courseTitle={exam.course.title}
       duration={exam.duration}
       questions={questions}

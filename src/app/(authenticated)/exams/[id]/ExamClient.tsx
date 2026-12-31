@@ -15,6 +15,7 @@ interface Question {
 interface ExamClientProps {
   examId: string;
   examTitle: string;
+  courseId: string;
   courseTitle: string;
   duration: number;
   questions: Question[];
@@ -24,6 +25,7 @@ interface ExamClientProps {
 export default function ExamClient({
   examId,
   examTitle,
+  courseId,
   courseTitle,
   duration,
   questions,
@@ -202,18 +204,24 @@ export default function ExamClient({
         style={{ userSelect: "none" }}
       >
         <div className="bg-white rounded-xl shadow-lg p-10 max-w-md w-full text-center">
-          <div className="text-5xl mb-4">
-            {result.score >= 60 ? "🎉" : "📝"}
+          <div className="w-16 h-16 bg-[#E0F2F1] rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-[#40BF93]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
           </div>
-          <h1 className="text-2xl font-bold mb-2">Exam Submitted</h1>
-          <div className="text-4xl font-bold my-4">
-            <span className={result.score >= 60 ? "text-green-600" : "text-red-500"}>
-              {result.score}%
-            </span>
-          </div>
-          <p className="text-zinc-500">
-            {result.correctAnswers} / {result.totalQuestions} correct
+          <h1 className="text-2xl font-bold mb-2 text-zinc-900">Exam Submitted</h1>
+          <p className="text-sm text-zinc-500 mb-6">
+            Your exam has been submitted successfully. View your results on the course page.
           </p>
+          <a
+            href={`/courses/${courseId}`}
+            className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-6 py-3 rounded-xl text-sm font-semibold transition"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+            View My Progress
+          </a>
         </div>
       </div>
     );
