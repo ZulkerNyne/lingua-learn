@@ -22,7 +22,7 @@ export default async function ExamPage({
     },
   });
 
-  if (!exam) redirect("/calendar");
+  if (!exam) redirect("/dashboard");
 
   const existingAttempt = await prisma.examAttempt.findUnique({
     where: { userId_examId: { userId: user.id, examId: id } },

@@ -131,7 +131,7 @@ export default function DashboardClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {enrollments.slice(0, 5).map((enrollment, i) => (
+                    {enrollments.map((enrollment, i) => (
                       <tr key={enrollment.id} className="border-b border-zinc-50 last:border-0 group">
                         <td className="py-3">
                           <Link href={`/courses/${enrollment.courseId}`}

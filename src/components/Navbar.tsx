@@ -20,8 +20,8 @@ export default function Navbar({ user }: NavbarProps) {
 
   const links = [
     { href: "/dashboard", label: "Dashboard" },
-    { href: "/courses", label: "Courses" },
-    { href: "/calendar", label: "Exam Schedule" },
+    { href: "/my-courses", label: "My Courses" },
+    { href: "/courses", label: "Academy" },
     { href: "/profile", label: "Profile" },
   ];
 
