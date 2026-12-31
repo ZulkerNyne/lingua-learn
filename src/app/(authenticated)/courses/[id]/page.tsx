@@ -3,9 +3,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import EnrollButton from "./EnrollButton";
 import CourseContent from "./CourseContent";
-import CourseProgress from "./CourseProgress";
 
 export default async function CourseDetailPage({
   params,
@@ -94,10 +92,18 @@ export default async function CourseDetailPage({
     ? examResults.find(r => r.bestAttemptId)?.bestAttemptId ?? null
     : null;
 
+  const serializedExams = course.exams.map(e => ({
+    id: e.id,
+    title: e.title,
+    duration: e.duration,
+    scheduledAt: e.scheduledAt.toISOString(),
+    _count: e._count,
+  }));
+
   return (
     <div>
       {/* Back link + enrollment bar */}
-      <div className="max-w-7xl mx-auto mb-4 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto mb-4 flex items-center justify-between">
         <Link href="/courses" className="text-xs text-zinc-500 hover:text-[#40BF93] flex items-center gap-1 transition">
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -108,9 +114,6 @@ export default async function CourseDetailPage({
           <span className="text-xs text-zinc-400">Semester {course.semester}</span>
           <span className="text-xs text-zinc-300">|</span>
           <span className="text-xs text-zinc-400">{course._count.enrollments} students</span>
-          {!isEnrolled && (
-            <EnrollButton courseId={id} price={course.price} />
-          )}
           {isEnrolled && (
             <span className="text-xs text-[#40BF93] font-medium flex items-center gap-1 bg-[#E0F2F1] px-3 py-1.5 rounded-full">
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -122,7 +125,13 @@ export default async function CourseDetailPage({
         </div>
       </div>
 
-      {/* Main course content — Zad Academy style */}
+      {/* Course title */}
+      <div className="max-w-[1400px] mx-auto mb-4">
+        <h1 className="text-xl font-extrabold text-zinc-900">{course.title}</h1>
+        <p className="text-xs text-zinc-500 mt-1">{course.description}</p>
+      </div>
+
+      {/* 3-column layout: TOC | Lecture | Progress+Cert+Exams */}
       <CourseContent
         courseTitle={course.title}
         courseDescription={course.description}
@@ -130,65 +139,16 @@ export default async function CourseDetailPage({
         resources={course.resources}
         completions={completions}
         isEnrolled={isEnrolled}
+        price={course.price}
+        courseId={id}
+        exams={serializedExams}
+        examResults={examResults}
+        attendedCount={attendedCount}
+        totalLectures={totalLectures}
+        totalScore={totalScore}
+        courseCompleted={courseCompleted}
+        passingAttemptId={passingAttemptId}
       />
-
-      {/* Progress + Exams Section */}
-      {isEnrolled && (
-        <div className="max-w-7xl mx-auto mt-6 lg:pl-[280px]">
-          <CourseProgress
-            courseTitle={course.title}
-            attendedCount={attendedCount}
-            totalLectures={totalLectures}
-            examResults={examResults}
-            totalScore={totalScore}
-            courseCompleted={courseCompleted}
-            passingAttemptId={passingAttemptId}
-          />
-        </div>
-      )}
-
-      {/* Exams List (for taking exams) */}
-      {course.exams.length > 0 && (
-        <div className="max-w-7xl mx-auto mt-6 lg:pl-[280px]">
-          <div className="bg-white rounded-xl border border-zinc-200">
-            <div className="px-5 py-3 border-b border-zinc-200 bg-[#FCE4EC]">
-              <h2 className="text-sm font-semibold text-zinc-900">Exams</h2>
-            </div>
-            <div className="divide-y divide-zinc-100">
-              {course.exams.map((exam) => {
-                const result = examResults.find(r => r.examId === exam.id);
-                return (
-                  <Link
-                    key={exam.id}
-                    href={`/exams/${exam.id}`}
-                    className="flex items-center justify-between px-5 py-4 hover:bg-zinc-50 transition"
-                  >
-                    <div>
-                      <h3 className="text-sm font-medium text-zinc-900">{exam.title}</h3>
-                      <p className="text-xs text-zinc-400 mt-0.5">
-                        {new Date(exam.scheduledAt).toLocaleDateString("en-US", {
-                          weekday: "short", month: "short", day: "numeric",
-                          hour: "2-digit", minute: "2-digit",
-                        })}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      {result?.bestScore !== null && result?.bestScore !== undefined && (
-                        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                          result.passed ? "bg-[#E0F2F1] text-[#10B981]" : "bg-red-50 text-red-500"
-                        }`}>
-                          {result.bestScore}%
-                        </span>
-                      )}
-                      <span className="text-xs text-zinc-400">{exam.duration} min</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
