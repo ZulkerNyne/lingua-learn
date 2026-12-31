@@ -135,25 +135,41 @@ export default function CourseContent({
   }
 
   return (
-    <div className="flex gap-6 max-w-[1200px] mx-auto">
-      {/* Left — Attendance + Resources sidebar */}
-      <div className="hidden lg:block w-56 shrink-0">
-        <div className="sticky top-4 space-y-3">
+    <div className="flex flex-col lg:flex-row gap-6 max-w-[1200px] mx-auto">
+      {/* Left — Enrollment, Progress, Quick Nav sidebar */}
+      <div className="w-full lg:w-64 shrink-0">
+        <div className="lg:sticky lg:top-4 space-y-3">
           {/* Enrollment / Price Card */}
           {!isEnrolled && (
-            <div className="bg-white rounded-xl border border-zinc-200 p-5 text-center">
-              <p className="text-2xl font-extrabold text-zinc-900 mb-1">
+            <div className="bg-white rounded-xl border border-zinc-200 p-6 text-center">
+              <p className="text-3xl font-extrabold text-zinc-900 mb-1">
                 {price > 0 ? `$${(price / 100).toFixed(0)}` : "Free"}
               </p>
-              <p className="text-xs text-zinc-500 mb-4">One-time payment</p>
+              <p className="text-sm text-zinc-500 mb-5">One-time enrollment</p>
               <a
                 href={`/api/payments/checkout?courseId=${courseId}`}
-                className="block w-full bg-[#C8961E] hover:bg-[#A67B15] text-white py-2.5 rounded-xl text-sm font-semibold text-center transition cursor-pointer"
+                className="block w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-3 rounded-xl text-sm font-bold text-center transition cursor-pointer"
               >
                 {price > 0 ? "Enroll & Pay" : "Enroll for Free"}
               </a>
+              <p className="text-[11px] text-zinc-400 mt-3">Secure payment via Stripe</p>
             </div>
           )}
+
+          {/* Course Stats */}
+          <div className="bg-white rounded-xl border border-zinc-200 p-5">
+            <h3 className="text-xs font-bold text-zinc-900 uppercase tracking-wider mb-3">Course Info</h3>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-sm text-zinc-600">
+                <svg className="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+                <span>{totalLectures} Lectures</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-zinc-600">
+                <svg className="w-4 h-4 text-[#C8961E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                <span>{exams.length} Exam{exams.length !== 1 ? "s" : ""}</span>
+              </div>
+            </div>
+          </div>
 
           {/* Attendance Progress */}
           {isEnrolled && (
@@ -166,13 +182,13 @@ export default function CourseContent({
                   <span>Progress</span>
                   <span className="font-bold">{currentAttendance}/{totalLectures}</span>
                 </div>
-                <div className="h-2 bg-zinc-100 rounded-full overflow-hidden">
+                <div className="h-2.5 bg-zinc-100 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${currentPercent === 100 ? "bg-[#40BF93]" : "bg-[#7C3AED]"}`}
                     style={{ width: `${currentPercent}%` }}
                   />
                 </div>
-                <p className="text-[10px] text-zinc-400 mt-2 text-center">{currentPercent}% complete</p>
+                <p className="text-xs text-zinc-500 mt-2 text-center font-medium">{currentPercent}% complete</p>
               </div>
             </div>
           )}
@@ -187,7 +203,11 @@ export default function CourseContent({
                 <a
                   key={lecture.id}
                   href={`#lecture-${i + 1}`}
-                  className="w-full text-left px-4 py-2 text-xs border-b border-zinc-50 hover:bg-[#FFF8E1]/50 transition flex items-center gap-2 text-zinc-600"
+                  className="w-full text-left px-4 py-2.5 text-xs border-b border-zinc-50 hover:bg-[#FFF8E1]/50 transition flex items-center gap-2 text-zinc-600"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(`lecture-${i + 1}`)?.scrollIntoView({ behavior: "smooth" });
+                  }}
                 >
                   {attended.has(lecture.id) ? (
                     <svg className="w-3.5 h-3.5 text-[#40BF93] shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -315,7 +335,7 @@ export default function CourseContent({
                             </svg>
                             <p className="text-sm font-semibold text-zinc-500 mb-1">Content Locked</p>
                             <p className="text-xs text-zinc-400">
-                              {price > 0 ? `Pay $${price} to unlock` : "Enroll to access"}
+                              {price > 0 ? `Pay $${(price / 100).toFixed(0)} to unlock` : "Enroll to access"}
                             </p>
                           </div>
                         </div>

@@ -19,18 +19,25 @@ export async function POST(request: NextRequest) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    const { userId, courseId } = session.metadata as { userId: string; courseId: string };
+    const metadata = session.metadata as Record<string, string>;
 
-    await prisma.payment.update({
-      where: { stripeSessionId: session.id },
-      data: { status: "COMPLETED" },
-    });
+    if (metadata.type === "contribution") {
+      await prisma.contribution.updateMany({
+        where: { stripeSessionId: session.id },
+        data: { status: "COMPLETED" },
+      });
+    } else if (metadata.userId && metadata.courseId) {
+      await prisma.payment.update({
+        where: { stripeSessionId: session.id },
+        data: { status: "COMPLETED" },
+      });
 
-    await prisma.enrollment.upsert({
-      where: { userId_courseId: { userId, courseId } },
-      create: { userId, courseId },
-      update: {},
-    });
+      await prisma.enrollment.upsert({
+        where: { userId_courseId: { userId: metadata.userId, courseId: metadata.courseId } },
+        create: { userId: metadata.userId, courseId: metadata.courseId },
+        update: {},
+      });
+    }
   }
 
   return NextResponse.json({ received: true });
