@@ -100,6 +100,33 @@ export default function CourseContent({
 }: Props) {
   const [attended, setAttended] = useState<Set<string>>(new Set(completions.filter(c => c.attended).map(c => c.lectureId)));
   const [marking, setMarking] = useState<string | null>(null);
+  const [showBypass, setShowBypass] = useState(false);
+  const [bypassPw, setBypassPw] = useState("");
+  const [bypassLoading, setBypassLoading] = useState(false);
+  const [bypassError, setBypassError] = useState("");
+
+  async function bypassEnroll() {
+    if (!bypassPw.trim()) return;
+    setBypassLoading(true);
+    setBypassError("");
+    try {
+      const res = await fetch("/api/payments/bypass", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId, password: bypassPw }),
+      });
+      if (res.ok) {
+        window.location.reload();
+      } else {
+        const data = await res.json();
+        setBypassError(data.error || "Failed");
+      }
+    } catch {
+      setBypassError("Network error");
+    } finally {
+      setBypassLoading(false);
+    }
+  }
 
   async function markAttendance(lectureId: string) {
     if (attended.has(lectureId) || marking) return;
@@ -153,6 +180,32 @@ export default function CourseContent({
                 {price > 0 ? "Enroll & Pay" : "Enroll for Free"}
               </a>
               <p className="text-[11px] text-zinc-400 mt-3">Secure payment via Stripe</p>
+              <button
+                onClick={() => setShowBypass(!showBypass)}
+                className="text-[10px] text-zinc-300 hover:text-zinc-500 mt-2 transition"
+              >
+                Admin test access
+              </button>
+              {showBypass && (
+                <div className="mt-2 space-y-2">
+                  <input
+                    type="password"
+                    value={bypassPw}
+                    onChange={(e) => setBypassPw(e.target.value)}
+                    placeholder="Enter password"
+                    className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
+                    onKeyDown={(e) => e.key === "Enter" && bypassEnroll()}
+                  />
+                  <button
+                    onClick={bypassEnroll}
+                    disabled={bypassLoading}
+                    className="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-2 rounded-lg text-xs font-semibold transition disabled:opacity-50"
+                  >
+                    {bypassLoading ? "Enrolling..." : "Unlock Course"}
+                  </button>
+                  {bypassError && <p className="text-[10px] text-red-500">{bypassError}</p>}
+                </div>
+              )}
             </div>
           )}
 

@@ -98,7 +98,36 @@ export default function AssignmentsClient({
     }
   };
 
-  if (!hasContribution && userRole !== "ADMIN") {
+  const [showBypass, setShowBypass] = useState(false);
+  const [bypassPw, setBypassPw] = useState("");
+  const [bypassLoading, setBypassLoading] = useState(false);
+  const [bypassError, setBypassError] = useState("");
+  const [bypassed, setBypassed] = useState(false);
+
+  const handleBypass = async () => {
+    if (!bypassPw.trim()) return;
+    setBypassLoading(true);
+    setBypassError("");
+    try {
+      const res = await fetch("/api/assignments/bypass", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: bypassPw }),
+      });
+      if (res.ok) {
+        setBypassed(true);
+      } else {
+        const data = await res.json();
+        setBypassError(data.error || "Wrong password");
+      }
+    } catch {
+      setBypassError("Network error");
+    } finally {
+      setBypassLoading(false);
+    }
+  };
+
+  if (!hasContribution && userRole !== "ADMIN" && !bypassed) {
     return (
       <div className="max-w-2xl mx-auto text-center py-16">
         <div className="w-16 h-16 rounded-2xl bg-[#EDE7F6] flex items-center justify-center mx-auto mb-6">
@@ -115,6 +144,34 @@ export default function AssignmentsClient({
         >
           Make a Contribution
         </a>
+        <div className="mt-6">
+          <button
+            onClick={() => setShowBypass(!showBypass)}
+            className="text-[11px] text-zinc-300 hover:text-zinc-500 transition"
+          >
+            Admin test access
+          </button>
+          {showBypass && (
+            <div className="mt-3 max-w-xs mx-auto space-y-2">
+              <input
+                type="password"
+                value={bypassPw}
+                onChange={(e) => setBypassPw(e.target.value)}
+                placeholder="Enter password"
+                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
+                onKeyDown={(e) => e.key === "Enter" && handleBypass()}
+              />
+              <button
+                onClick={handleBypass}
+                disabled={bypassLoading}
+                className="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-2 rounded-lg text-xs font-semibold transition disabled:opacity-50"
+              >
+                {bypassLoading ? "Verifying..." : "Unlock Assignments"}
+              </button>
+              {bypassError && <p className="text-[10px] text-red-500">{bypassError}</p>}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
