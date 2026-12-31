@@ -29,7 +29,7 @@ export default function CoursesClient({ courses, semesters }: { courses: Course[
   return (
     <div className="max-w-6xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-8">
-        <h1 className="text-2xl font-extrabold text-zinc-900">Courses</h1>
+        <h1 className="text-2xl font-extrabold text-zinc-900">Academy</h1>
         <p className="text-sm text-zinc-500 mt-1">Browse and enroll in available courses</p>
       </motion.div>
 
