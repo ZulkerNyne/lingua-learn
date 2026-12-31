@@ -9,6 +9,7 @@ interface Course {
   description: string | null;
   semester: number;
   price: number;
+  imageUrl: string | null;
   lectureCount: number;
   enrollmentCount: number;
   isEnrolled: boolean;
@@ -48,10 +49,14 @@ export default function CoursesClient({ courses, semesters }: { courses: Course[
               <motion.div key={course.id} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
                 <Link href={`/courses/${course.id}`}
                   className="block bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group h-full">
-                  <div className="h-32 flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: cardColors[i % cardColors.length] }}>
-                    <svg className="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500" style={{ color: iconColors[i % iconColors.length] }} fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
+                  <div className="h-40 flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: course.imageUrl ? undefined : cardColors[i % cardColors.length] }}>
+                    {course.imageUrl ? (
+                      <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <svg className="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500" style={{ color: iconColors[i % iconColors.length] }} fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    )}
                     {course.isEnrolled && (
                       <div className="absolute top-3 right-3 px-2.5 py-1 bg-white text-[#10B981] text-xs font-semibold rounded-full flex items-center gap-1 shadow-sm border border-zinc-100">
                         <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" /></svg>

@@ -27,6 +27,7 @@ export default async function CoursesPage() {
         description: c.description,
         semester: c.semester,
         price: c.price,
+        imageUrl: c.imageUrl,
         lectureCount: c._count.lectures,
         enrollmentCount: c._count.enrollments,
         isEnrolled: c.enrollments.length > 0,

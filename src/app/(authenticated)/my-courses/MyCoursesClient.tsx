@@ -25,6 +25,7 @@ interface Course {
   colorIndex: number;
   price: number;
   isFree: boolean;
+  imageUrl: string | null;
 }
 
 const categoryLabels: Record<string, string> = {
@@ -94,17 +95,23 @@ export default function MyCoursesClient({ courses }: { courses: Course[] }) {
             <motion.div key={course.id} custom={i} initial="hidden" animate="visible" variants={fadeUp}>
               <Link href={`/courses/${course.id}`}
                 className="flex items-stretch bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:border-[#40BF93]/40 hover:shadow-lg transition-all group">
-                {/* Colored thumbnail */}
-                <div className={`w-32 sm:w-40 shrink-0 bg-gradient-to-br ${cardGradients[course.colorIndex % cardGradients.length]} flex items-center justify-center relative overflow-hidden`}>
-                  <div className="absolute inset-0 opacity-20">
-                    <svg viewBox="0 0 200 200" className="w-full h-full">
-                      <circle cx="30" cy="30" r="50" fill="white" opacity="0.3" />
-                      <circle cx="170" cy="170" r="80" fill="white" opacity="0.15" />
-                    </svg>
-                  </div>
-                  <svg className="w-10 h-10 text-white relative z-10" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
+                {/* Course thumbnail */}
+                <div className={`w-32 sm:w-40 shrink-0 ${course.imageUrl ? '' : `bg-gradient-to-br ${cardGradients[course.colorIndex % cardGradients.length]}`} flex items-center justify-center relative overflow-hidden`}>
+                  {course.imageUrl ? (
+                    <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 opacity-20">
+                        <svg viewBox="0 0 200 200" className="w-full h-full">
+                          <circle cx="30" cy="30" r="50" fill="white" opacity="0.3" />
+                          <circle cx="170" cy="170" r="80" fill="white" opacity="0.15" />
+                        </svg>
+                      </div>
+                      <svg className="w-10 h-10 text-white relative z-10" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    </>
+                  )}
                 </div>
 
                 {/* Content */}

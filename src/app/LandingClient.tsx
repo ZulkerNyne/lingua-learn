@@ -262,15 +262,25 @@ export default function LandingClient() {
           </motion.div>
 
           {/* Course cards row */}
-          <div className="flex flex-wrap justify-center gap-4 mb-10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
             {[
-              { name: "Arabic Grammar", color: "bg-[#FFF3E0]" },
-              { name: "Tajweed", color: "bg-[#E8F5E9]" },
-              { name: "Fard Uloom", color: "bg-[#EDE7F6]" },
-              { name: "Aalimah Course", color: "bg-[#FCE4EC]" },
+              { name: "Arabic Grammar", img: "/courses/arabic-grammar.webp" },
+              { name: "Tajweed", img: "/courses/tajweed.webp" },
+              { name: "Fard Uloom", img: "/courses/farz-al-uloom.webp" },
+              { name: "Hadith", img: "/courses/hadith.webp" },
+              { name: "Fiqh", img: "/courses/fiqh.webp" },
+              { name: "Arabic", img: "/courses/arabic.webp" },
+              { name: "Aqeedah", img: "/courses/aqeedah.webp" },
+              { name: "Seerah", img: "/courses/seerah.webp" },
+              { name: "Dars-e-Nizami", img: "/courses/dars-e-nizami.webp" },
             ].map((c) => (
-              <motion.div key={c.name} whileHover={{ y: -4 }} className={`${c.color} rounded-2xl px-6 py-4 text-center shadow-sm cursor-pointer transition-all`}>
-                <div className="text-sm font-bold">{c.name}</div>
+              <motion.div key={c.name} whileHover={{ y: -6, scale: 1.03 }} className="rounded-2xl overflow-hidden shadow-sm cursor-pointer transition-all border border-zinc-100 hover:shadow-lg group">
+                <div className="aspect-[4/5] overflow-hidden">
+                  <img src={c.img} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-3 bg-white text-center">
+                  <div className="text-xs font-bold text-zinc-800">{c.name}</div>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -487,7 +497,7 @@ export default function LandingClient() {
             </div>
             {[
               { title: "LinguaLearn", links: ["Courses", "Pricing", "About"] },
-              { title: "Courses", links: ["Arabic Grammar", "Tajweed", "Fard Uloom", "Aalimah"] },
+              { title: "Courses", links: ["Arabic Grammar", "Tajweed", "Fard Uloom", "Hadith", "Fiqh", "Aqeedah", "Seerah", "Dars-e-Nizami"] },
               { title: "Support", links: ["Help", "FAQ", "Contact"] },
               { title: "Legal", links: ["Privacy Policy", "Terms of Service"] },
             ].map((col) => (

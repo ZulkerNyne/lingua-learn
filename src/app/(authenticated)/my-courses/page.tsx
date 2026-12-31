@@ -43,6 +43,7 @@ export default async function MyCoursesPage() {
       colorIndex: i % 6,
       price: e.course.price,
       isFree: e.course.isFree,
+      imageUrl: e.course.imageUrl,
     };
   });
 
