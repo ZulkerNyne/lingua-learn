@@ -3,23 +3,28 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 
-export async function POST(request: NextRequest) {
+export async function GET(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  const { courseId } = await request.json();
+  const courseId = request.nextUrl.searchParams.get("courseId");
+  if (!courseId) {
+    return NextResponse.json({ error: "Missing courseId" }, { status: 400 });
+  }
   const course = await prisma.course.findUnique({ where: { id: courseId } });
   if (!course) {
     return NextResponse.json({ error: "Course not found" }, { status: 404 });
   }
 
   if (course.price === 0) {
-    await prisma.enrollment.create({
-      data: { userId: user.id, courseId },
+    await prisma.enrollment.upsert({
+      where: { userId_courseId: { userId: user.id, courseId } },
+      update: {},
+      create: { userId: user.id, courseId },
     });
-    return NextResponse.json({ free: true });
+    return NextResponse.redirect(new URL(`/courses/${courseId}?enrolled=true`, request.url));
   }
 
   const session = await stripe.checkout.sessions.create({
@@ -51,5 +56,8 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  return NextResponse.json({ url: session.url });
+  if (session.url) {
+    return NextResponse.redirect(session.url);
+  }
+  return NextResponse.json({ error: "Failed to create checkout" }, { status: 500 });
 }

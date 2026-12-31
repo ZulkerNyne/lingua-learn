@@ -34,6 +34,21 @@ async function main() {
     },
   });
 
+  const student2Password = await bcrypt.hash("fatima123456", 12);
+  const student2 = await prisma.user.upsert({
+    where: { email: "fatima@example.com" },
+    update: {},
+    create: {
+      email: "fatima@example.com",
+      name: "Fatima Ahmed",
+      password: student2Password,
+      role: "STUDENT",
+      nationality: "UAE",
+      language: "Arabic",
+      gender: "Female",
+    },
+  });
+
   const courses = await Promise.all([
     prisma.course.upsert({
       where: { id: "course-arabic-grammar" },
@@ -205,7 +220,14 @@ async function main() {
     },
   });
 
-  console.log("Seed complete:", { admin: admin.email, student: student.email, courses: courses.length });
+  // Enroll student2 only in the free course
+  await prisma.enrollment.upsert({
+    where: { userId_courseId: { userId: student2.id, courseId: "course-arabic-grammar" } },
+    update: {},
+    create: { userId: student2.id, courseId: "course-arabic-grammar" },
+  });
+
+  console.log("Seed complete:", { admin: admin.email, student: student.email, student2: student2.email, courses: courses.length });
 }
 
 main()

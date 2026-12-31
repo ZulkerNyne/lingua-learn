@@ -95,10 +95,10 @@ export default async function ExamPage({
               </a>
             )}
             <Link
-              href="/calendar"
+              href={`/courses/${exam.courseId}`}
               className="px-5 py-2.5 bg-secondary text-white rounded-full text-sm font-medium hover:bg-secondary-light transition"
             >
-              Back to Schedule
+              Back to Course
             </Link>
           </div>
         </div>
@@ -135,10 +135,10 @@ export default async function ExamPage({
             <span>Pass: {exam.passingScore}%</span>
           </div>
           <Link
-            href="/calendar"
+            href={`/courses/${exam.courseId}`}
             className="inline-block mt-6 px-5 py-2.5 bg-secondary text-white rounded-full text-sm font-medium hover:bg-secondary-light transition"
           >
-            Back to Schedule
+            Back to Course
           </Link>
         </div>
       </div>

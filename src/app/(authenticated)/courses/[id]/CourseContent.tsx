@@ -143,16 +143,11 @@ export default function CourseContent({
           {!isEnrolled && (
             <div className="bg-white rounded-xl border border-zinc-200 p-5 text-center">
               <p className="text-2xl font-extrabold text-zinc-900 mb-1">
-                {price > 0 ? `$${price}` : "Free"}
+                {price > 0 ? `$${(price / 100).toFixed(0)}` : "Free"}
               </p>
               <p className="text-xs text-zinc-500 mb-4">One-time payment</p>
               <a
-                href={price > 0 ? `/api/payments/checkout?courseId=${courseId}` : undefined}
-                onClick={price === 0 ? async (e) => {
-                  e.preventDefault();
-                  await fetch(`/api/courses/${courseId}/enroll`, { method: "POST" });
-                  window.location.reload();
-                } : undefined}
+                href={`/api/payments/checkout?courseId=${courseId}`}
                 className="block w-full bg-[#C8961E] hover:bg-[#A67B15] text-white py-2.5 rounded-xl text-sm font-semibold text-center transition cursor-pointer"
               >
                 {price > 0 ? "Enroll & Pay" : "Enroll for Free"}

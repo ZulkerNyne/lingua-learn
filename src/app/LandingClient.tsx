@@ -503,7 +503,7 @@ export default function LandingClient() {
           </div>
           <div className="border-t border-zinc-100 pt-6 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-zinc-400">&copy; 2027 LinguaLearn. All rights reserved.</p>
-            <p className="text-xs text-zinc-400">By subscribing you agree to our Privacy Policy</p>
+            <p className="text-xs text-zinc-400">Designed and developed by <span className="font-medium text-zinc-600">ZulkerNyne</span></p>
           </div>
         </div>
       </footer>
