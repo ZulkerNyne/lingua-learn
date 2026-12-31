@@ -34,24 +34,24 @@ export default function NewCoursePage() {
   }
 
   const inputClass =
-    "w-full px-4 py-2.5 bg-[#f8fafc] border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#c8961e]/30 focus:border-[#c8961e] outline-none transition text-sm";
+    "w-full px-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] outline-none transition text-sm";
 
   return (
     <div className="max-w-2xl mx-auto">
       <div className="mb-8">
-        <Link href="/admin" className="text-sm text-gray-500 hover:text-[#c8961e] transition flex items-center gap-1 mb-4">
+        <Link href="/admin" className="text-sm text-zinc-500 hover:text-[#40BF93] transition flex items-center gap-1 mb-4">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           Back to Admin
         </Link>
-        <h1 className="text-2xl font-bold text-[#1a2332]">Create New Course</h1>
-        <p className="text-sm text-gray-500 mt-1">Add a new course to the platform</p>
+        <h1 className="text-2xl font-extrabold text-zinc-900">Create New Course</h1>
+        <p className="text-sm text-zinc-500 mt-1">Add a new course to the platform</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-zinc-200 p-6 space-y-5">
         <div>
-          <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Course Title</label>
+          <label className="block text-sm font-medium text-zinc-900 mb-1.5">Course Title</label>
           <input
             type="text"
             value={title}
@@ -63,7 +63,7 @@ export default function NewCoursePage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Description</label>
+          <label className="block text-sm font-medium text-zinc-900 mb-1.5">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -76,7 +76,7 @@ export default function NewCoursePage() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Semester</label>
+            <label className="block text-sm font-medium text-zinc-900 mb-1.5">Semester</label>
             <input
               type="number"
               value={semester}
@@ -86,7 +86,7 @@ export default function NewCoursePage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Price (USD, 0 = free)</label>
+            <label className="block text-sm font-medium text-zinc-900 mb-1.5">Price (USD, 0 = free)</label>
             <input
               type="number"
               value={price}
@@ -101,7 +101,7 @@ export default function NewCoursePage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#c8961e] text-white py-2.5 rounded-lg font-medium hover:bg-[#a67c17] transition disabled:opacity-50 text-sm"
+          className="w-full bg-zinc-900 text-white py-2.5 rounded-lg font-semibold hover:bg-zinc-800 transition disabled:opacity-50 text-sm"
         >
           {loading ? "Creating..." : "Create Course"}
         </button>

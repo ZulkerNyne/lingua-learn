@@ -211,7 +211,7 @@ export default function ExamClient({
               {result.score}%
             </span>
           </div>
-          <p className="text-gray-500">
+          <p className="text-zinc-500">
             {result.correctAnswers} / {result.totalQuestions} correct
           </p>
         </div>
@@ -222,26 +222,26 @@ export default function ExamClient({
   if (!started) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-10 text-center">
+        <div className="bg-white rounded-xl shadow-sm border border-zinc-200 p-10 text-center">
           <h1 className="text-2xl font-bold mb-2">{examTitle}</h1>
-          <p className="text-gray-500 mb-6">{courseTitle}</p>
+          <p className="text-zinc-500 mb-6">{courseTitle}</p>
 
           <div className="grid grid-cols-3 gap-4 mb-8 text-center">
-            <div className="bg-gray-50 rounded-lg p-4">
-              <div className="text-2xl font-bold text-[#2c3e50]">
+            <div className="bg-[#FAFAFA] rounded-lg p-4">
+              <div className="text-2xl font-bold text-zinc-900">
                 {questions.length}
               </div>
-              <div className="text-sm text-gray-500">Questions</div>
+              <div className="text-sm text-zinc-500">Questions</div>
             </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <div className="text-2xl font-bold text-[#2c3e50]">
+            <div className="bg-[#FAFAFA] rounded-lg p-4">
+              <div className="text-2xl font-bold text-zinc-900">
                 {duration}
               </div>
-              <div className="text-sm text-gray-500">Minutes</div>
+              <div className="text-sm text-zinc-500">Minutes</div>
             </div>
-            <div className="bg-gray-50 rounded-lg p-4">
-              <div className="text-2xl font-bold text-[#2c3e50]">60%</div>
-              <div className="text-sm text-gray-500">Pass</div>
+            <div className="bg-[#FAFAFA] rounded-lg p-4">
+              <div className="text-2xl font-bold text-zinc-900">60%</div>
+              <div className="text-sm text-zinc-500">Pass</div>
             </div>
           </div>
 
@@ -261,7 +261,7 @@ export default function ExamClient({
 
           <button
             onClick={handleStart}
-            className="w-full bg-[#d4a017] text-white py-3 rounded-lg font-semibold text-lg hover:bg-[#b8860b] transition"
+            className="w-full bg-[#40BF93] text-white py-3 rounded-lg font-semibold text-lg hover:bg-[#2d9a73] transition"
           >
             Start Exam
           </button>
@@ -274,7 +274,7 @@ export default function ExamClient({
 
   return (
     <div
-      className="min-h-screen bg-gray-50 select-none"
+      className="min-h-screen bg-[#FAFAFA] select-none"
       style={{ userSelect: "none" }}
     >
       {warning && (
@@ -283,20 +283,20 @@ export default function ExamClient({
         </div>
       )}
 
-      <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+      <div className="bg-white border-b border-zinc-200 px-6 py-3 flex items-center justify-between sticky top-0 z-40">
         <div>
           <h1 className="font-semibold">{examTitle}</h1>
-          <p className="text-sm text-gray-500">{courseTitle}</p>
+          <p className="text-sm text-zinc-500">{courseTitle}</p>
         </div>
         <div className="flex items-center gap-6">
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-zinc-500">
             Question {currentQuestion + 1} of {questions.length}
           </div>
           <div
             className={`font-mono text-lg font-bold px-4 py-1 rounded-lg ${
               timeLeft < 300
                 ? "bg-red-100 text-red-600"
-                : "bg-gray-100 text-gray-700"
+                : "bg-zinc-100 text-zinc-700"
             }`}
           >
             {formatTime(timeLeft)}
@@ -317,10 +317,10 @@ export default function ExamClient({
               onClick={() => setCurrentQuestion(i)}
               className={`w-9 h-9 rounded-lg text-sm font-medium transition ${
                 i === currentQuestion
-                  ? "bg-[#d4a017] text-white"
+                  ? "bg-[#40BF93] text-white"
                   : answers[questions[i].id]
                   ? "bg-green-100 text-green-700"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  : "bg-zinc-100 text-zinc-600 hover:bg-gray-200"
               }`}
             >
               {i + 1}
@@ -328,13 +328,13 @@ export default function ExamClient({
           ))}
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+        <div className="bg-white rounded-xl shadow-sm border border-zinc-200 p-8">
           <div className="flex justify-between items-start mb-6">
             <h2 className="text-lg font-medium flex-1">
-              <span className="text-[#d4a017] mr-2">Q{currentQuestion + 1}.</span>
+              <span className="text-[#40BF93] mr-2">Q{currentQuestion + 1}.</span>
               {q.text}
             </h2>
-            <span className="text-sm text-gray-400 ml-4">
+            <span className="text-sm text-zinc-400 ml-4">
               {q.points} pt{q.points > 1 ? "s" : ""}
             </span>
           </div>
@@ -346,8 +346,8 @@ export default function ExamClient({
                   key={i}
                   className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition ${
                     answers[q.id] === option
-                      ? "border-[#d4a017] bg-[#d4a017]/5"
-                      : "border-gray-200 hover:border-gray-300"
+                      ? "border-[#40BF93] bg-[#40BF93]/5"
+                      : "border-zinc-200 hover:border-zinc-200"
                   }`}
                 >
                   <input
@@ -357,7 +357,7 @@ export default function ExamClient({
                     onChange={() =>
                       setAnswers((prev) => ({ ...prev, [q.id]: option }))
                     }
-                    className="accent-[#d4a017]"
+                    className="accent-[#40BF93]"
                   />
                   <span>{option}</span>
                 </label>
@@ -372,8 +372,8 @@ export default function ExamClient({
                   key={option}
                   className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition ${
                     answers[q.id] === option
-                      ? "border-[#d4a017] bg-[#d4a017]/5"
-                      : "border-gray-200 hover:border-gray-300"
+                      ? "border-[#40BF93] bg-[#40BF93]/5"
+                      : "border-zinc-200 hover:border-zinc-200"
                   }`}
                 >
                   <input
@@ -383,7 +383,7 @@ export default function ExamClient({
                     onChange={() =>
                       setAnswers((prev) => ({ ...prev, [q.id]: option }))
                     }
-                    className="accent-[#d4a017]"
+                    className="accent-[#40BF93]"
                   />
                   <span>{option}</span>
                 </label>
@@ -397,7 +397,7 @@ export default function ExamClient({
               onChange={(e) =>
                 setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))
               }
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d4a017] focus:border-transparent outline-none resize-none"
+              className="w-full px-4 py-3 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-[#40BF93] focus:border-transparent outline-none resize-none"
               rows={4}
               placeholder="Type your answer..."
             />
@@ -408,7 +408,7 @@ export default function ExamClient({
           <button
             onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
             disabled={currentQuestion === 0}
-            className="px-6 py-2.5 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition disabled:opacity-30"
+            className="px-6 py-2.5 border border-zinc-200 rounded-lg font-medium hover:bg-[#FAFAFA] transition disabled:opacity-30"
           >
             Previous
           </button>
@@ -417,7 +417,7 @@ export default function ExamClient({
             {currentQuestion < questions.length - 1 ? (
               <button
                 onClick={() => setCurrentQuestion(currentQuestion + 1)}
-                className="px-6 py-2.5 bg-[#2c3e50] text-white rounded-lg font-medium hover:opacity-90 transition"
+                className="px-6 py-2.5 bg-zinc-900 text-white rounded-lg font-semibold hover:bg-zinc-800 transition"
               >
                 Next
               </button>
@@ -433,7 +433,7 @@ export default function ExamClient({
           </div>
         </div>
 
-        <div className="mt-6 text-center text-sm text-gray-400">
+        <div className="mt-6 text-center text-sm text-zinc-400">
           {Object.keys(answers).length} of {questions.length} questions answered
         </div>
       </div>

@@ -38,7 +38,7 @@ export default async function CourseDetailPage({
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Hero */}
-          <div className="bg-gradient-to-br from-[#1a2332] to-[#2d4052] rounded-xl p-8 text-white">
+          <div className="bg-gradient-to-br from-zinc-900 to-zinc-700 rounded-xl p-8 text-white">
             <div className="text-xs text-white/50 uppercase tracking-wider mb-3">
               Semester {course.semester}
             </div>
@@ -68,32 +68,32 @@ export default async function CourseDetailPage({
           </div>
 
           {/* Lectures */}
-          <div className="bg-white rounded-xl border border-gray-100">
-            <div className="px-6 py-4 border-b border-gray-100">
-              <h2 className="text-lg font-semibold text-[#1a2332]">Lectures</h2>
+          <div className="bg-white rounded-xl border border-zinc-200">
+            <div className="px-6 py-4 border-b border-zinc-200">
+              <h2 className="text-lg font-semibold text-zinc-900">Lectures</h2>
             </div>
             {course.lectures.length === 0 ? (
               <div className="p-8 text-center">
-                <p className="text-sm text-gray-500">No lectures added yet.</p>
+                <p className="text-sm text-zinc-500">No lectures added yet.</p>
               </div>
             ) : (
-              <div className="divide-y divide-gray-50">
+              <div className="divide-y divide-zinc-100">
                 {course.lectures.map((lecture, i) => (
                   <div
                     key={lecture.id}
-                    className="flex items-center gap-4 px-6 py-4 hover:bg-[#f8fafc] transition"
+                    className="flex items-center gap-4 px-6 py-4 hover:bg-zinc-50 transition"
                   >
-                    <div className="w-8 h-8 bg-[#c8961e]/10 text-[#c8961e] rounded-lg flex items-center justify-center font-semibold text-xs">
+                    <div className="w-8 h-8 bg-[#E0F2F1] text-[#40BF93] rounded-lg flex items-center justify-center font-semibold text-xs">
                       {i + 1}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-medium text-[#1a2332]">{lecture.title}</h3>
+                      <h3 className="text-sm font-medium text-zinc-900">{lecture.title}</h3>
                       {lecture.description && (
-                        <p className="text-xs text-gray-400 mt-0.5 truncate">{lecture.description}</p>
+                        <p className="text-xs text-zinc-400 mt-0.5 truncate">{lecture.description}</p>
                       )}
                     </div>
                     {isEnrolled && lecture.videoUrl && (
-                      <span className="text-xs text-[#c8961e] font-medium flex items-center gap-1">
+                      <span className="text-xs text-[#40BF93] font-medium flex items-center gap-1">
                         <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                         </svg>
@@ -108,20 +108,20 @@ export default async function CourseDetailPage({
 
           {/* Exams */}
           {course.exams.length > 0 && (
-            <div className="bg-white rounded-xl border border-gray-100">
-              <div className="px-6 py-4 border-b border-gray-100">
-                <h2 className="text-lg font-semibold text-[#1a2332]">Exams</h2>
+            <div className="bg-white rounded-xl border border-zinc-200">
+              <div className="px-6 py-4 border-b border-zinc-200">
+                <h2 className="text-lg font-semibold text-zinc-900">Exams</h2>
               </div>
-              <div className="divide-y divide-gray-50">
+              <div className="divide-y divide-zinc-100">
                 {course.exams.map((exam) => (
                   <Link
                     key={exam.id}
                     href={`/exams/${exam.id}`}
-                    className="flex items-center justify-between px-6 py-4 hover:bg-[#f8fafc] transition"
+                    className="flex items-center justify-between px-6 py-4 hover:bg-zinc-50 transition"
                   >
                     <div>
-                      <h3 className="text-sm font-medium text-[#1a2332]">{exam.title}</h3>
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <h3 className="text-sm font-medium text-zinc-900">{exam.title}</h3>
+                      <p className="text-xs text-zinc-400 mt-0.5">
                         {new Date(exam.scheduledAt).toLocaleDateString("en-US", {
                           weekday: "short",
                           month: "short",
@@ -131,7 +131,7 @@ export default async function CourseDetailPage({
                         })}
                       </p>
                     </div>
-                    <span className="text-xs text-gray-400">{exam.duration} min</span>
+                    <span className="text-xs text-zinc-400">{exam.duration} min</span>
                   </Link>
                 ))}
               </div>
@@ -141,7 +141,7 @@ export default async function CourseDetailPage({
 
         {/* Sidebar */}
         <div>
-          <div className="bg-white rounded-xl border border-gray-100 p-6 sticky top-6">
+          <div className="bg-white rounded-xl border border-zinc-200 p-6 sticky top-6">
             {isEnrolled ? (
               <div className="text-center">
                 <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mx-auto mb-3">
@@ -149,8 +149,8 @@ export default async function CourseDetailPage({
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-semibold text-[#1a2332]">You&apos;re Enrolled</h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <h3 className="font-semibold text-zinc-900">You&apos;re Enrolled</h3>
+                <p className="text-xs text-zinc-500 mt-1">
                   Access all lectures and resources
                 </p>
               </div>
@@ -158,7 +158,7 @@ export default async function CourseDetailPage({
               <>
                 <div className="text-center mb-5">
                   {course.price > 0 ? (
-                    <div className="text-3xl font-bold text-[#c8961e]">
+                    <div className="text-3xl font-bold text-[#40BF93]">
                       ${(course.price / 100).toFixed(2)}
                     </div>
                   ) : (
@@ -172,15 +172,15 @@ export default async function CourseDetailPage({
             )}
 
             {course.resources.length > 0 && (
-              <div className="mt-6 pt-6 border-t border-gray-100">
-                <h3 className="text-sm font-semibold text-[#1a2332] mb-3">Resources</h3>
+              <div className="mt-6 pt-6 border-t border-zinc-200">
+                <h3 className="text-sm font-semibold text-zinc-900 mb-3">Resources</h3>
                 <div className="space-y-2">
                   {course.resources.map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-center gap-2 text-sm text-gray-500"
+                      className="flex items-center gap-2 text-sm text-zinc-500"
                     >
-                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                       </svg>
                       <span className="text-xs">{r.title}</span>

@@ -44,7 +44,7 @@ export default function EnrollButton({
     <button
       onClick={handleEnroll}
       disabled={loading}
-      className="w-full bg-[#d4a017] text-white py-3 rounded-lg font-medium hover:bg-[#b8860b] transition disabled:opacity-50"
+      className="w-full bg-zinc-900 text-white py-3 rounded-lg font-semibold hover:bg-zinc-800 transition disabled:opacity-50"
     >
       {loading
         ? "Processing..."

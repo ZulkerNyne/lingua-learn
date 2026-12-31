@@ -88,28 +88,28 @@ export default function NewExamPage() {
   }
 
   const inputClass =
-    "w-full px-4 py-2.5 bg-[#f8fafc] border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#c8961e]/30 focus:border-[#c8961e] outline-none transition text-sm";
+    "w-full px-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] outline-none transition text-sm";
 
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-8">
-        <Link href="/admin" className="text-sm text-gray-500 hover:text-[#c8961e] transition flex items-center gap-1 mb-4">
+        <Link href="/admin" className="text-sm text-zinc-500 hover:text-[#40BF93] transition flex items-center gap-1 mb-4">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           Back to Admin
         </Link>
-        <h1 className="text-2xl font-bold text-[#1a2332]">Create New Exam</h1>
-        <p className="text-sm text-gray-500 mt-1">Set up a new exam with questions</p>
+        <h1 className="text-2xl font-extrabold text-zinc-900">Create New Exam</h1>
+        <p className="text-sm text-zinc-500 mt-1">Set up a new exam with questions</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Exam Details */}
-        <div className="bg-white rounded-xl border border-gray-100 p-6 space-y-4">
-          <h2 className="text-sm font-semibold text-[#1a2332] uppercase tracking-wider">Exam Details</h2>
+        <div className="bg-white rounded-xl border border-zinc-200 p-6 space-y-4">
+          <h2 className="text-sm font-semibold text-zinc-900 uppercase tracking-wider">Exam Details</h2>
 
           <div>
-            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Course</label>
+            <label className="block text-sm font-medium text-zinc-900 mb-1.5">Course</label>
             <select
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
@@ -124,7 +124,7 @@ export default function NewExamPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Title</label>
+            <label className="block text-sm font-medium text-zinc-900 mb-1.5">Title</label>
             <input
               type="text"
               value={title}
@@ -136,7 +136,7 @@ export default function NewExamPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Description</label>
+            <label className="block text-sm font-medium text-zinc-900 mb-1.5">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -148,7 +148,7 @@ export default function NewExamPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Scheduled Date & Time</label>
+              <label className="block text-sm font-medium text-zinc-900 mb-1.5">Scheduled Date & Time</label>
               <input
                 type="datetime-local"
                 value={scheduledAt}
@@ -158,7 +158,7 @@ export default function NewExamPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1a2332] mb-1.5">Duration (minutes)</label>
+              <label className="block text-sm font-medium text-zinc-900 mb-1.5">Duration (minutes)</label>
               <input
                 type="number"
                 value={duration}
@@ -173,13 +173,13 @@ export default function NewExamPage() {
         {/* Questions */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-[#1a2332] uppercase tracking-wider">
+            <h2 className="text-sm font-semibold text-zinc-900 uppercase tracking-wider">
               Questions ({questions.length})
             </h2>
             <button
               type="button"
               onClick={addQuestion}
-              className="px-4 py-2 bg-[#1a2332] text-white rounded-lg text-xs font-medium hover:bg-[#243447] transition flex items-center gap-1.5"
+              className="px-4 py-2 bg-zinc-900 text-white rounded-lg text-xs font-semibold hover:bg-zinc-800 transition flex items-center gap-1.5"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -192,10 +192,10 @@ export default function NewExamPage() {
             {questions.map((q, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-gray-100 p-6 space-y-4"
+                className="bg-white rounded-xl border border-zinc-200 p-6 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#c8961e] uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[#40BF93] uppercase tracking-wider">
                     Question {i + 1}
                   </span>
                   {questions.length > 1 && (
@@ -269,7 +269,7 @@ export default function NewExamPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#c8961e] text-white py-2.5 rounded-lg font-medium hover:bg-[#a67c17] transition disabled:opacity-50 text-sm"
+          className="w-full bg-zinc-900 text-white py-2.5 rounded-lg font-semibold hover:bg-zinc-800 transition disabled:opacity-50 text-sm"
         >
           {loading ? "Creating Exam..." : "Create Exam"}
         </button>
