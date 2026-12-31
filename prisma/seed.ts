@@ -144,6 +144,7 @@ async function main() {
       scheduledAt: examDate,
       duration: 30,
       passingScore: 60,
+      afterLecture: 3,
       questions: {
         create: [
           {

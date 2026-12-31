@@ -122,6 +122,7 @@ model Exam {
   duration       Int           // minutes
   passingScore   Int           @default(60)
   isActive       Boolean       @default(true)
+  afterLecture   Int           @default(0) // show exam after this lecture number (0 = end of course)
   createdAt      DateTime      @default(now())
 
   course         Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)

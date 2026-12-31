@@ -59,17 +59,13 @@ interface DashboardClientProps {
   upcomingExams: {
     id: string; title: string; courseTitle: string; scheduledAt: string; duration: number;
   }[];
-  courseResults: {
-    courseId: string; courseTitle: string;
-    exams: { title: string; score: number; passed: boolean; flagged: boolean }[];
-  }[];
 }
 
 const cardColors = ["#FFF8E1", "#EDE7F6", "#FCE4EC", "#E0F2F1", "#E3F2FD", "#FFF3E0"];
 const iconColors = ["#F59E0B", "#7C3AED", "#EC4899", "#10B981", "#3B82F6", "#F97316"];
 
 export default function DashboardClient({
-  userName, enrollmentCount, upcomingExamCount, completedCount, avgScore, enrollments, upcomingExams, courseResults,
+  userName, enrollmentCount, upcomingExamCount, completedCount, avgScore, enrollments, upcomingExams,
 }: DashboardClientProps) {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -83,7 +79,7 @@ export default function DashboardClient({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Enrolled Courses", value: enrollmentCount, bg: "#FFF8E1", color: "#F59E0B", icon: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" },
-          { label: "Upcoming Exams", value: upcomingExamCount, bg: "#EDE7F6", color: "#7C3AED", icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" },
+          { label: "Exams This Week", value: upcomingExamCount, bg: "#EDE7F6", color: "#7C3AED", icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" },
           { label: "Completed", value: completedCount, bg: "#E0F2F1", color: "#10B981", icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" },
           { label: "Avg Score", value: avgScore > 0 ? `${avgScore}%` : "—", bg: "#FCE4EC", color: "#EC4899", icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" },
         ].map((stat, i) => (
@@ -145,14 +141,23 @@ export default function DashboardClient({
             <MiniCalendar />
           </motion.div>
 
+          {/* Upcoming Exams This Week */}
           <motion.div initial={{ opacity: 0, x: 15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.4 }}>
             <div className="bg-white rounded-2xl border border-zinc-200 p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-zinc-900">Upcoming Exams</h3>
+                <h3 className="text-sm font-semibold text-zinc-900">Exams This Week</h3>
                 <Link href="/calendar" className="text-xs text-[#40BF93] font-medium hover:underline">View all</Link>
               </div>
               {upcomingExams.length === 0 ? (
-                <p className="text-xs text-zinc-400 py-4 text-center">No upcoming exams</p>
+                <div className="py-6 text-center">
+                  <div className="w-12 h-12 bg-[#E0F2F1] rounded-xl flex items-center justify-center mx-auto mb-2">
+                    <svg className="w-6 h-6 text-[#40BF93]" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-xs font-medium text-zinc-700">No exams this week</p>
+                  <p className="text-[10px] text-zinc-400 mt-0.5">Enjoy your study time!</p>
+                </div>
               ) : (
                 <div className="space-y-2.5">
                   {upcomingExams.map((exam, i) => (
@@ -167,7 +172,7 @@ export default function DashboardClient({
                       <div className="flex-1 min-w-0">
                         <h4 className="text-xs font-semibold text-zinc-900 group-hover:text-[#40BF93] transition truncate">{exam.title}</h4>
                         <p className="text-[10px] text-zinc-400">
-                          {new Date(exam.scheduledAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })} &middot; {exam.duration}m
+                          {new Date(exam.scheduledAt).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} &middot; {exam.duration}m
                         </p>
                       </div>
                     </Link>
@@ -176,46 +181,29 @@ export default function DashboardClient({
               )}
             </div>
           </motion.div>
+
+          {/* Quick links */}
+          <motion.div initial={{ opacity: 0, x: 15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, duration: 0.4 }}>
+            <div className="bg-white rounded-2xl border border-zinc-200 p-5">
+              <h3 className="text-sm font-semibold text-zinc-900 mb-3">Quick Links</h3>
+              <div className="space-y-2">
+                <Link href="/results" className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-zinc-50 transition text-xs text-zinc-600 hover:text-[#40BF93]">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                  View My Results
+                </Link>
+                <Link href="/contributions" className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-zinc-50 transition text-xs text-zinc-600 hover:text-[#40BF93]">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                  Contribute
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-
-      {/* Course Results */}
-      {courseResults.length > 0 && (
-        <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
-          <h2 className="text-base font-bold text-zinc-900 mb-4">My Results</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {courseResults.map((data, i) => {
-              const allPassed = data.exams.every((e) => e.passed && !e.flagged);
-              const anyFlagged = data.exams.some((e) => e.flagged);
-              const avg = Math.round(data.exams.reduce((s, e) => s + e.score, 0) / data.exams.length);
-              const statusColor = anyFlagged ? "#EF4444" : allPassed ? "#10B981" : "#F59E0B";
-              const statusLabel = anyFlagged ? "Flagged" : allPassed ? "Passed" : "In Progress";
-              return (
-                <motion.div key={data.courseId} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-                  className="bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-md transition-all">
-                  <div className="px-5 py-3 flex items-center justify-between" style={{ backgroundColor: cardColors[i % cardColors.length] }}>
-                    <span className="text-sm font-semibold text-zinc-900">{data.courseTitle}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: statusColor }}>{statusLabel}</span>
-                  </div>
-                  <div className="p-5">
-                    <div className="text-3xl font-extrabold text-zinc-900 mb-3">{avg}%</div>
-                    <div className="space-y-2">
-                      {data.exams.map((ex, j) => (
-                        <div key={j} className="flex items-center justify-between text-sm">
-                          <span className="text-zinc-500">{ex.title}</span>
-                          <span className="font-semibold" style={{ color: ex.flagged ? "#EF4444" : ex.passed ? "#10B981" : "#EF4444" }}>
-                            {ex.flagged ? "Flagged" : `${ex.score}%`}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
-      )}
     </div>
   );
 }

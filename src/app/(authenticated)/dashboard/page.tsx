@@ -14,41 +14,31 @@ export default async function DashboardPage() {
       course: {
         include: {
           _count: { select: { lectures: true } },
-          exams: {
-            where: { isActive: true, scheduledAt: { gte: new Date() } },
-            orderBy: { scheduledAt: "asc" },
-            take: 1,
-          },
         },
       },
     },
   });
 
-  const upcomingExams = await prisma.exam.findMany({
+  // Upcoming exams this week
+  const now = new Date();
+  const endOfWeek = new Date(now);
+  endOfWeek.setDate(now.getDate() + 7);
+
+  const upcomingExamsThisWeek = await prisma.exam.findMany({
     where: {
       courseId: { in: enrollments.map((e) => e.courseId) },
       isActive: true,
-      scheduledAt: { gte: new Date() },
+      scheduledAt: { gte: now, lte: endOfWeek },
     },
     include: { course: { select: { title: true } } },
     orderBy: { scheduledAt: "asc" },
-    take: 5,
   });
 
   const completedCount = enrollments.filter((e) => e.status === "COMPLETED").length;
 
   const attempts = await prisma.examAttempt.findMany({
     where: { userId: user.id, status: { in: ["SUBMITTED", "FLAGGED"] } },
-    include: {
-      exam: {
-        select: {
-          title: true,
-          passingScore: true,
-          course: { select: { id: true, title: true } },
-        },
-      },
-    },
-    orderBy: { submittedAt: "desc" },
+    select: { score: true },
   });
 
   const totalLectures = enrollments.reduce((s, e) => s + e.course._count.lectures, 0);
@@ -56,28 +46,11 @@ export default async function DashboardPage() {
     ? Math.round(attempts.reduce((s, a) => s + (a.score ?? 0), 0) / attempts.length)
     : 0;
 
-  const courseResultMap = new Map<
-    string,
-    { courseTitle: string; exams: { title: string; score: number; passed: boolean; flagged: boolean }[] }
-  >();
-  for (const a of attempts) {
-    const cid = a.exam.course.id;
-    if (!courseResultMap.has(cid)) {
-      courseResultMap.set(cid, { courseTitle: a.exam.course.title, exams: [] });
-    }
-    courseResultMap.get(cid)!.exams.push({
-      title: a.exam.title,
-      score: a.score ?? 0,
-      passed: (a.score ?? 0) >= a.exam.passingScore,
-      flagged: a.status === "FLAGGED",
-    });
-  }
-
   return (
     <DashboardClient
       userName={user.name}
       enrollmentCount={enrollments.length}
-      upcomingExamCount={upcomingExams.length}
+      upcomingExamCount={upcomingExamsThisWeek.length}
       completedCount={completedCount}
       totalLectures={totalLectures}
       avgScore={avgScore}
@@ -90,17 +63,12 @@ export default async function DashboardPage() {
         semester: e.course.semester,
         colorIndex: i % 6,
       }))}
-      upcomingExams={upcomingExams.map((e) => ({
+      upcomingExams={upcomingExamsThisWeek.map((e) => ({
         id: e.id,
         title: e.title,
         courseTitle: e.course.title,
         scheduledAt: e.scheduledAt.toISOString(),
         duration: e.duration,
-      }))}
-      courseResults={Array.from(courseResultMap.entries()).map(([cid, data]) => ({
-        courseId: cid,
-        courseTitle: data.courseTitle,
-        exams: data.exams,
       }))}
     />
   );
