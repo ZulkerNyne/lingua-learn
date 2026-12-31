@@ -76,10 +76,12 @@ model Lecture {
 }
 
 model LessonCompletion {
-  id           String   @id @default(cuid())
-  userId       String
-  lectureId    String
-  completedAt  DateTime @default(now())
+  id              String   @id @default(cuid())
+  userId          String
+  lectureId       String
+  completedAt     DateTime @default(now())
+  attended        Boolean  @default(false)
+  watchedSeconds  Int      @default(0)
 
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   lecture      Lecture  @relation(fields: [lectureId], references: [id], onDelete: Cascade)

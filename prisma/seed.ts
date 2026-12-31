@@ -103,7 +103,7 @@ async function main() {
           courseId: course.id,
           title: `Lesson ${i}: ${course.title}`,
           description: `${course.title} - Lesson ${i} covering key concepts and principles.`,
-          youtubeUrl: "https://www.youtube.com/@ArabicWithFatimah",
+          youtubeUrl: "https://www.youtube.com/watch?v=XI2OkTKmElQ",
           orderIndex: i,
         },
       });
