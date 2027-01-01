@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, CheckCircle, Clock, DollarSign } from "lucide-react";
+import { Heart, CheckCircle, Clock } from "lucide-react";
 
 interface Contribution {
   id: string;
@@ -31,19 +31,15 @@ export default function ContributionsClient({
       setError("Please enter an amount of at least $1");
       return;
     }
-
     setLoading(true);
     setError("");
-
     try {
       const res = await fetch("/api/contributions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: numAmount }),
       });
-
       const data = await res.json();
-
       if (data.url) {
         window.location.href = data.url;
       } else {
@@ -59,71 +55,55 @@ export default function ContributionsClient({
   const presetAmounts = [5, 10, 25, 50];
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <div className="text-center mb-8">
-        <div className="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center mx-auto mb-4">
-          <Heart className="w-8 h-8 text-pink-600" />
-        </div>
-        <h1 className="text-2xl font-extrabold text-zinc-900">Voluntary Monthly Contribution</h1>
-        <p className="text-zinc-500 mt-2 max-w-md mx-auto">
-          Support the Muallimah by contributing whatever you can afford. Your contribution helps
-          compensate her for the time spent checking and providing feedback on your assignments.
-        </p>
+    <div className="max-w-[700px]">
+      <div className="mb-6">
+        <h1 className="text-lg font-semibold text-[#09090B] tracking-tight">Contributions</h1>
+        <p className="text-xs text-[#71717A] mt-0.5">Support the Muallimah with a voluntary monthly contribution</p>
       </div>
 
       {hasThisMonth ? (
-        <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center mb-8">
-          <CheckCircle className="w-10 h-10 text-green-600 mx-auto mb-3" />
-          <h2 className="text-lg font-bold text-green-900">Thank You!</h2>
-          <p className="text-sm text-green-700 mt-1">
-            You&apos;ve already contributed this month. JazakAllahu Khairan for your support!
-            You can submit assignments and receive feedback.
-          </p>
+        <div className="bg-[#F0FDF4] border border-[#BBF7D0] p-5 mb-6 flex items-start gap-3">
+          <CheckCircle className="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={1.75} />
+          <div>
+            <h2 className="text-sm font-semibold text-[#09090B]">JazakAllahu Khairan</h2>
+            <p className="text-xs text-[#71717A] mt-0.5">
+              You have contributed this month. You can submit assignments and receive feedback.
+            </p>
+          </div>
         </div>
       ) : (
-        <div className="bg-white border border-zinc-200 rounded-2xl p-6 mb-8">
-          <h2 className="text-lg font-semibold text-zinc-900 mb-4">Make a Contribution</h2>
-          <p className="text-sm text-zinc-500 mb-4">
-            There is no fixed amount — contribute whatever you can comfortably afford.
+        <div className="bg-white border border-[#E4E4E7] p-5 mb-6">
+          <h2 className="text-sm font-semibold text-[#09090B] mb-1">Make a Contribution</h2>
+          <p className="text-xs text-[#71717A] mb-4">
+            There is no fixed amount. Contribute whatever you can comfortably afford.
             This unlocks assignment submission and feedback for the current month.
           </p>
 
-          <div className="flex gap-2 mb-4">
+          <div className="flex gap-2 mb-3">
             {presetAmounts.map((preset) => (
-              <button
-                key={preset}
-                onClick={() => setAmount(String(preset))}
-                className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition ${
+              <button key={preset} onClick={() => setAmount(String(preset))}
+                className={`flex-1 py-2 text-xs font-semibold transition border ${
                   amount === String(preset)
-                    ? "bg-zinc-900 text-white"
-                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
-                }`}
-              >
+                    ? "bg-[#09090B] text-white border-[#09090B]"
+                    : "bg-white text-[#71717A] border-[#E4E4E7] hover:border-[#09090B]"
+                }`}>
                 ${preset}
               </button>
             ))}
           </div>
 
-          <div className="relative mb-4">
-            <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
-            <input
-              type="number"
-              min="1"
-              step="0.01"
-              value={amount}
+          <div className="relative mb-3">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#A1A1AA]">$</span>
+            <input type="number" min="1" step="0.01" value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              placeholder="Enter custom amount"
-              className="w-full border border-zinc-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] focus:outline-none transition"
-            />
+              placeholder="Custom amount"
+              className="w-full border border-[#E4E4E7] pl-7 pr-4 py-2.5 text-xs focus:ring-1 focus:ring-[#09090B] focus:outline-none transition" />
           </div>
 
-          {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
+          {error && <p className="text-xs text-[#EF4444] mb-3">{error}</p>}
 
-          <button
-            onClick={handleContribute}
-            disabled={loading}
-            className="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-3 rounded-xl font-semibold transition disabled:opacity-50"
-          >
+          <button onClick={handleContribute} disabled={loading}
+            className="w-full bg-[#09090B] hover:bg-[#27272A] text-white py-2.5 text-xs font-semibold transition disabled:opacity-50">
             {loading ? "Processing..." : "Contribute via Stripe"}
           </button>
         </div>
@@ -131,34 +111,26 @@ export default function ContributionsClient({
 
       {contributions.length > 0 && (
         <div>
-          <h2 className="text-lg font-semibold text-zinc-900 mb-4">Your Contribution History</h2>
-          <div className="space-y-3">
+          <h2 className="text-sm font-semibold text-[#09090B] mb-3">History</h2>
+          <div className="bg-white border border-[#E4E4E7] divide-y divide-[#F4F4F5]">
             {contributions.map((c) => (
-              <div key={c.id} className="bg-white border border-zinc-200 border-l-4 border-l-pink-400 p-4 flex items-center justify-between">
+              <div key={c.id} className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {c.status === "COMPLETED" ? (
-                    <CheckCircle className="w-5 h-5 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-[#0D9488]" strokeWidth={1.75} />
                   ) : (
-                    <Clock className="w-5 h-5 text-zinc-400" />
+                    <Clock className="w-4 h-4 text-[#A1A1AA]" strokeWidth={1.75} />
                   )}
                   <div>
-                    <p className="text-sm font-semibold text-zinc-900">
-                      {monthNames[c.month - 1]} {c.year}
-                    </p>
-                    <p className="text-xs text-zinc-500">
-                      {new Date(c.createdAt).toLocaleDateString()}
-                    </p>
+                    <p className="text-xs font-semibold text-[#09090B]">{monthNames[c.month - 1]} {c.year}</p>
+                    <p className="text-[11px] text-[#A1A1AA]">{new Date(c.createdAt).toLocaleDateString()}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm font-bold text-zinc-900">${(c.amount / 100).toFixed(2)}</p>
-                  <span
-                    className={`text-xs font-medium px-2 py-0.5 border-l-2 ${
-                      c.status === "COMPLETED"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-500"
-                        : "bg-zinc-50 text-zinc-500 border-zinc-400"
-                    }`}
-                  >
+                <div className="text-right flex items-center gap-3">
+                  <span className="text-xs font-semibold text-[#09090B] tabular-nums">${(c.amount / 100).toFixed(2)}</span>
+                  <span className={`text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 ${
+                    c.status === "COMPLETED" ? "bg-[#F0FDF4] text-[#15803D]" : "bg-[#F4F4F5] text-[#71717A]"
+                  }`}>
                     {c.status === "COMPLETED" ? "Paid" : "Pending"}
                   </span>
                 </div>

@@ -16,12 +16,12 @@ export default async function AuthenticatedLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#F9FAFB]">
       <Sidebar user={user} />
       <main className="lg:pl-60 pt-14 lg:pt-0 min-h-screen flex flex-col">
         <div className="p-6 lg:p-8 flex-1">{children}</div>
-        <footer className="lg:pl-0 py-4 px-6 lg:px-8 text-center border-t border-zinc-100">
-          <p className="text-xs text-zinc-400">Designed and developed by <span className="font-medium text-zinc-600">ZulkerNyne</span></p>
+        <footer className="lg:pl-0 py-4 px-6 lg:px-8 text-center border-t border-[#E4E4E7]">
+          <p className="text-[11px] text-[#A1A1AA]">Designed and developed by <span className="font-medium text-[#71717A]">ZulkerNyne</span></p>
         </footer>
       </main>
     </div>

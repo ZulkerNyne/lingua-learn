@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Download } from "lucide-react";
 
 interface ProfileFormProps {
   user: {
@@ -50,37 +51,35 @@ export default function ProfileForm({ user }: ProfileFormProps) {
   }
 
   const inputClass =
-    "w-full px-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-[#40BF93]/20 focus:border-[#40BF93] outline-none transition text-sm";
+    "w-full border border-[#E4E4E7] px-3 py-2.5 text-xs focus:ring-1 focus:ring-[#09090B] focus:outline-none transition";
 
   if (!editing) {
     const age = user.dateOfBirth ? calculateAge(user.dateOfBirth) : null;
     return (
       <div>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-5 text-sm">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 text-xs">
           <div>
-            <div className="text-xs text-zinc-400 uppercase tracking-wider mb-1">Phone</div>
-            <div className="text-zinc-900 font-medium">{user.phone || "—"}</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Phone</div>
+            <div className="text-[#09090B] font-medium">{user.phone || "\u2014"}</div>
           </div>
           <div>
-            <div className="text-xs text-zinc-400 uppercase tracking-wider mb-1">Gender</div>
-            <div className="text-zinc-900 font-medium">{user.gender || "—"}</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Gender</div>
+            <div className="text-[#09090B] font-medium">{user.gender || "\u2014"}</div>
           </div>
           <div>
-            <div className="text-xs text-zinc-400 uppercase tracking-wider mb-1">Age</div>
-            <div className="text-zinc-900 font-medium">{age !== null ? `${age} years` : "—"}</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Age</div>
+            <div className="text-[#09090B] font-medium">{age !== null ? `${age} years` : "\u2014"}</div>
           </div>
         </div>
-        <div className="flex gap-3 mt-6">
+        <div className="flex gap-2 mt-5">
           <button onClick={() => setEditing(true)}
-            className="px-6 py-2.5 bg-zinc-900 text-white rounded-lg text-sm font-semibold hover:bg-zinc-800 transition">
+            className="px-4 py-2 bg-[#09090B] text-white text-xs font-semibold hover:bg-[#27272A] transition">
             Edit Profile
           </button>
           <button onClick={downloadMyData} disabled={downloading}
-            className="px-6 py-2.5 border border-zinc-200 text-zinc-700 rounded-lg text-sm font-semibold hover:bg-zinc-50 transition flex items-center gap-2 disabled:opacity-50">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            {downloading ? "Downloading..." : "Download My Data"}
+            className="px-4 py-2 border border-[#E4E4E7] text-[#71717A] text-xs font-semibold hover:bg-[#FAFAFA] transition flex items-center gap-1.5 disabled:opacity-50">
+            <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+            {downloading ? "Downloading..." : "Export Data"}
           </button>
         </div>
       </div>
@@ -97,17 +96,17 @@ export default function ProfileForm({ user }: ProfileFormProps) {
       });
       setEditing(false);
       window.location.reload();
-    }} className="space-y-4">
+    }} className="space-y-3">
       <div>
-        <label className="block text-xs font-medium text-zinc-700 mb-1.5">Name</label>
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Name</label>
         <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
       </div>
       <div>
-        <label className="block text-xs font-medium text-zinc-700 mb-1.5">Phone Number</label>
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Phone Number</label>
         <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 234 567 8900" className={inputClass} />
       </div>
       <div>
-        <label className="block text-xs font-medium text-zinc-700 mb-1.5">Gender</label>
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Gender</label>
         <select value={gender} onChange={(e) => setGender(e.target.value)} className={inputClass}>
           <option value="">Select...</option>
           <option value="Male">Male</option>
@@ -116,15 +115,15 @@ export default function ProfileForm({ user }: ProfileFormProps) {
         </select>
       </div>
       <div>
-        <label className="block text-xs font-medium text-zinc-700 mb-1.5">Date of Birth</label>
+        <label className="block text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] mb-1">Date of Birth</label>
         <input type="date" value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} className={inputClass} />
       </div>
-      <div className="flex gap-3 pt-2">
-        <button type="submit" className="flex-1 bg-zinc-900 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-zinc-800 transition">
+      <div className="flex gap-2 pt-2">
+        <button type="submit" className="flex-1 bg-[#09090B] text-white py-2.5 text-xs font-semibold hover:bg-[#27272A] transition">
           Save Changes
         </button>
         <button type="button" onClick={() => setEditing(false)}
-          className="flex-1 border border-zinc-200 py-2.5 rounded-lg text-sm font-medium text-zinc-500 hover:bg-zinc-50 transition">
+          className="flex-1 border border-[#E4E4E7] py-2.5 text-xs font-medium text-[#71717A] hover:bg-[#FAFAFA] transition">
           Cancel
         </button>
       </div>

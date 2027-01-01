@@ -20,14 +20,6 @@ interface Assignment {
   }[];
 }
 
-const accentColors = [
-  { border: "border-l-emerald-500", bg: "bg-emerald-50", text: "text-emerald-700", icon: "text-emerald-500" },
-  { border: "border-l-violet-500", bg: "bg-violet-50", text: "text-violet-700", icon: "text-violet-500" },
-  { border: "border-l-rose-500", bg: "bg-rose-50", text: "text-rose-700", icon: "text-rose-500" },
-  { border: "border-l-blue-500", bg: "bg-blue-50", text: "text-blue-700", icon: "text-blue-500" },
-  { border: "border-l-amber-500", bg: "bg-amber-50", text: "text-amber-700", icon: "text-amber-500" },
-];
-
 export default function AssignmentsClient({
   assignments,
   hasContribution,
@@ -58,7 +50,6 @@ export default function AssignmentsClient({
     if (!selectedAssignment) return;
     setSubmitting(true);
     setMessage("");
-
     try {
       const res = await fetch("/api/submissions", {
         method: "POST",
@@ -70,13 +61,9 @@ export default function AssignmentsClient({
           imageUrls: submitType === "PHOTO" ? imageUrls.filter((u) => u.trim()) : [],
         }),
       });
-
       if (res.ok) {
-        setMessage("Submission sent successfully! The Muallimah will review it soon.");
-        setTimeout(() => {
-          setShowSubmitModal(false);
-          window.location.reload();
-        }, 2000);
+        setMessage("Submission sent successfully!");
+        setTimeout(() => { setShowSubmitModal(false); window.location.reload(); }, 2000);
       } else {
         setMessage("Failed to submit. Please try again.");
       }
@@ -89,12 +76,9 @@ export default function AssignmentsClient({
 
   const statusIcon = (status: string) => {
     switch (status) {
-      case "REVIEWED":
-        return <CheckCircle className="w-4 h-4 text-green-600" />;
-      case "NEEDS_REVISION":
-        return <AlertCircle className="w-4 h-4 text-amber-500" />;
-      default:
-        return <Clock className="w-4 h-4 text-zinc-400" />;
+      case "REVIEWED": return <CheckCircle className="w-3.5 h-3.5 text-[#0D9488]" strokeWidth={1.75} />;
+      case "NEEDS_REVISION": return <AlertCircle className="w-3.5 h-3.5 text-[#F59E0B]" strokeWidth={1.75} />;
+      default: return <Clock className="w-3.5 h-3.5 text-[#A1A1AA]" strokeWidth={1.75} />;
     }
   };
 
@@ -102,13 +86,13 @@ export default function AssignmentsClient({
     switch (status) {
       case "REVIEWED": return "Reviewed";
       case "NEEDS_REVISION": return "Needs Revision";
-      default: return "Pending Review";
+      default: return "Pending";
     }
   };
 
   const typeLabel = (type: string) => {
     switch (type) {
-      case "PHOTO_UPLOAD": return "Photo Upload";
+      case "PHOTO_UPLOAD": return "Photo";
       case "WRITTEN": return "Written";
       default: return "Photo & Written";
     }
@@ -130,61 +114,40 @@ export default function AssignmentsClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: bypassPw }),
       });
-      if (res.ok) {
-        setBypassed(true);
-      } else {
+      if (res.ok) setBypassed(true);
+      else {
         const data = await res.json();
         setBypassError(data.error || "Wrong password");
       }
-    } catch {
-      setBypassError("Network error");
-    } finally {
-      setBypassLoading(false);
-    }
+    } catch { setBypassError("Network error"); }
+    finally { setBypassLoading(false); }
   };
 
   if (!hasContribution && userRole !== "ADMIN" && !bypassed) {
     return (
-      <div className="max-w-2xl mx-auto text-center py-16">
-        <div className="w-16 h-16 rounded-2xl bg-zinc-100 flex items-center justify-center mx-auto mb-6">
-          <Upload className="w-8 h-8 text-zinc-400" />
-        </div>
-        <h1 className="text-2xl font-bold text-zinc-900 mb-3">Assignment Submission</h1>
-        <p className="text-zinc-600 mb-6">
-          To submit assignments and receive feedback from the Muallimah, please make a voluntary monthly contribution.
-          You can contribute any amount you&apos;re comfortable with.
+      <div className="max-w-md mx-auto text-center py-16">
+        <Upload className="w-8 h-8 text-[#A1A1AA] mx-auto mb-4" strokeWidth={1.75} />
+        <h1 className="text-lg font-semibold text-[#09090B] mb-2">Assignment Submission</h1>
+        <p className="text-xs text-[#71717A] mb-5 leading-relaxed">
+          To submit assignments and receive feedback, please make a voluntary monthly contribution.
         </p>
-        <a
-          href="/contributions"
-          className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-6 py-3 rounded-lg font-semibold transition"
-        >
+        <a href="/contributions" className="inline-block bg-[#09090B] hover:bg-[#27272A] text-white px-5 py-2 text-sm font-semibold transition">
           Make a Contribution
         </a>
         <div className="mt-6">
-          <button
-            onClick={() => setShowBypass(!showBypass)}
-            className="text-[11px] text-zinc-300 hover:text-zinc-500 transition"
-          >
+          <button onClick={() => setShowBypass(!showBypass)} className="text-[10px] text-[#D4D4D8] hover:text-[#A1A1AA] transition">
             Admin test access
           </button>
           {showBypass && (
-            <div className="mt-3 max-w-xs mx-auto space-y-2">
-              <input
-                type="password"
-                value={bypassPw}
-                onChange={(e) => setBypassPw(e.target.value)}
-                placeholder="Enter password"
-                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
-                onKeyDown={(e) => e.key === "Enter" && handleBypass()}
-              />
-              <button
-                onClick={handleBypass}
-                disabled={bypassLoading}
-                className="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-2 rounded-lg text-xs font-semibold transition disabled:opacity-50"
-              >
-                {bypassLoading ? "Verifying..." : "Unlock Assignments"}
+            <div className="mt-2 max-w-xs mx-auto space-y-2">
+              <input type="password" value={bypassPw} onChange={(e) => setBypassPw(e.target.value)}
+                placeholder="Enter password" className="w-full border border-[#E4E4E7] px-3 py-2 text-xs focus:ring-1 focus:ring-[#09090B] focus:outline-none"
+                onKeyDown={(e) => e.key === "Enter" && handleBypass()} />
+              <button onClick={handleBypass} disabled={bypassLoading}
+                className="w-full bg-[#09090B] text-white py-2 text-xs font-semibold transition disabled:opacity-50">
+                {bypassLoading ? "Verifying..." : "Unlock"}
               </button>
-              {bypassError && <p className="text-[10px] text-red-500">{bypassError}</p>}
+              {bypassError && <p className="text-[10px] text-[#EF4444]">{bypassError}</p>}
             </div>
           )}
         </div>
@@ -193,79 +156,57 @@ export default function AssignmentsClient({
   }
 
   return (
-    <div className="max-w-4xl">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-zinc-900">Assignments</h1>
-        <p className="text-sm text-zinc-500 mt-1">Submit your completed work and receive feedback from your teacher</p>
+    <div className="max-w-[1100px]">
+      <div className="mb-6">
+        <h1 className="text-lg font-semibold text-[#09090B] tracking-tight">Assignments</h1>
+        <p className="text-xs text-[#71717A] mt-0.5">Submit your completed work and receive feedback</p>
       </div>
 
       {assignments.length === 0 ? (
-        <div className="text-center py-16 text-zinc-500">
-          <FileText className="w-12 h-12 mx-auto mb-4 text-zinc-300" />
-          <p>No assignments available yet.</p>
+        <div className="bg-white border border-[#E4E4E7] p-12 text-center">
+          <FileText className="w-8 h-8 mx-auto mb-3 text-[#D4D4D8]" strokeWidth={1.75} />
+          <p className="text-sm text-[#71717A]">No assignments available yet.</p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {assignments.map((a, i) => {
+        <div className="bg-white border border-[#E4E4E7] divide-y divide-[#F4F4F5]">
+          {assignments.map((a) => {
             const latestSub = a.submissions[0];
-            const color = accentColors[i % accentColors.length];
             return (
-              <div
-                key={a.id}
-                className={`bg-white border border-zinc-200 border-l-4 ${color.border} p-5 hover:shadow-sm transition`}
-              >
+              <div key={a.id} className="p-5 hover:bg-[#FAFAFA] transition">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    {/* Course + type as small text, no capsules */}
-                    <div className="flex items-center gap-3 text-xs text-zinc-400 mb-2">
-                      <span className={`font-semibold ${color.text}`}>{a.course.title}</span>
-                      <span className="w-1 h-1 rounded-full bg-zinc-300" />
+                    <div className="flex items-center gap-3 text-[11px] text-[#A1A1AA] mb-1.5">
+                      <span className="font-medium text-[#0D9488]">{a.course.title}</span>
+                      <span className="w-0.5 h-0.5 rounded-full bg-[#D4D4D8]" />
                       <span>{typeLabel(a.type)}</span>
                       {a.dueDate && (
                         <>
-                          <span className="w-1 h-1 rounded-full bg-zinc-300" />
-                          <span>
-                            Due {new Date(a.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                          </span>
+                          <span className="w-0.5 h-0.5 rounded-full bg-[#D4D4D8]" />
+                          <span>Due {new Date(a.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                         </>
                       )}
                     </div>
-
-                    <h3 className="text-base font-semibold text-zinc-900">{a.title}</h3>
-                    <p className="text-sm text-zinc-500 mt-1 line-clamp-2">{a.description}</p>
-
-                    {/* Status row */}
+                    <h3 className="text-sm font-semibold text-[#09090B]">{a.title}</h3>
+                    <p className="text-xs text-[#71717A] mt-0.5 line-clamp-1">{a.description}</p>
                     {latestSub && (
-                      <div className="flex items-center gap-2 mt-3">
+                      <div className="flex items-center gap-2 mt-2">
                         {statusIcon(latestSub.status)}
-                        <span className="text-xs font-medium text-zinc-600">{statusLabel(latestSub.status)}</span>
-                        <span className="text-xs text-zinc-400">
-                          submitted {new Date(latestSub.submittedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                        </span>
-                        {latestSub.grade && (
-                          <span className="text-xs font-semibold text-zinc-700 ml-2">
-                            Grade: {latestSub.grade}
-                          </span>
-                        )}
+                        <span className="text-[11px] font-medium text-[#71717A]">{statusLabel(latestSub.status)}</span>
+                        {latestSub.grade && <span className="text-[11px] font-semibold text-[#09090B] ml-1">Grade: {latestSub.grade}</span>}
                       </div>
                     )}
                   </div>
-
-                  {/* Submit button */}
-                  <button
-                    onClick={() => openSubmit(a)}
-                    className="shrink-0 flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2.5 text-sm font-semibold transition"
-                  >
-                    <Send className="w-3.5 h-3.5" />
+                  <button onClick={() => openSubmit(a)}
+                    className="shrink-0 flex items-center gap-1.5 bg-[#09090B] hover:bg-[#27272A] text-white px-4 py-2 text-xs font-semibold transition">
+                    <Send className="w-3.5 h-3.5" strokeWidth={1.75} />
                     {latestSub ? "Resubmit" : "Submit"}
                   </button>
                 </div>
 
-                {/* Feedback section */}
                 {latestSub?.feedback && (
-                  <div className={`mt-4 p-4 ${color.bg} border-l-2 ${color.border}`}>
-                    <p className={`text-xs font-semibold ${color.text} mb-1`}>Teacher Feedback</p>
-                    <p className="text-sm text-zinc-700">{latestSub.feedback}</p>
+                  <div className="mt-3 p-3 bg-[#F0FDF4] border-l-2 border-[#0D9488]">
+                    <p className="text-[11px] font-medium text-[#0D9488] mb-0.5">Teacher Feedback</p>
+                    <p className="text-xs text-[#09090B]">{latestSub.feedback}</p>
                   </div>
                 )}
               </div>
@@ -276,107 +217,64 @@ export default function AssignmentsClient({
 
       {/* Submit Modal */}
       {showSubmitModal && selectedAssignment && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white max-w-lg w-full p-6 shadow-2xl border border-zinc-200">
+        <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-4 z-50">
+          <div className="bg-white max-w-lg w-full p-6 border border-[#E4E4E7]">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-lg font-bold text-zinc-900">{selectedAssignment.title}</h2>
-                <p className="text-xs text-zinc-400 mt-0.5">{selectedAssignment.course.title}</p>
+                <h2 className="text-sm font-semibold text-[#09090B]">{selectedAssignment.title}</h2>
+                <p className="text-[11px] text-[#A1A1AA] mt-0.5">{selectedAssignment.course.title}</p>
               </div>
-              <button onClick={() => setShowSubmitModal(false)} className="text-zinc-400 hover:text-zinc-900">
-                <X className="w-5 h-5" />
+              <button onClick={() => setShowSubmitModal(false)} className="text-[#A1A1AA] hover:text-[#09090B]">
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </div>
 
             {selectedAssignment.type === "BOTH" && (
               <div className="flex gap-2 mb-4">
-                <button
-                  onClick={() => setSubmitType("PHOTO")}
-                  className={`flex-1 py-2 text-sm font-semibold transition border ${
-                    submitType === "PHOTO" ? "bg-zinc-900 text-white border-zinc-900" : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300"
-                  }`}
-                >
-                  <Camera className="w-4 h-4 inline mr-1" /> Photo Upload
+                <button onClick={() => setSubmitType("PHOTO")}
+                  className={`flex-1 py-2 text-xs font-semibold transition border ${
+                    submitType === "PHOTO" ? "bg-[#09090B] text-white border-[#09090B]" : "bg-white text-[#71717A] border-[#E4E4E7]"
+                  }`}>
+                  <Camera className="w-3.5 h-3.5 inline mr-1" strokeWidth={1.75} /> Photo
                 </button>
-                <button
-                  onClick={() => setSubmitType("WRITTEN")}
-                  className={`flex-1 py-2 text-sm font-semibold transition border ${
-                    submitType === "WRITTEN" ? "bg-zinc-900 text-white border-zinc-900" : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300"
-                  }`}
-                >
-                  <FileText className="w-4 h-4 inline mr-1" /> Written
+                <button onClick={() => setSubmitType("WRITTEN")}
+                  className={`flex-1 py-2 text-xs font-semibold transition border ${
+                    submitType === "WRITTEN" ? "bg-[#09090B] text-white border-[#09090B]" : "bg-white text-[#71717A] border-[#E4E4E7]"
+                  }`}>
+                  <FileText className="w-3.5 h-3.5 inline mr-1" strokeWidth={1.75} /> Written
                 </button>
               </div>
             )}
 
             {submitType === "PHOTO" ? (
               <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2">
-                  Upload photos of your notebook work (paste image URLs)
-                </label>
+                <label className="block text-xs font-medium text-[#09090B] mb-2">Image URLs</label>
                 {imageUrls.map((url, i) => (
                   <div key={i} className="flex gap-2 mb-2">
-                    <input
-                      type="url"
-                      value={url}
-                      onChange={(e) => {
-                        const updated = [...imageUrls];
-                        updated[i] = e.target.value;
-                        setImageUrls(updated);
-                      }}
-                      placeholder="https://... (image URL)"
-                      className="flex-1 border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-zinc-900/10 focus:outline-none transition"
-                    />
+                    <input type="url" value={url} onChange={(e) => { const u = [...imageUrls]; u[i] = e.target.value; setImageUrls(u); }}
+                      placeholder="https://..." className="flex-1 border border-[#E4E4E7] px-3 py-2 text-xs focus:ring-1 focus:ring-[#09090B] focus:outline-none" />
                     {imageUrls.length > 1 && (
-                      <button
-                        onClick={() => setImageUrls(imageUrls.filter((_, idx) => idx !== i))}
-                        className="text-zinc-400 hover:text-red-500"
-                      >
-                        <X className="w-4 h-4" />
+                      <button onClick={() => setImageUrls(imageUrls.filter((_, idx) => idx !== i))} className="text-[#A1A1AA] hover:text-[#EF4444]">
+                        <X className="w-3.5 h-3.5" strokeWidth={1.75} />
                       </button>
                     )}
                   </div>
                 ))}
-                <button
-                  onClick={() => setImageUrls([...imageUrls, ""])}
-                  className="text-sm text-zinc-500 hover:text-zinc-900 font-medium mt-1"
-                >
-                  + Add another image
-                </button>
+                <button onClick={() => setImageUrls([...imageUrls, ""])} className="text-xs text-[#0D9488] font-medium">+ Add another</button>
               </div>
             ) : (
               <div>
-                <label className="block text-sm font-medium text-zinc-700 mb-2">
-                  Write your answer here
-                </label>
-                <textarea
-                  value={writtenContent}
-                  onChange={(e) => setWrittenContent(e.target.value)}
-                  rows={8}
-                  placeholder="Type your assignment response..."
-                  className="w-full border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-zinc-900/10 focus:outline-none resize-none"
-                />
+                <label className="block text-xs font-medium text-[#09090B] mb-2">Your answer</label>
+                <textarea value={writtenContent} onChange={(e) => setWrittenContent(e.target.value)} rows={8}
+                  placeholder="Type your response..." className="w-full border border-[#E4E4E7] px-3 py-2 text-xs focus:ring-1 focus:ring-[#09090B] focus:outline-none resize-none" />
               </div>
             )}
 
-            {message && (
-              <p className={`mt-3 text-sm font-medium ${message.includes("success") ? "text-green-600" : "text-red-600"}`}>
-                {message}
-              </p>
-            )}
+            {message && <p className={`mt-3 text-xs font-medium ${message.includes("success") ? "text-[#0D9488]" : "text-[#EF4444]"}`}>{message}</p>}
 
-            <div className="flex gap-3 mt-6">
-              <button
-                onClick={() => setShowSubmitModal(false)}
-                className="flex-1 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 py-2.5 text-sm font-semibold transition"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSubmit}
-                disabled={submitting}
-                className="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white py-2.5 text-sm font-semibold transition disabled:opacity-50"
-              >
+            <div className="flex gap-3 mt-5">
+              <button onClick={() => setShowSubmitModal(false)} className="flex-1 bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#71717A] py-2 text-xs font-semibold transition">Cancel</button>
+              <button onClick={handleSubmit} disabled={submitting} className="flex-1 bg-[#09090B] hover:bg-[#27272A] text-white py-2 text-xs font-semibold transition disabled:opacity-50">
                 {submitting ? "Submitting..." : "Submit Work"}
               </button>
             </div>

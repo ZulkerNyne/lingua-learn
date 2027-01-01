@@ -8,20 +8,20 @@ export default async function ProfilePage() {
   if (!user) redirect("/login");
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-extrabold text-zinc-900">Profile</h1>
-        <p className="text-sm text-zinc-500 mt-1">Manage your account settings</p>
+    <div className="max-w-[600px]">
+      <div className="mb-6">
+        <h1 className="text-lg font-semibold text-[#09090B] tracking-tight">Settings</h1>
+        <p className="text-xs text-[#71717A] mt-0.5">Manage your account</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-zinc-200 p-6">
-        <div className="flex items-center gap-4 mb-6 pb-6 border-b border-zinc-100">
-          <div className="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center text-[#40BF93] text-2xl font-bold">
+      <div className="bg-white border border-[#E4E4E7] p-5">
+        <div className="flex items-center gap-3 mb-5 pb-5 border-b border-[#F4F4F5]">
+          <div className="w-11 h-11 bg-[#F4F4F5] flex items-center justify-center text-[#71717A] text-sm font-semibold">
             {user.name.charAt(0).toUpperCase()}
           </div>
           <div>
-            <h2 className="text-lg font-extrabold text-zinc-900">{user.name}</h2>
-            <p className="text-sm text-zinc-500">{user.email}</p>
+            <h2 className="text-sm font-semibold text-[#09090B]">{user.name}</h2>
+            <p className="text-[11px] text-[#A1A1AA]">{user.email}</p>
           </div>
         </div>
         <ProfileForm user={user} />
