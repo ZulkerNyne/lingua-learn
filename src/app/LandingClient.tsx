@@ -472,7 +472,6 @@ export default function LandingClient() {
         .editorial-card { transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
         .editorial-card:hover { border-color: #0D9488; transform: translateY(-2px); box-shadow: 0 6px 20px -12px rgba(13, 148, 136, 0.25); }
       `}} />
-      <Script src="https://cdn.tailwindcss.com" strategy="beforeInteractive" />
       <Script src="https://unpkg.com/lucide@latest" strategy="afterInteractive" onLoad={() => { if (typeof window !== "undefined" && (window as any).lucide) (window as any).lucide.createIcons(); }} />
       <div
         className="bg-white text-[#09090B] antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden"
